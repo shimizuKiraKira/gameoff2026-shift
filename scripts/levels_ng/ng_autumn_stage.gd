@@ -150,7 +150,7 @@ const SLIDE_DX := CELL_RIGHT.position.x - CELL_LEFT.position.x
 # 用户要求：两只手整体放大，爸爸手最左那条轮廓线紧贴画框，不能漏灰缝。
 # 握手稿 554×720，墨线 alpha 包围盒最左列 x=8（实测，不是透明边距）。
 # 统一放大到 1.10：右格会裁掉右侧一小段胳膊，左格则几乎铺满；
-#  tops/bottom 各裁进框条 71px，稿子上沿/下沿的硬裁口也被框条盖住。
+# 上下各裁进框条 71px，稿子上沿/下沿的硬裁口也被框条盖住。
 # 左线向框条里塞 4px，避免抗锯齿留下一条灰边。
 const HAND_ART_SCALE := 1.1
 const HAND_ART_INK_X := 8.0
