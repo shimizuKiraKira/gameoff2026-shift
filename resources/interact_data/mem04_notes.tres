@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://cyyws5ei24s8w"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem04_notes"
+title = "Five Notes"
+sfx_open = &""
+sfx_success = &""
+sfx_miss = &""
+sfx_sequence = Array[StringName]([&"note_c", &"note_e", &"note_g", &"note_a", &"note_g"])
+change_music = true
+music_db = -14.0
+settle = 1.4

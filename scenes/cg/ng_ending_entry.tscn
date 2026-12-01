@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/cg/ng_ending_entry.gd" id="1_entry"]
+[ext_resource type="PackedScene" path="res://scenes/ending/NgEndingCG.tscn" id="2_cg"]
+
+[node name="NgEndingEntry" type="Node2D"]
+script = ExtResource("1_entry")
+
+[node name="CG" parent="." instance=ExtResource("2_cg")]

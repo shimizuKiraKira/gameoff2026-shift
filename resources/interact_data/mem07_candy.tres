@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://dcfwadtihdnc1"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://sj7mxwj2blma" path="res://scripts/resources/interact_option.gd" id="2_opt"]
+
+[sub_resource type="Resource" id="Opt_candy"]
+script = ExtResource("2_opt")
+option_id = &"candy"
+art_id = &"s2_candy"
+scale_k = 0.28
+correct = true
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem07_candy"
+title = "The Candy"
+options = Array[Resource]([SubResource("Opt_candy")])
+sfx_pick = &"paper"
+sfx_open = &""
+settle = 1.0

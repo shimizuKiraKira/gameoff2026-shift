@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelIndex" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_index.gd" id="1_idx"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_01.tres" id="2_l1"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_02.tres" id="3_l2"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_03.tres" id="4_l3"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_04.tres" id="5_l4"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_05.tres" id="6_l5"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_06.tres" id="7_l6"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_07.tres" id="8_l7"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_07b.tres" id="9_l7b"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_07c_kite_away.tres" id="10_l7c"]
+[ext_resource type="Resource" path="res://resources/level_data/memory_08b_sleep.tres" id="11_l8"]
+
+[resource]
+script = ExtResource("1_idx")
+levels = Array[Resource]([ExtResource("5_l4"), ExtResource("2_l1"), ExtResource("4_l3"), ExtResource("3_l2"), ExtResource("6_l5"), ExtResource("7_l6"), ExtResource("8_l7"), ExtResource("9_l7b"), ExtResource("10_l7c"), ExtResource("11_l8")])

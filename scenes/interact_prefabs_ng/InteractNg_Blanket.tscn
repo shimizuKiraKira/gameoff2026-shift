@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/interact_ng/interact_ng_prop.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互5/IMG_2689.PNG" id="2_tex"]
+
+[node name="InteractNgBlanket" type="Node2D"]
+script = ExtResource("1_s")
+body_path = NodePath("Rig")
+body_radius_px = 200.0
+body_hit = Vector2(300, 120)
+rest_path = NodePath("../../Targets/BlanketRest")
+drag_lock_vertical = true
+drag_down_limit_px = 75.0
+pulse_brighten = 0.0
+appear_on_unlock = false
+
+[node name="Rig" type="Node2D" parent="."]
+position = Vector2(871, 606)
+
+[node name="Sheet" type="Sprite2D" parent="Rig"]
+z_index = -1
+texture = ExtResource("2_tex")

@@ -1,0 +1,28 @@
+# Godot 4+ specific ignores
+.godot/
+.import/
+import/
+/android/
+.pc/
+cache/
+
+# Build exports (upload to itch.io instead, NOT source)
+export/
+build/
+*.exe
+*.zip
+*.apk
+*.pck
+*.dmg
+*.app
+
+# Local-only temp / tooling / analysis artifacts
+.tmp_analysis/
+.workbuddy/
+.ai-memory/
+docs/shots/
+docs/*.docx
+
+# System files
+.DS_Store
+Thumbs.db

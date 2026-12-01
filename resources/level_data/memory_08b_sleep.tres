@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 load_steps=4]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Resource" path="res://resources/environments/env_bedroom_08b.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_memory_08_sleep_v2.tscn" id="4_scene"]
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"memory_08"
+title = "Sleep Now"
+scene = ExtResource("4_scene")
+interact_order = Array[StringName]([&"mem08b_light", &"mem08b_towel", &"mem08b_medicine", &"mem08b_words", &"mem08b_wind", &"mem08b_lamp", &"mem08b_sleep"])
+environment = ExtResource("3_env")
+frame_style = 7
+fade_out_black = true
+intro_ready_delay = 2.6

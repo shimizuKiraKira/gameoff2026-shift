@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/interact/interact_touch.gd" id="1_touch"]
+[ext_resource type="Texture2D" path="res://assets/art/office_stage1/1MusicBox/prop_music_box_body.PNG" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/art/office_stage1/1MusicBox/prop_music_box_lid.PNG" id="3_lid"]
+[ext_resource type="Texture2D" path="res://assets/art/office_stage1/1MusicBox/Butterfly Winding Key.PNG" id="4_key_face"]
+[ext_resource type="Texture2D" path="res://assets/art/office_stage1/1MusicBox/Straight Bar Winding Key.PNG" id="5_key_bar"]
+[ext_resource type="Texture2D" path="res://assets/art/office_stage1/1MusicBox/prop_dancer.PNG" id="6_dancer"]
+[ext_resource type="Texture2D" path="res://assets/art/fx_glow_soft.png" id="7_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[node name="InteractTouch" type="Node2D"]
+script = ExtResource("1_touch")
+
+[node name="Rig" type="Node2D" parent="."]
+
+[node name="Key" type="Node2D" parent="Rig"]
+z_index = 1
+position = Vector2(78, 4)
+scale = Vector2(1.08, 1.08)
+
+[node name="Bar" type="Sprite2D" parent="Rig/Key"]
+position = Vector2(74.5, 0)
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("5_key_bar")
+
+[node name="Face" type="Sprite2D" parent="Rig/Key"]
+position = Vector2(74.5, 0)
+texture = ExtResource("4_key_face")
+
+[node name="LidPivot" type="Node2D" parent="Rig"]
+z_index = 1
+position = Vector2(65, -80)
+
+[node name="Lid" type="Sprite2D" parent="Rig/LidPivot"]
+position = Vector2(-64.5, -23.2)
+scale = Vector2(1.03, 1.03)
+texture = ExtResource("3_lid")
+
+[node name="Body" type="Sprite2D" parent="Rig"]
+z_index = 2
+position = Vector2(0.5, -21.5)
+texture = ExtResource("2_body")
+
+[node name="InnerGlow" type="Sprite2D" parent="Rig"]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.84, 0.54, 0)
+position = Vector2(0, -82)
+scale = Vector2(0.42, 0.42)
+z_index = 3
+texture = ExtResource("7_glow")
+
+[node name="Gap" type="Sprite2D" parent="Rig"]
+modulate = Color(0.22, 0.13, 0.08, 0)
+position = Vector2(0, -79)
+scale = Vector2(0.52, 0.045)
+z_index = 3
+texture = ExtResource("7_glow")
+
+[node name="Dancer" type="Sprite2D" parent="Rig"]
+position = Vector2(0, 30)
+z_index = 4
+scale = Vector2(1.974, 1.974)
+offset = Vector2(0, -46)
+texture = ExtResource("6_dancer")
+
+[node name="Prompt" type="Label" parent="."]
+offset_left = -300.0
+offset_top = -186.0
+offset_right = 300.0
+offset_bottom = -136.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.42, 0.32, 0.24, 0.85)
+theme_override_colors/font_shadow_color = Color(1, 0.99, 0.96, 0.75)
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 8
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

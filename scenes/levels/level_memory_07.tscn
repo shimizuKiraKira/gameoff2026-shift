@@ -1,0 +1,343 @@
+[gd_scene load_steps=32 format=3 uid="uid://bawyx28fc1tim"]
+
+[ext_resource type="Script" path="res://scripts/levels/level_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_sky.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_cloud.png" id="3_cloud"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_kite_a.png" id="4_kite_a"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_kite_b.png" id="5_kite_b"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_panel.png" id="6_panel"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_split.png" id="7_split"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_thought_bubble.png" id="8_thought"]
+[ext_resource type="Script" path="res://scripts/levels/kite_comic_stage.gd" id="9_stage"]
+[ext_resource type="Script" path="res://scripts/ui/comic_bubble.gd" id="10_bubble"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs/Interact_Choose.tscn" id="11_choose"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs/Interact_Reel.tscn" id="12_reel"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem07_wind.tres" id="13_winddata"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem07_reel.tres" id="14_reeldata"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_hand_kite.png" id="15_hand_hold"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_dialogue_tag.png" id="16_tag"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_half_sky.png" id="17_half_sky"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_my_kite.png" id="18_my_kite"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_needle.png" id="20_needle"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_fly_reel.png" id="21_fly_reel"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_fly_hand.png" id="22_fly_hand"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_fly_string.png" id="23_fly_string"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_cloud_soft.png" id="24_cloud_soft"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_sky_fog.png" id="25_sky_fog"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_sky_night.png" id="26_sky_night"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_night_stars.png" id="27_stars"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_dark_cloud_left.png" id="28_dark_left"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_dark_cloud_right.png" id="29_dark_right"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_break_low.png" id="30_break_low"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_break_up.png" id="31_break_up"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_stars"]
+blend_mode = 1
+
+[node name="LevelMemory07" type="Node2D"]
+script = ExtResource("1_entry")
+
+[node name="Sky" type="Sprite2D" parent="."]
+z_index = -21
+texture = ExtResource("2_sky")
+centered = false
+
+[node name="SkyAlt" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = -20
+texture = ExtResource("17_half_sky")
+centered = false
+flip_h = true
+
+[node name="SkyCloud" type="Sprite2D" parent="."]
+z_index = -19
+position = Vector2(-30, -78)
+texture = ExtResource("3_cloud")
+centered = false
+
+[node name="Weather" type="Node2D" parent="."]
+z_index = -3
+
+[node name="FogSky" type="Sprite2D" parent="Weather"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("25_sky_fog")
+centered = false
+
+[node name="NightSky" type="Sprite2D" parent="Weather"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("26_sky_night")
+centered = false
+
+[node name="NightStars" type="Sprite2D" parent="Weather"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_stars")
+texture = ExtResource("27_stars")
+centered = false
+
+[node name="DarkCloudLeft" type="Sprite2D" parent="Weather"]
+visible = false
+modulate = Color(0.46, 0.51, 0.55, 0)
+position = Vector2(-160, 210)
+texture = ExtResource("28_dark_left")
+flip_h = true
+
+[node name="DarkCloudRight" type="Sprite2D" parent="Weather"]
+visible = false
+modulate = Color(0.5, 0.55, 0.6, 0)
+position = Vector2(1509.5, 250)
+texture = ExtResource("29_dark_right")
+
+[node name="SkyStrings" type="Node2D" parent="."]
+z_index = -2
+
+[node name="SmallInk" type="Line2D" parent="SkyStrings"]
+width = 4.4
+default_color = Color(0.14, 0.14, 0.145, 0.95)
+antialiased = true
+
+[node name="SmallCore" type="Line2D" parent="SkyStrings"]
+width = 2.1
+default_color = Color(0.882, 0.898, 0.867, 0.97)
+antialiased = true
+
+[node name="FarInk" type="Line2D" parent="SkyStrings"]
+width = 3.6
+default_color = Color(0.14, 0.14, 0.145, 0.95)
+antialiased = true
+
+[node name="FarCore" type="Line2D" parent="SkyStrings"]
+width = 1.7
+default_color = Color(0.882, 0.898, 0.867, 0.97)
+antialiased = true
+
+[node name="KiteSmall" type="Sprite2D" parent="."]
+position = Vector2(487, 315)
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("4_kite_a")
+
+[node name="KiteFar" type="Sprite2D" parent="."]
+position = Vector2(896, 308)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("5_kite_b")
+
+[node name="KiteMain" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(900, 548)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("18_my_kite")
+
+[node name="ComicPanel" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(1280, 0)
+
+[node name="Paper" type="Sprite2D" parent="ComicPanel"]
+texture = ExtResource("6_panel")
+centered = false
+
+[node name="HoldString" type="Node2D" parent="ComicPanel"]
+visible = false
+
+[node name="Ink" type="Line2D" parent="ComicPanel/HoldString"]
+width = 8.0
+default_color = Color(0.14, 0.14, 0.145, 0.95)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Core" type="Line2D" parent="ComicPanel/HoldString"]
+width = 3.2
+default_color = Color(0.882, 0.898, 0.867, 0.97)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="HandHold" type="Sprite2D" parent="ComicPanel"]
+position = Vector2(-8, 350)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("15_hand_hold")
+centered = false
+
+[node name="Needle" type="Sprite2D" parent="ComicPanel"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(292, 540)
+rotation = -0.18
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("20_needle")
+
+[node name="FlyHand" type="Sprite2D" parent="ComicPanel"]
+visible = false
+z_index = 0
+position = Vector2(224, 585)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("22_fly_hand")
+
+[node name="FlyReel" type="Sprite2D" parent="ComicPanel"]
+visible = false
+z_index = 1
+position = Vector2(185, 570)
+offset = Vector2(5.5, -8.5)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("21_fly_reel")
+
+[node name="Stage" type="Node2D" parent="."]
+z_index = 3
+script = ExtResource("9_stage")
+
+[node name="FlyString" type="Sprite2D" parent="."]
+z_index = 3
+visible = false
+texture = ExtResource("23_fly_string")
+centered = false
+
+[node name="SplitLayer" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="Divider" type="Sprite2D" parent="SplitLayer"]
+visible = false
+position = Vector2(696, 0)
+texture = ExtResource("7_split")
+centered = false
+
+[node name="DividerLeft" type="Sprite2D" parent="SplitLayer"]
+visible = false
+position = Vector2(-48, 0)
+texture = ExtResource("7_split")
+centered = false
+
+[node name="FlyStringBridge" type="Sprite2D" parent="SplitLayer"]
+z_index = 1
+visible = false
+texture = ExtResource("23_fly_string")
+centered = false
+
+[node name="BreakLow" type="Sprite2D" parent="SplitLayer"]
+z_index = 2
+visible = false
+texture = ExtResource("30_break_low")
+centered = false
+
+[node name="BreakUp" type="Sprite2D" parent="SplitLayer"]
+z_index = 2
+visible = false
+texture = ExtResource("31_break_up")
+centered = false
+
+[node name="CloudSweep" type="Sprite2D" parent="."]
+z_index = 4
+visible = false
+position = Vector2(-900, 360)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("24_cloud_soft")
+
+[node name="Question" type="Control" parent="."]
+z_index = 4
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Bg" type="Sprite2D" parent="Question"]
+position = Vector2(900, 372)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("8_thought")
+
+[node name="Label" type="Label" parent="Question"]
+offset_left = 660.0
+offset_top = 326.0
+offset_right = 1140.0
+offset_bottom = 418.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "The sky is ___"
+
+[node name="Interacts" type="Node2D" parent="."]
+z_index = 5
+
+[node name="CardsHost" type="Node2D" parent="Interacts"]
+
+[node name="Wind" parent="Interacts/CardsHost" instance=ExtResource("11_choose")]
+position = Vector2(900, 548)
+data = ExtResource("13_winddata")
+card_size = Vector2(198, 88)
+card_gap = 22.0
+card_radius = 18.0
+card_color = Color(1, 0.996, 0.97, 0.9)
+ink_color = Color(0.2, 0.19, 0.18, 1)
+edge_color = Color(0.38, 0.36, 0.33, 0.9)
+hot_fill = Color(1, 0.95, 0.78, 1)
+hover_grow = 0.075
+text_size = 30
+stage_dialogue = true
+stage_preview_hold = 2.8
+stage_accept_hold = 2.4
+hint_radius_px = 300.0
+hide_on_complete = false
+
+[node name="Reel" parent="Interacts" instance=ExtResource("12_reel")]
+position = Vector2(185, 570)
+data = ExtResource("14_reeldata")
+hit_radius = 200.0
+hint_radius_px = 230.0
+stage_dialogue = true
+snap_delay = 2.0
+tail_hold = 2.6
+hide_on_complete = false
+
+[node name="BubbleLayer" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="Bubble" type="Node2D" parent="BubbleLayer"]
+z_index = 8
+script = ExtResource("10_bubble")
+
+[node name="Text" type="Label" parent="BubbleLayer/Bubble"]
+offset_left = 230.0
+offset_top = 496.0
+offset_right = 1050.0
+offset_bottom = 602.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.19, 0.18, 0.17, 0.92)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Who" type="Label" parent="BubbleLayer/Bubble"]
+visible = false
+offset_left = 232.0
+offset_top = 462.0
+offset_right = 1050.0
+offset_bottom = 494.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.32, 0.3, 0.28, 0.8)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Tag" type="Node2D" parent="BubbleLayer/Bubble"]
+visible = false
+
+[node name="Bg" type="Sprite2D" parent="BubbleLayer/Bubble/Tag"]
+texture = ExtResource("16_tag")
+
+[node name="Name" type="Label" parent="BubbleLayer/Bubble/Tag"]
+offset_left = -52.0
+offset_top = -23.0
+offset_right = 52.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.14, 0.13, 0.12, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+vertical_alignment = 1

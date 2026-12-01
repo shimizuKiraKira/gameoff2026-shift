@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c4j72jqmepw7c"]
+
+[ext_resource type="Script" uid="uid://bicakd3m1m4et" path="res://scripts/levels/level_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" uid="uid://brcohstofim0p" path="res://assets/art/bg_music_room.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://deujuer8nxnkf" path="res://assets/art/fx_glow_soft.png" id="3_glow"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs/Interact_Touch.tscn" id="4_touch"]
+[ext_resource type="Resource" uid="uid://cispdisniae1" path="res://resources/interact_data/mem04_musicbox.tres" id="5_box"]
+[ext_resource type="Script" uid="uid://3motpkiv3nlb" path="res://scripts/levels/monitor_tick.gd" id="6_tick"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs/Interact_Melody.tscn" id="7_melody"]
+[ext_resource type="Resource" uid="uid://cyyws5ei24s8w" path="res://resources/interact_data/mem04_notes.tres" id="8_notes"]
+[ext_resource type="Texture2D" uid="uid://kugcuv4tnkbl" path="res://assets/art/bg_music_room_table.png" id="9_table"]
+[ext_resource type="Texture2D" uid="uid://dh6x2af0vhbvm" path="res://assets/art/prop_winding_key_butterfly.png" id="10_key_butterfly"]
+[ext_resource type="Texture2D" uid="uid://co08tkkon46ya" path="res://assets/art/prop_winding_key_straight.png" id="11_key_straight"]
+
+[node name="LevelMemory04" type="Node2D" unique_id=876935129]
+script = ExtResource("1_entry")
+
+[node name="Backdrop" type="Sprite2D" parent="." unique_id=344792035]
+z_index = -20
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Scenery" type="Node2D" parent="." unique_id=608408267]
+
+[node name="KeyButterfly" type="Sprite2D" parent="Scenery" unique_id=1717038673]
+visible = false
+z_index = -14
+position = Vector2(400, 412)
+rotation = 0.1
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("10_key_butterfly")
+
+[node name="KeyStraight" type="Sprite2D" parent="Scenery" unique_id=1379605435]
+visible = false
+z_index = -14
+position = Vector2(880, 416)
+rotation = -0.06
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_key_straight")
+
+[node name="TableFront" type="Sprite2D" parent="Scenery" unique_id=592290772]
+z_index = -10
+texture = ExtResource("9_table")
+centered = false
+
+[node name="ShadowBox" type="Sprite2D" parent="Scenery" unique_id=1815362504]
+modulate = Color(0.3, 0.21, 0.14, 0.2)
+position = Vector2(640, 436)
+scale = Vector2(1.08, 0.14)
+texture = ExtResource("3_glow")
+
+[node name="Interacts" type="Node2D" parent="." unique_id=1844732051]
+
+[node name="MusicBox" parent="Interacts" unique_id=1358233315 instance=ExtResource("4_touch")]
+position = Vector2(640, 358)
+data = ExtResource("5_box")
+hint_radius_px = 150.0
+appear_on_unlock = false
+look_when_done = true
+
+[node name="Melody" parent="Interacts" unique_id=994815123 instance=ExtResource("7_melody")]
+data = ExtResource("8_notes")
+appear_on_unlock = false
+
+[node name="MonitorTick" type="Node" parent="." unique_id=442170218]
+script = ExtResource("6_tick")

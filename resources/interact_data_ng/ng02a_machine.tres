@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://dddldu5kjwcjg"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_d"]
+[ext_resource type="Script" uid="uid://b6y6wyuu2lu58" path="res://scripts/resources/ng_step.gd" id="2_s"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="3_l"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("3_l")
+text = "Right now... you need these machines just to breathe..."
+big = false
+delay_before = 0.9
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("3_l")
+text = "Why is this happening to you..."
+hold = 2.8
+big = false
+delay_before = 2.4
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("3_l")
+text = "I'd trade places with you if I could..."
+big = false
+delay_before = 2.4
+
+[sub_resource type="Resource" id="S0"]
+script = ExtResource("2_s")
+radius_px = 96.0
+sfx = &"ng_beep"
+
+[resource]
+script = ExtResource("1_d")
+interact_id = &"ng02a_machine"
+title = "The Machines"
+steps = Array[Resource]([SubResource("S0")])
+completion_lines = Array[Resource]([SubResource("L0"), SubResource("L1"), SubResource("L2")])
+sfx_success = &"ng_beep"
+settle = 1.2

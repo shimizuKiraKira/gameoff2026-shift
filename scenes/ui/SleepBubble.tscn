@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/sleep_bubble.gd" id="1_bubble"]
+
+[node name="SleepBubble" type="Node2D"]
+script = ExtResource("1_bubble")
+
+[node name="Skin" type="Sprite2D" parent="."]
+
+[node name="Text" type="Label" parent="."]
+offset_left = -180.0
+offset_top = -60.0
+offset_right = 180.0
+offset_bottom = 60.0

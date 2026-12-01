@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 load_steps=2]
+
+[ext_resource type="Script" path="res://scripts/resources/interact_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem08b_lamp"
+title = "The Lamp"
+prompt = "(pull the lamp switch down)"
+sfx_open = &""
+sfx_success = &"switch"
+sfx_miss = &"switch"
+settle = 18.0

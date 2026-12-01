@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://cy30acyfjt72a"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="2_line"]
+
+[sub_resource type="Resource" id="Line_weather"]
+script = ExtResource("2_line")
+text = "Such nice weather..."
+hold = 2.0
+big = false
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Line_g1"]
+script = ExtResource("2_line")
+text = "Nice and cozy here with Grandma, huh?"
+hold = 2.0
+big = false
+speaker = "Grandma"
+
+[sub_resource type="Resource" id="Line_g2"]
+script = ExtResource("2_line")
+text = "It's a pity, though—your mom and dad'll be here to pick you up in a couple of days."
+hold = 2.0
+big = false
+speaker = "Grandma"
+
+[sub_resource type="Resource" id="Line_g3"]
+script = ExtResource("2_line")
+text = "Come back and play with Grandma after that, won't you? I'll cut you a big slice of watermelon!"
+hold = 2.0
+big = false
+speaker = "Grandma"
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem05_lie_down"
+title = "Lie Back"
+completion_lines = Array[Resource]([SubResource("Line_weather")])
+sfx_open = &"cloth"
+sfx_success = &""
+sfx_miss = &""
+sfx_tail = &"cloud"
+stop_cicada = true
+cicada_fade = 2.6
+scene_lines = Array[Resource]([SubResource("Line_g1"), SubResource("Line_g2"), SubResource("Line_g3")])
+settle = 0.0

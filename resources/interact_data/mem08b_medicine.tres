@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 load_steps=2]
+
+[ext_resource type="Script" path="res://scripts/resources/interact_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem08b_medicine"
+title = "Medicine and Candy"
+prompt = "(tap the cap off the bottle)"
+prompt_after = "(put the pill in my palm)"
+sfx_open = &"cap"
+sfx_success = &"cap"
+sfx_miss = &"rattle"
+settle = 5.0

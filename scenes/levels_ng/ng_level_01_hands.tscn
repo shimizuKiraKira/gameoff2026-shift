@@ -1,0 +1,318 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_entry.gd" id="1_entry"]
+[ext_resource type="Script" path="res://scripts/levels_ng/ng_oxi_guide.gd" id="31_guide"]
+[ext_resource type="Script" path="res://scripts/levels_ng/ng_office_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://scripts/levels_ng/ng_bubble.gd" id="3_bubble"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2641.PNG" id="4_cab"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2642.PNG" id="5_box"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互2/IMG_2657.PNG" id="6_banner"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互2/IMG_2658.PNG" id="7_ripple"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互2/IMG_2659.PNG" id="8_basin"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互3/IMG_2663.PNG" id="9_armup"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互3/IMG_2663_OXI.PNG" id="34_armoxi"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互4/IMG_2675.PNG" id="32_cloth"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互4/IMG_2674.PNG" id="33_nanaarm"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互2/IMG_2659_ripple.PNG" id="31_ripple"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互5/IMG_2685.PNG" id="13_vent"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互5/IMG_2686.PNG" id="14_armlayer"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互5/IMG_2687.PNG" id="15_torso"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互6/IMG_2694.PNG" id="18_dim"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2654.PNG" id="28_frame"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2640.JPG" id="29_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2638.PNG" id="30_mat"]
+[ext_resource type="Texture2D" path="res://assets/art/fx_glow_soft.png" id="19_glow"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs_ng/InteractNg_MusicBox.tscn" id="20_ibox"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs_ng/InteractNg_Towel.tscn" id="21_itowel"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs_ng/InteractNg_Oximeter.tscn" id="22_ioxi"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs_ng/InteractNg_Blanket.tscn" id="23_iblanket"]
+[ext_resource type="Resource" path="res://resources/interact_data_ng/ng01_musicbox.tres" id="24_dbox"]
+[ext_resource type="Resource" path="res://resources/interact_data_ng/ng01_towel.tres" id="25_dtowel"]
+[ext_resource type="Resource" path="res://resources/interact_data_ng/ng01_oximeter.tres" id="26_doxi"]
+[ext_resource type="Resource" path="res://resources/interact_data_ng/ng01_blanket.tres" id="27_dblanket"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互6/竖着的边框截断.png" id="35_div"]
+
+[node name="NgLevel01Hands" type="Node2D"]
+script = ExtResource("1_entry")
+hold_finish = true
+
+[node name="Back" type="ColorRect" parent="."]
+z_index = -100
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Acts" type="Node2D" parent="."]
+
+[node name="Cabinet" type="Node2D" parent="Acts"]
+
+[node name="Bg" type="Sprite2D" parent="Acts/Cabinet"]
+texture = ExtResource("29_bg")
+centered = false
+
+[node name="CabinetArt" type="Sprite2D" parent="Acts/Cabinet"]
+position = Vector2(398.6, 290)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("4_cab")
+centered = false
+
+[node name="Targets" type="Node2D" parent="Acts/Cabinet"]
+
+[node name="CabinetSlot" type="Node2D" parent="Acts/Cabinet/Targets"]
+position = Vector2(639.5, 238)
+
+[node name="Interacts" type="Node2D" parent="Acts/Cabinet"]
+
+[node name="MusicBox" parent="Acts/Cabinet/Interacts" instance=ExtResource("20_ibox")]
+z_index = 30
+data = ExtResource("24_dbox")
+land_offset = Vector2(0, 17)
+hint_offset = Vector2(0, 6)
+hint_radius_px = 0.0
+idle_rings = false
+
+[node name="Matte" type="Sprite2D" parent="Acts/Cabinet"]
+z_index = 40
+texture = ExtResource("30_mat")
+centered = false
+
+[node name="Basin" type="Node2D" parent="Acts"]
+visible = false
+
+[node name="Paper" type="ColorRect" parent="Acts/Basin"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="TopBand" type="ColorRect" parent="Acts/Basin"]
+offset_right = 1280.0
+offset_bottom = 272.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Bg" type="Sprite2D" parent="Acts/Basin"]
+texture = ExtResource("29_bg")
+centered = false
+
+[node name="Banner" type="Sprite2D" parent="Acts/Basin"]
+texture = ExtResource("6_banner")
+centered = false
+
+[node name="Ripple" type="Sprite2D" parent="Acts/Basin"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(32, -68)
+texture = ExtResource("31_ripple")
+centered = false
+
+[node name="BasinArt" type="Sprite2D" parent="Acts/Basin"]
+position = Vector2(40, -68)
+texture = ExtResource("7_ripple")
+centered = false
+
+[node name="Targets" type="Node2D" parent="Acts/Basin"]
+
+[node name="BasinWater" type="Node2D" parent="Acts/Basin/Targets"]
+position = Vector2(446, 92)
+
+[node name="Forearm" type="Node2D" parent="Acts/Basin/Targets"]
+position = Vector2(500, 372)
+
+[node name="Interacts" type="Node2D" parent="Acts/Basin"]
+
+[node name="Towel" parent="Acts/Basin/Interacts" instance=ExtResource("21_itowel")]
+z_index = 30
+data = ExtResource("25_dtowel")
+hide_on_complete = true
+hint_radius_px = 96.0
+land_offset = Vector2(0, 12)
+
+[node name="Arm" type="Node2D" parent="Acts"]
+visible = false
+
+[node name="Paper" type="ColorRect" parent="Acts/Arm"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="TopBand" type="ColorRect" parent="Acts/Arm"]
+offset_right = 1280.0
+offset_bottom = 272.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Bg" type="Sprite2D" parent="Acts/Arm"]
+texture = ExtResource("29_bg")
+centered = false
+
+[node name="NanaCloth" type="Sprite2D" parent="Acts/Arm"]
+modulate = Color(1, 1, 1, 0)
+visible = false
+texture = ExtResource("32_cloth")
+centered = false
+
+[node name="Banner" type="Sprite2D" parent="Acts/Arm"]
+texture = ExtResource("9_armup")
+centered = false
+
+[node name="NanaArm" type="Sprite2D" parent="Acts/Arm"]
+modulate = Color(1, 1, 1, 0)
+visible = false
+texture = ExtResource("33_nanaarm")
+centered = false
+
+[node name="TipLight" type="Node2D" parent="Acts/Arm"]
+visible = false
+position = Vector2(807, 209)
+scale = Vector2(0.9, 0.9)
+
+[node name="Glow" type="Sprite2D" parent="Acts/Arm/TipLight"]
+z_index = 2
+scale = Vector2(0.13, 0.13)
+modulate = Color(1, 1, 1, 0.9)
+texture = ExtResource("19_glow")
+
+[node name="Targets" type="Node2D" parent="Acts/Arm"]
+
+[node name="Finger" type="Node2D" parent="Acts/Arm/Targets"]
+position = Vector2(807, 209)
+
+[node name="Interacts" type="Node2D" parent="Acts/Arm"]
+
+[node name="Oximeter" parent="Acts/Arm/Interacts" instance=ExtResource("22_ioxi")]
+z_index = 30
+data = ExtResource("26_doxi")
+hint_radius_px = 0.0
+
+[node name="Slide" type="Node2D" parent="Acts"]
+visible = false
+
+[node name="Bed" type="Node2D" parent="Acts/Slide"]
+
+[node name="Paper" type="ColorRect" parent="Acts/Slide/Bed"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Torso" type="Sprite2D" parent="Acts/Slide/Bed"]
+position = Vector2(414, 0)
+texture = ExtResource("15_torso")
+centered = false
+
+[node name="ArmLayer" type="Sprite2D" parent="Acts/Slide/Bed"]
+z_index = 4
+position = Vector2(499, 141)
+texture = ExtResource("14_armlayer")
+centered = false
+
+[node name="Vent" type="Sprite2D" parent="Acts/Slide/Bed"]
+z_index = 5
+texture = ExtResource("13_vent")
+centered = false
+
+[node name="Divider" type="Sprite2D" parent="Acts/Slide/Bed"]
+position = Vector2(-256, 0)
+z_index = 6
+texture = ExtResource("35_div")
+centered = false
+
+[node name="Targets" type="Node2D" parent="Acts/Slide/Bed"]
+
+[node name="BlanketRest" type="Node2D" parent="Acts/Slide/Bed/Targets"]
+position = Vector2(871, 486)
+
+[node name="Interacts" type="Node2D" parent="Acts/Slide/Bed"]
+
+[node name="Blanket" parent="Acts/Slide/Bed/Interacts" instance=ExtResource("23_iblanket")]
+z_index = 3
+data = ExtResource("27_dblanket")
+hint_alpha_mul = 0.0
+hint_radius_px = 210.0
+
+[node name="Cabinet2" type="Node2D" parent="Acts/Slide"]
+position = Vector2(1280, 0)
+
+[node name="Bg" type="Sprite2D" parent="Acts/Slide/Cabinet2"]
+texture = ExtResource("29_bg")
+centered = false
+
+[node name="CabinetArt" type="Sprite2D" parent="Acts/Slide/Cabinet2"]
+position = Vector2(398.6, 290)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("4_cab")
+centered = false
+
+[node name="BoxArt" type="Sprite2D" parent="Acts/Slide/Cabinet2"]
+position = Vector2(639.5, 255)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("5_box")
+
+[node name="Matte" type="Sprite2D" parent="Acts/Slide/Cabinet2"]
+z_index = 40
+texture = ExtResource("30_mat")
+centered = false
+
+[node name="Dim" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 50
+position = Vector2(-507, -1324)
+scale = Vector2(1.784, 3.378)
+texture = ExtResource("18_dim")
+centered = false
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 12
+
+[node name="Bubble" type="Node2D" parent="Overlay"]
+script = ExtResource("3_bubble")
+
+[node name="OxiGuide" type="Node2D" parent="Overlay"]
+script = ExtResource("31_guide")
+
+[node name="Bubbles" type="Node2D" parent="Overlay"]
+
+[node name="FrameLayer" type="CanvasLayer" parent="."]
+layer = 14
+
+[node name="Frame" type="Sprite2D" parent="FrameLayer"]
+texture = ExtResource("28_frame")
+centered = false
+
+[node name="BlackoutLayer" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="Black" type="ColorRect" parent="BlackoutLayer"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="IntroText" type="Label" parent="BlackoutLayer"]
+offset_left = 13.0
+offset_top = -40.0
+offset_right = 1293.0
+offset_bottom = 680.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroText2" type="Label" parent="BlackoutLayer"]
+offset_left = 9.5
+offset_top = 37.0
+offset_right = 1289.5
+offset_bottom = 757.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 64
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stage" type="Node2D" parent="."]
+script = ExtResource("2_stage")

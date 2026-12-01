@@ -1,0 +1,169 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/sun_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/art/bg_sky_grass.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/fx_glow_soft.png" id="3_glow"]
+[ext_resource type="Texture2D" path="res://assets/art/fx_rays.png" id="4_rays"]
+[ext_resource type="Texture2D" path="res://assets/art/prop_sun_red.png" id="5_sunred"]
+[ext_resource type="Texture2D" path="res://assets/art/prop_sun_green.png" id="6_sungreen"]
+[ext_resource type="Script" path="res://scripts/levels/sun_reveal.gd" id="7_sun"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs/Interact_FillWord.tscn" id="8_fill"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem03_sun.tres" id="10_sundata"]
+[ext_resource type="Texture2D" path="res://assets/art/prop_donut.png" id="11_donut"]
+[ext_resource type="Script" path="res://scripts/levels/sweet_reveal.gd" id="12_sweet"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_comic_split.png" id="13_split"]
+[ext_resource type="Texture2D" path="res://assets/art/prop_tangtang_watermelon.png" id="14_tang"]
+[ext_resource type="Texture2D" path="res://assets/art/prop_sun_outline.png" id="15_sunoutline"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_thought_bubble.png" id="16_thought"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_sky_speech.png" id="17_speech"]
+[ext_resource type="Script" path="res://scripts/levels/sun_speech.gd" id="18_speech"]
+[ext_resource type="PackedScene" path="res://scenes/levels/TangtangBubble.tscn" id="19_tbub"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[node name="LevelMemory03" type="Node2D"]
+script = ExtResource("1_entry")
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -20
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="TangTang" type="Sprite2D" parent="."]
+z_index = -5
+position = Vector2(236, 463)
+texture = ExtResource("14_tang")
+
+[node name="SunOutline" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(990, 130)
+texture = ExtResource("15_sunoutline")
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="PaperShadow" type="Sprite2D" parent="Scenery"]
+modulate = Color(0.3, 0.21, 0.14, 0.13)
+position = Vector2(865, 662)
+scale = Vector2(3.4, 0.32)
+texture = ExtResource("3_glow")
+
+[node name="SunReveal" type="Node2D" parent="Scenery"]
+script = ExtResource("7_sun")
+watch_interact_id = &"mem03_sun"
+variant_green = &"green"
+variant_sweet = &"sweet"
+green_texture = ExtResource("6_sungreen")
+
+[node name="Wash" type="Sprite2D" parent="Scenery/SunReveal"]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.72, 0.42, 0)
+position = Vector2(900, 620)
+scale = Vector2(5.86, 5.86)
+texture = ExtResource("3_glow")
+
+[node name="Rays" type="Sprite2D" parent="Scenery/SunReveal"]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.76, 0.52, 0)
+position = Vector2(990, 130)
+scale = Vector2(1.48, 1.48)
+texture = ExtResource("4_rays")
+
+[node name="Halo" type="Sprite2D" parent="Scenery/SunReveal"]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.55, 0.34, 0)
+position = Vector2(990, 130)
+scale = Vector2(2.03, 2.03)
+texture = ExtResource("3_glow")
+
+[node name="Sun" type="Sprite2D" parent="Scenery/SunReveal"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(990, 130)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_sunred")
+
+[node name="SweetReveal" type="Node2D" parent="Scenery"]
+script = ExtResource("12_sweet")
+watch_interact_id = &"mem03_sun"
+variant_sweet = &"sweet"
+position = Vector2(990, 130)
+halo_size_px = 400.0
+halo_alpha = 0.16
+
+[node name="Halo" type="Sprite2D" parent="Scenery/SweetReveal"]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.8, 0.78, 0)
+scale = Vector2(1.68, 1.68)
+texture = ExtResource("3_glow")
+
+[node name="Donut" type="Sprite2D" parent="Scenery/SweetReveal"]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("11_donut")
+
+[node name="ComicSplit" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="Bg" type="Sprite2D" parent="ComicSplit"]
+centered = false
+texture = ExtResource("13_split")
+
+[node name="Interacts" type="Node2D" parent="."]
+
+[node name="Sun" parent="Interacts" instance=ExtResource("8_fill")]
+position = Vector2(865, 545)
+data = ExtResource("10_sundata")
+paper_texture = ExtResource("16_thought")
+paper_scale = 1.0
+sentence_baseline = -48.0
+sentence_size = 44
+blank_width = 190.0
+two_line = true
+second_line_y = -8.0
+chip_size = Vector2(158, 62)
+chip_gap = 10.0
+chip_y = 34.0
+shuffle_chips = false
+chip_letters = true
+silent_preview_hold = 4.3
+ink_color = Color(0.15, 0.14, 0.12, 1)
+appear_on_unlock = false
+hint_offset = Vector2(0, -150)
+hint_radius_px = 300.0
+
+[node name="SkySpeech" type="Node2D" parent="."]
+z_index = 10
+script = ExtResource("18_speech")
+line_key = "Tangtang! Come give Grandma a hand!"
+speaker_key = "Grandma"
+
+[node name="Bg" type="Sprite2D" parent="SkySpeech"]
+modulate = Color(1, 1, 1, 0.84)
+position = Vector2(855, 180)
+texture = ExtResource("17_speech")
+
+[node name="Speaker" type="Label" parent="SkySpeech"]
+offset_left = 545.0
+offset_top = 74.0
+offset_right = 830.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.24, 0.21, 0.18, 1)
+theme_override_font_sizes/font_size = 27
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="SkySpeech"]
+offset_left = 540.0
+offset_top = 118.0
+offset_right = 1168.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.13, 0.12, 0.11, 1)
+theme_override_font_sizes/font_size = 46
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TangtangBubble" parent="." instance=ExtResource("19_tbub")]
+z_index = 12
+position = Vector2(245, 160)

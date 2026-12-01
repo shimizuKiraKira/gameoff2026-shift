@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/cg/cg_kite_away.gd" id="1_cg"]
+[ext_resource type="Script" path="res://scripts/ui/ink_line_box.gd" id="2_box"]
+[ext_resource type="Texture2D" path="res://assets/art/cg/cg_sky.png" id="3_sky"]
+[ext_resource type="Texture2D" path="res://assets/art/cg/cg_kite.png" id="4_kite"]
+[ext_resource type="Texture2D" path="res://assets/art/stage2/ui_cry_bubble.png" id="5_bubble"]
+[ext_resource type="Texture2D" path="res://assets/art/kc_cloud.png" id="6_cloud"]
+
+[node name="CgKiteAway" type="Node2D"]
+script = ExtResource("1_cg")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(560, 420)
+zoom = Vector2(1.08, 1.08)
+
+[node name="Shake" type="Node2D" parent="."]
+
+[node name="Sky" type="Sprite2D" parent="Shake"]
+z_index = -20
+position = Vector2(640, 360)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("3_sky")
+
+[node name="Clouds" type="Sprite2D" parent="Shake"]
+z_index = -10
+position = Vector2(640, 360)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_cloud")
+
+[node name="Kite" type="Sprite2D" parent="Shake"]
+position = Vector2(760, 300)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_kite")
+
+[node name="CloudVeil" type="Sprite2D" parent="Shake"]
+z_index = 2
+position = Vector2(810, 480)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("6_cloud")
+flip_h = true
+modulate = Color(1, 1, 1, 0)
+
+[node name="BoxLayer" type="CanvasLayer" parent="."]
+layer = 12
+
+[node name="Box" type="Node2D" parent="BoxLayer"]
+script = ExtResource("2_box")
+box = Rect2(108, 486, 500, 126)
+corner = 20.0
+text_size = 30
+pad_x = 30.0
+bubble_shape = true
+bubble_texture = ExtResource("5_bubble")
+bubble_frame = Rect2(20, 410, 680, 262)

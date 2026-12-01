@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Script" path="res://scripts/resources/dialogue_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://resources/environments/env_cry.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_memory_07_cry.tscn" id="4_scene"]
+
+[sub_resource type="Resource" id="Line_cry"]
+script = ExtResource("2_line")
+text = "Waaah... my kite!!"
+speaker = "Tangtang"
+hold = 5.0
+big = false
+delay_before = 0.45
+
+[sub_resource type="Resource" id="Line_magic"]
+script = ExtResource("2_line")
+text = "Aw, don't cry. Look—Daddy did a little magic!"
+speaker = "Papa"
+hold = 2.4
+big = false
+
+[sub_resource type="Resource" id="Line_fav"]
+script = ExtResource("2_line")
+text = "That's your favorite candy, isn't it?"
+speaker = "Papa"
+hold = 2.4
+big = false
+
+[sub_resource type="Resource" id="Line_here"]
+script = ExtResource("2_line")
+text = "Only kids who don't cry get some."
+speaker = "Papa"
+hold = 2.4
+big = false
+
+[sub_resource type="Resource" id="Line_later"]
+script = ExtResource("2_line")
+text = "Later, Daddy'll make lots and lots of pretty kites with you!"
+speaker = "Papa"
+hold = 3.0
+big = false
+
+[sub_resource type="Resource" id="Line_promise"]
+script = ExtResource("2_line")
+text = "Mm... really...？"
+speaker = "Tangtang"
+hold = 3.0
+big = false
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"memory_07_cry"
+title = "The Park"
+scene = ExtResource("4_scene")
+interact_order = Array[StringName]([&"mem07_candy"])
+opening_lines = Array[Resource]([])
+closing_lines = Array[Resource]([])
+comic_lines = Array[Resource]([SubResource("Line_cry"), SubResource("Line_magic"), SubResource("Line_fav"), SubResource("Line_here"), SubResource("Line_later"), SubResource("Line_promise")])
+environment = ExtResource("3_env")
+run_kind = 1
+frame_style = 5
+intro_ready_delay = 20.0

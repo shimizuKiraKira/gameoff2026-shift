@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://cispdisniae1"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem04_musicbox"
+title = "The Music Box"
+sfx_pick = &"whoosh"
+sfx_open = &"open_musicbox"
+sfx_success = &""
+change_music = false
+settle = 2.6

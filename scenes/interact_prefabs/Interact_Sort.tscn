@@ -1,0 +1,96 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interact/interact_sort.gd" id="1_sort"]
+[ext_resource type="Texture2D" path="res://assets/art/prop_hand.png" id="2_hand"]
+[ext_resource type="Texture2D" path="res://assets/art/prop_clothespin.png" id="3_peg"]
+[ext_resource type="Texture2D" path="res://assets/art/fx_glow_soft.png" id="4_glow"]
+[ext_resource type="Script" path="res://scripts/ui/speech_bubble.gd" id="5_bubble"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[node name="InteractSort" type="Node2D"]
+script = ExtResource("1_sort")
+hand_tip_uv = Vector2(0.194, 0.004)
+
+[node name="Item0" type="Sprite2D" parent="."]
+position = Vector2(310, 226)
+z_index = 2
+
+[node name="Item1" type="Sprite2D" parent="."]
+position = Vector2(530, 226)
+z_index = 2
+
+[node name="Item2" type="Sprite2D" parent="."]
+position = Vector2(750, 226)
+z_index = 2
+
+[node name="Item3" type="Sprite2D" parent="."]
+position = Vector2(970, 226)
+z_index = 2
+
+[node name="Hand" type="Sprite2D" parent="."]
+position = Vector2(1160, 648)
+rotation = -0.35
+texture = ExtResource("2_hand")
+z_index = 3
+
+[node name="Peg" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(1110, 500)
+rotation = 0.62
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("3_peg")
+z_index = 4
+
+[node name="CryBubble" type="Node2D" parent="."]
+visible = false
+position = Vector2(1092, 521)
+z_index = 5
+script = ExtResource("5_bubble")
+body = Rect2(-118, -112, 236, 186)
+tail_tip = Vector2(96, 96)
+tail_half = 0.0
+
+[node name="Text" type="Label" parent="CryBubble"]
+offset_left = -96.0
+offset_top = -88.0
+offset_right = 96.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.3, 0.26, 0.22, 1)
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="RedGlow" type="Sprite2D" parent="."]
+modulate = Color(1, 0.34, 0.3, 0)
+position = Vector2(1102, 513)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("4_glow")
+z_index = 5
+
+[node name="RedCore" type="Sprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.62, 0.55, 0)
+position = Vector2(1102, 513)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("4_glow")
+z_index = 6
+
+[node name="Prompt" type="Label" parent="."]
+offset_left = 340.0
+offset_top = 78.0
+offset_right = 940.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.28, 0.32, 0.3, 0.8)
+theme_override_colors/font_shadow_color = Color(1, 0.99, 0.96, 0.7)
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

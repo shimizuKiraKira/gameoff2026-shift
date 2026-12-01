@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Resource" path="res://resources/environments/env_kitchen.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_memory_01.tscn" id="4_scene"]
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"memory_01"
+title = "The Kitchen"
+scene = ExtResource("4_scene")
+interact_order = Array[StringName]([&"mem01_basket"])
+dialogue_box = true
+environment = ExtResource("3_env")

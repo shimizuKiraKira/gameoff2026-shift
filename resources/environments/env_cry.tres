@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnvironmentState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/environment_state.gd" id="1_env"]
+
+[resource]
+script = ExtResource("1_env")
+blur = 4.8
+white = 0.05
+desat = 0.0
+vignette = 0.34
+grain = 0.022
+music_db = -14.0
+cicada_db = -34.0
+monitor_db = -37.0
+monitor_pitch = 0.9
+fade = 2.0
+music_path = "res://assets/audio/bgm_sweettime.wav"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnvironmentState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/environment_state.gd" id="1_env"]
+
+[resource]
+script = ExtResource("1_env")
+desat = 0.0
+vignette = 0.0
+grain = 0.0
+narration_ink = 1.0
+focus_duration = 0.0
+music_db = -10.0
+cicada_db = -60.0
+monitor_db = -60.0
+monitor_pitch = 1.0
+fade = 3.0
+music_path = "res://assets/audio/bgm_ending_sweetdream.wav"
+amb_path = ""
+amb_db = -60.0
+monitor_path = ""

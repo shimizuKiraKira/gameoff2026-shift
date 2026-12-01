@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/interact/interact_offer.gd" id="1_offer"]
+
+[node name="InteractOffer" type="Node2D"]
+script = ExtResource("1_offer")
+
+[node name="Item" type="Sprite2D" parent="."]
+
+[node name="Prompt" type="Label" parent="."]
+offset_left = -320.0
+offset_top = -104.0
+offset_right = 320.0
+offset_bottom = -62.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.34, 0.32, 0.28, 0.82)
+theme_override_colors/font_shadow_color = Color(1, 0.99, 0.96, 0.78)
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

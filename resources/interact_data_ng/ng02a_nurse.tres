@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://cp0gmebtag7kn"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_d"]
+[ext_resource type="Script" uid="uid://b6y6wyuu2lu58" path="res://scripts/resources/ng_step.gd" id="2_s"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="3_l"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("3_l")
+text = "We'll take good care of her, Dad."
+big = false
+delay_before = 0.7
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("3_l")
+text = "Her condition's still unstable, I'm afraid."
+hold = 3.2
+big = false
+delay_before = 2.4
+
+[sub_resource type="Resource" id="S0"]
+script = ExtResource("2_s")
+radius_px = 110.0
+sfx = &"ng_pick"
+
+[resource]
+script = ExtResource("1_d")
+interact_id = &"ng02a_nurse"
+title = "The Nurse"
+steps = Array[Resource]([SubResource("S0")])
+completion_lines = Array[Resource]([SubResource("L0"), SubResource("L1")])
+sfx_success = &"ng_pick"
+settle = 1.0

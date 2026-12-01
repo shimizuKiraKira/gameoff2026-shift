@@ -1,0 +1,298 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_entry.gd" id="1_entry"]
+[ext_resource type="Script" path="res://scripts/levels/sleep_panel_stage.gd" id="2_stage"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs/SleepBeat.tscn" id="4_beat"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SleepBubble.tscn" id="5_bubble"]
+[ext_resource type="Shader" path="res://assets/shaders/sleep_blur.gdshader" id="6_blur"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem08b_towel.tres" id="7_towel"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem08b_medicine.tres" id="8_medicine"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem08b_words.tres" id="9_words"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem08b_wind.tres" id="10_wind"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem08b_lamp.tres" id="11_lamp"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem08b_sleep.tres" id="12_sleep"]
+[ext_resource type="Texture2D" path="res://assets/art/office_stage1/1MusicBox/prop_music_box_body.PNG" id="13_box"]
+[ext_resource type="Texture2D" path="res://assets/art/office_stage1/1MusicBox/prop_music_box_lid.PNG" id="14_lid"]
+[ext_resource type="Texture2D" path="res://assets/art/office_stage1/1MusicBox/Butterfly Winding Key.PNG" id="15_key"]
+[ext_resource type="Texture2D" path="res://assets/art/office_stage1/1MusicBox/Straight Bar Winding Key.PNG" id="16_keybar"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem08b_light.tres" id="17_light"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("6_blur")
+shader_parameter/strength = 0.0
+shader_parameter/max_lod = 3.6
+shader_parameter/desat = 0.28
+shader_parameter/dim = 0.06
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[node name="LevelMemory08v2" type="Node2D"]
+script = ExtResource("1_entry")
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -30
+centered = false
+
+[node name="Stage" type="Node2D" parent="."]
+script = ExtResource("2_stage")
+
+[node name="Panels" type="Node2D" parent="Stage"]
+
+[node name="LeftCell" type="ColorRect" parent="Stage/Panels"]
+offset_left = 38.0
+offset_top = 23.0
+offset_right = 575.0
+offset_bottom = 703.0
+mouse_filter = 2
+color = Color(0.969, 0.949, 0.91, 1)
+
+[node name="RightCell" type="ColorRect" parent="Stage/Panels"]
+offset_left = 659.0
+offset_top = 23.0
+offset_right = 1253.0
+offset_bottom = 703.0
+mouse_filter = 2
+color = Color(0.969, 0.949, 0.91, 1)
+
+[node name="LeftGirl" type="Sprite2D" parent="Stage/Panels"]
+position = Vector2(4, 3)
+centered = false
+
+[node name="LeftGirlAfter" type="Sprite2D" parent="Stage/Panels"]
+visible = false
+z_index = 1
+position = Vector2(-11, 3)
+centered = false
+
+[node name="LeftBear" type="Sprite2D" parent="Stage/Panels"]
+visible = false
+position = Vector2(-11, 3)
+centered = false
+
+[node name="LeftPalm" type="Sprite2D" parent="Stage/Panels"]
+visible = false
+position = Vector2(-6, 3)
+centered = false
+
+[node name="RightDrawers" type="Sprite2D" parent="Stage/Panels"]
+position = Vector2(688, 250)
+centered = false
+
+[node name="RightShelf" type="Sprite2D" parent="Stage/Panels"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(720, 282)
+centered = false
+
+[node name="DimBlock" type="Sprite2D" parent="Stage/Panels"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(660, 358)
+centered = false
+
+[node name="RightNight" type="Sprite2D" parent="Stage/Panels"]
+visible = false
+position = Vector2(640, 20)
+centered = false
+
+[node name="RightHand" type="Sprite2D" parent="Stage/Panels"]
+z_index = 14
+position = Vector2(860, 10)
+centered = false
+
+[node name="FrameSplit" type="Sprite2D" parent="Stage"]
+z_index = 8
+centered = false
+
+[node name="FrameTall" type="Sprite2D" parent="Stage"]
+visible = false
+z_index = 8
+centered = false
+
+[node name="TableLine" type="Sprite2D" parent="Stage"]
+z_index = 2
+centered = false
+position = Vector2(597.8, 290)
+scale = Vector2(1.0034, 1)
+
+[node name="Items" type="Node2D" parent="Stage"]
+
+[node name="Bottle" type="Sprite2D" parent="Stage/Items"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(772, 137)
+centered = false
+
+[node name="BottleCap" type="Sprite2D" parent="Stage/Items"]
+z_index = 12
+modulate = Color(1, 1, 1, 0)
+position = Vector2(772, 137)
+centered = false
+
+[node name="Candy" type="Sprite2D" parent="Stage/Items"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(1028, 294)
+
+[node name="Lamp" type="Sprite2D" parent="Stage/Items"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(710, 20)
+centered = false
+
+[node name="TowelFace" type="Sprite2D" parent="Stage/Items"]
+z_index = 14
+modulate = Color(1, 1, 1, 0)
+position = Vector2(274.2, 187)
+rotation = 0.0925
+scale = Vector2(0.816, 0.816)
+
+[node name="Musicbox" type="Sprite2D" parent="Stage/Items"]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(1066, 233)
+scale = Vector2(0.816, 0.816)
+texture = ExtResource("13_box")
+
+[node name="Lid" type="Sprite2D" parent="Stage/Items/Musicbox"]
+position = Vector2(0, -79)
+scale = Vector2(0.97, 0.97)
+texture = ExtResource("14_lid")
+
+[node name="LampFixture" type="Node2D" parent="Stage"]
+z_index = 61
+
+[node name="Board" type="Sprite2D" parent="Stage/LampFixture"]
+position = Vector2(30, 10)
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="Stage/LampFixture"]
+position = Vector2(41, 21)
+centered = false
+
+[node name="WarmGlow" type="Sprite2D" parent="Stage"]
+z_index = 51
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(790, 250)
+
+[node name="Dim" type="ColorRect" parent="Stage"]
+z_index = 50
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="White" type="ColorRect" parent="Stage"]
+z_index = 66
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Black" type="ColorRect" parent="Stage"]
+z_index = 60
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Bubbles" type="Node2D" parent="Stage"]
+z_index = 70
+
+[node name="Bubble31" parent="Stage/Bubbles" instance=ExtResource("5_bubble")]
+position = Vector2(904, 547)
+padding = Vector2(70, 46)
+font_size = 30
+
+[node name="Bubble33" parent="Stage/Bubbles" instance=ExtResource("5_bubble")]
+position = Vector2(962, 555)
+light_text = false
+font_size = 26
+
+[node name="Bubble34" parent="Stage/Bubbles" instance=ExtResource("5_bubble")]
+position = Vector2(995, 140)
+scale = Vector2(0.9, 0.9)
+font_size = 24
+
+[node name="Bubble35" parent="Stage/Bubbles" instance=ExtResource("5_bubble")]
+position = Vector2(944, 158)
+scale = Vector2(0.77, 0.77)
+font_size = 44
+
+[node name="Bubble38" parent="Stage/Bubbles" instance=ExtResource("5_bubble")]
+position = Vector2(650, 558)
+font_size = 32
+
+[node name="Blur" type="CanvasLayer" parent="Stage"]
+layer = 7
+
+[node name="Rect" type="ColorRect" parent="Stage/Blur"]
+material = SubResource("ShaderMaterial_blur")
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Interacts" type="Node2D" parent="."]
+
+[node name="Light" parent="Interacts" instance=ExtResource("4_beat")]
+z_index = 62
+beat = 6
+data = ExtResource("17_light")
+hint_offset = Vector2(234, 195)
+hint_radius_px = 210.0
+hide_on_complete = true
+
+[node name="Towel" parent="Interacts" instance=ExtResource("4_beat")]
+z_index = 12
+beat = 0
+snap_radius = 185.0
+data = ExtResource("7_towel")
+hint_offset = Vector2(300, 210)
+hint_radius_px = 210.0
+hide_on_complete = true
+
+[node name="Medicine" parent="Interacts" instance=ExtResource("4_beat")]
+z_index = 12
+beat = 1
+snap_radius = 120.0
+data = ExtResource("8_medicine")
+hint_offset = Vector2(825, 219)
+hint_radius_px = 190.0
+hide_on_complete = true
+appear_on_unlock = false
+
+[node name="Words" parent="Interacts" instance=ExtResource("4_beat")]
+z_index = 12
+beat = 2
+data = ExtResource("9_words")
+hint_offset = Vector2(230, 400)
+hint_radius_px = 230.0
+
+[node name="Wind" parent="Interacts" instance=ExtResource("4_beat")]
+z_index = 12
+beat = 3
+hide_on_complete = true
+appear_on_unlock = false
+data = ExtResource("10_wind")
+hint_offset = Vector2(1193, 236)
+hint_radius_px = 160.0
+key_texture = ExtResource("15_key")
+key_bar_texture = ExtResource("16_keybar")
+
+[node name="LampSwitch" parent="Interacts" instance=ExtResource("4_beat")]
+z_index = 12
+beat = 4
+hide_on_complete = true
+data = ExtResource("11_lamp")
+hint_offset = Vector2(774, 226)
+hint_radius_px = 120.0
+
+[node name="Sleep" parent="Interacts" instance=ExtResource("4_beat")]
+z_index = 81
+beat = 5
+snap_radius = 180.0
+data = ExtResource("12_sleep")
+hint_offset = Vector2(650, 545)
+hint_radius_px = 260.0
+
+; 引导字幕（Prompt）统一钉在视口底部居中：版式由 SleepBeat.tscn 给出，
+; 运行时位置由 sleep_beat.gd::_place_prompt() 按 get_viewport_rect() 重算。
+; 这里不再对实例子节点做 offset 覆盖 —— 那种覆盖只改绝对像素、没有锚点兜底，
+; 导出包一旦没应用覆盖就会回落到预制体的默认值，字幕跑到屏幕左上角并被裁掉。

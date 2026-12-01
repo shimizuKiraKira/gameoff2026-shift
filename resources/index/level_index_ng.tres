@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LevelIndex" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_index.gd" id="1_idx"]
+[ext_resource type="Resource" path="res://resources/level_data_ng/ng_01_hands.tres" id="2_l1"]
+[ext_resource type="Resource" path="res://resources/level_data_ng/ng_02_fall.tres" id="3_l2"]
+[ext_resource type="Resource" path="res://resources/level_data_ng/ng_03_rescue_v2.tres" id="4_l3"]
+[ext_resource type="Resource" path="res://resources/level_data_ng/ng_05_ending.tres" id="5_l4"]
+
+[resource]
+script = ExtResource("1_idx")
+levels = Array[Resource]([ExtResource("2_l1"), ExtResource("3_l2"), ExtResource("4_l3"), ExtResource("5_l4")])
+
+; 二周目只有三关（握手 / 摔倒 / 抢救）+ 结局 CG。
+; ng_04_talk「床帘外 · 别让她受苦了」是嫁接前的旧结局段，已从本表摘除
+; —— 文件仍留在 resources/level_data_ng/ 作存档，不再参与流程。
+; 第三关打完直接进 ng_05_ending（R3.6 结局字幕版）。

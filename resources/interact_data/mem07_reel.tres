@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://dhwkgj2smvbg4"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="2_line"]
+
+[sub_resource type="Resource" id="Line_ah"]
+script = ExtResource("2_line")
+text = "Ah!"
+hold = 2.0
+big = false
+speaker = "Tangtang"
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem07_reel"
+title = "The Reel"
+completion_lines = Array[Resource]([SubResource("Line_ah")])
+sfx_open = &""
+sfx_tail = &"snap"
+settle = 1.2

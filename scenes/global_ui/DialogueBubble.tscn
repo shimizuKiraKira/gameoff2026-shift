@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue_bubble.gd" id="1_bub"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_dialogue_bubble.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_dialogue_tag.png" id="3_tag"]
+
+[node name="DialogueBubble" type="CanvasLayer"]
+layer = 21
+script = ExtResource("1_bub")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Bubble" type="TextureRect" parent="Root"]
+offset_left = 958.0
+offset_top = 236.0
+offset_right = 1206.0
+offset_bottom = 642.0
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Root/Bubble"]
+offset_left = 28.0
+offset_top = 28.0
+offset_right = 220.0
+offset_bottom = 378.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.14, 0.13, 0.12, 1)
+theme_override_constants/line_spacing = 8
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Tag" type="Control" parent="Root"]
+offset_left = 926.0
+offset_top = 196.0
+offset_right = 1030.0
+offset_bottom = 242.0
+mouse_filter = 2
+
+[node name="Bg" type="TextureRect" parent="Root/Tag"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_tag")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Name" type="Label" parent="Root/Tag"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.14, 0.13, 0.12, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+vertical_alignment = 1

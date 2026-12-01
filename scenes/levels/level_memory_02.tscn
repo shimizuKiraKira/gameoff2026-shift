@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/art/bg_yard.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/fx_glow_soft.png" id="3_glow"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs/Interact_Sort.tscn" id="4_sort"]
+[ext_resource type="Resource" path="res://resources/interact_data/mem02_laundry.tres" id="5_laundry"]
+[ext_resource type="Texture2D" path="res://assets/art/laundry_line.png" id="6_rope"]
+
+[node name="LevelMemory02" type="Node2D"]
+script = ExtResource("1_entry")
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -20
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="ShadowGround" type="Sprite2D" parent="Scenery"]
+modulate = Color(0.3, 0.21, 0.14, 0.1)
+position = Vector2(640, 620)
+scale = Vector2(3.52, 0.27)
+texture = ExtResource("3_glow")
+
+[node name="LaundryLine" type="Sprite2D" parent="Scenery"]
+z_index = 1
+position = Vector2(640, 230)
+rotation = 0.0576
+texture = ExtResource("6_rope")
+
+[node name="Interacts" type="Node2D" parent="."]
+
+[node name="Laundry" parent="Interacts" instance=ExtResource("4_sort")]
+data = ExtResource("5_laundry")
+appear_on_unlock = false
+hint_offset = Vector2(640, 300)
+hint_radius_px = 240.0
+hint_alpha_mul = 0.35
+draw_rope = false

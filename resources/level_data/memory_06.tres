@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Script" path="res://scripts/resources/dialogue_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://resources/environments/env_desk.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_memory_06.tscn" id="4_scene"]
+
+[sub_resource type="Resource" id="Line_close"]
+script = ExtResource("2_line")
+text = "(You hold it up to the window. Outside, the clouds are coming apart.)"
+hold = 3.6
+big = false
+delay_before = 0.6
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"memory_06"
+title = "The Desk"
+scene = ExtResource("4_scene")
+interact_order = Array[StringName]([&"mem06_craft"])
+opening_lines = Array[Resource]([])
+closing_lines = Array[Resource]([SubResource("Line_close")])
+environment = ExtResource("3_env")
+dialogue_bottom = true
+dialogue_compact = true
+dialogue_art_box = true
+frame_style = 4

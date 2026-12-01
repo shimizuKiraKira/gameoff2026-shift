@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 load_steps=2]
+
+[ext_resource type="Script" path="res://scripts/resources/interact_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem08b_sleep"
+title = "Baby, ____"
+prompt = "(drag the word into the blank)"
+template_head = "“Baby, "
+template_tail = ".”"
+sfx_open = &""
+sfx_success = &"breath"
+sfx_miss = &"breath"
+settle = 2.4

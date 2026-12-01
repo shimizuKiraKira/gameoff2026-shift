@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Resource" path="res://resources/environments/env_yard.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_memory_02.tscn" id="4_scene"]
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"memory_02"
+title = "The Yard"
+scene = ExtResource("4_scene")
+interact_order = Array[StringName]([&"mem02_laundry"])
+dialogue_box = true
+dialogue_bottom = true
+environment = ExtResource("3_env")

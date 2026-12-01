@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interact_ng/interact_ng_prop.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/art/fx_glow_soft.png" id="3_glow"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互2/IMG_2661.PNG" id="2_tex"]
+
+[node name="InteractNgTowel" type="Node2D"]
+script = ExtResource("1_s")
+body_path = NodePath("Rig")
+body_radius_px = 96.0
+body_hit = Vector2(70, 66)
+rest_path = NodePath("../../Targets/BasinWater")
+wipe_arrow_offset = Vector2(0, 34)
+
+[node name="Rig" type="Node2D" parent="."]
+position = Vector2(740, 104)
+
+[node name="Shadow" type="Sprite2D" parent="Rig"]
+z_index = -1
+position = Vector2(0, 84)
+scale = Vector2(0.46, 0.12)
+modulate = Color(0.08, 0.08, 0.09, 0.22)
+texture = ExtResource("3_glow")
+
+[node name="Cloth" type="Sprite2D" parent="Rig"]
+z_index = -1
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("2_tex")

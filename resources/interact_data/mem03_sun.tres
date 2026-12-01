@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://b7gc5bvj7hp76"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="2_line"]
+[ext_resource type="Script" uid="uid://sj7mxwj2blma" path="res://scripts/resources/interact_option.gd" id="3_opt"]
+
+[sub_resource type="Resource" id="Opt_warm"]
+script = ExtResource("3_opt")
+option_id = &"warm"
+label = "warm"
+correct = true
+
+[sub_resource type="Resource" id="Line_sweet"]
+script = ExtResource("2_line")
+text = "The sun only looks like that when it first comes up, right?"
+hold = 2.0
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Opt_sweet"]
+script = ExtResource("3_opt")
+option_id = &"sweet"
+label = "sweet"
+variant = &"sweet"
+lines = Array[Resource]([SubResource("Line_sweet")])
+hold_preview = true
+preview_bubble = true
+
+[sub_resource type="Resource" id="Line_green"]
+script = ExtResource("2_line")
+text = "But something feels a little off..."
+hold = 2.0
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Opt_green"]
+script = ExtResource("3_opt")
+option_id = &"green"
+label = "green"
+variant = &"green"
+sfx_override = &"glitch"
+lines = Array[Resource]([SubResource("Line_green")])
+hold_preview = true
+preview_bubble = true
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem03_sun"
+title = "The Sun"
+options = Array[Resource]([SubResource("Opt_warm"), SubResource("Opt_sweet"), SubResource("Opt_green")])
+template_head = "The sun feels "
+template_tail = "."
+sfx_open = &"paper"
+settle = 1.0

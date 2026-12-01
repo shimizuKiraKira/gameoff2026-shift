@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://wdfhm3xo0gwa"]
+
+[ext_resource type="Script" uid="uid://bicakd3m1m4et" path="res://scripts/levels/level_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" uid="uid://hwcqylks1nd8" path="res://assets/art/bg_kitchen.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://deujuer8nxnkf" path="res://assets/art/fx_glow_soft.png" id="3_glow"]
+[ext_resource type="PackedScene" path="res://scenes/interact_prefabs/Interact_BasketHands.tscn" id="4_basket"]
+[ext_resource type="Resource" uid="uid://qhbt6t1o86lc" path="res://resources/interact_data/mem01_basket.tres" id="5_data"]
+[ext_resource type="Texture2D" path="res://assets/art/prop_basket_hands.png" id="6_basin"]
+[ext_resource type="Texture2D" path="res://assets/art/prop_child_hands.png" id="7_child"]
+
+[node name="LevelMemory01" type="Node2D"]
+script = ExtResource("1_entry")
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -20
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Scenery" type="Node2D" parent="."]
+
+[node name="ShadowBasin" type="Sprite2D" parent="Scenery"]
+modulate = Color(0.3, 0.21, 0.14, 0.13)
+position = Vector2(640, 376)
+scale = Vector2(1.72, 0.14)
+texture = ExtResource("3_glow")
+
+[node name="BasinHands" type="Sprite2D" parent="Scenery"]
+position = Vector2(640, 200)
+texture = ExtResource("6_basin")
+
+[node name="ChildHands" type="Sprite2D" parent="Scenery"]
+position = Vector2(640, 556)
+texture = ExtResource("7_child")
+z_index = 1
+
+[node name="Interacts" type="Node2D" parent="."]
+
+[node name="Basket" parent="Interacts" instance=ExtResource("4_basket")]
+position = Vector2(640, 200)
+data = ExtResource("5_data")
+hint_offset = Vector2(0, 70)
+hint_radius_px = 330.0
+appear_on_unlock = false

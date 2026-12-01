@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Resource" path="res://resources/environments_ng/env_ng_rescue_v2.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels_ng/ng_level_03_rescue_v2.tscn" id="4_scene"]
+[ext_resource type="Resource" path="res://resources/interact_data_ng/ng03v2_rescue_1.tres" id="5_r1"]
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"ng_03_rescue"
+title = "The First Rescue"
+scene = ExtResource("4_scene")
+interact_order = Array[StringName]([&"ng03v2_rescue_1"])
+closing_lines = Array[Resource]([])
+environment = ExtResource("3_env")
+frame_style = 7
+run_kind = 2
+fade_out_black = true
+fade_in_black = true
+intro_ready_delay = 3.4

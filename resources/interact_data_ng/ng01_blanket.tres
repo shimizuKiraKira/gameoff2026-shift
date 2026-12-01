@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://cmf840djb2non"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_d"]
+[ext_resource type="Script" uid="uid://b6y6wyuu2lu58" path="res://scripts/resources/ng_step.gd" id="2_s"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="3_l"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("3_l")
+text = "Can't have you catching a cold. Let's get you tucked in..."
+big = false
+delay_before = 0.4
+
+[sub_resource type="Resource" id="S0"]
+script = ExtResource("2_s")
+kind = "drag_snap"
+radius_px = 210.0
+arrow_only = true
+dir = Vector2(0, -1)
+span_px = 100.0
+sfx = &"ng_sheet"
+
+[sub_resource type="Resource" id="S1"]
+script = ExtResource("2_s")
+kind = "hold"
+hold_seconds = 2.0
+radius_px = 210.0
+arrow_only = true
+sfx = &"ng_sheet"
+hold_move = Vector2(0, -20)
+
+[resource]
+script = ExtResource("1_d")
+interact_id = &"ng01_blanket"
+title = "The Blanket"
+steps = Array[Resource]([SubResource("S0"), SubResource("S1")])
+completion_lines = Array[Resource]([SubResource("L0")])
+sfx_success = &"ng_sheet"
+settle = 0.6

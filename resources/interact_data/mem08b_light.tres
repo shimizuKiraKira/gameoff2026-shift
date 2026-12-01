@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 load_steps=2]
+
+[ext_resource type="Script" path="res://scripts/resources/interact_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem08b_light"
+title = "The Ceiling Lamp"
+prompt = "(tap the lamp)"
+sfx_open = &""
+sfx_success = &"switch"
+sfx_miss = &"switch"
+settle = 9.6

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnvironmentState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/environment_state.gd" id="1_env"]
+
+[resource]
+script = ExtResource("1_env")
+blur = 0.0
+white = 0.04
+desat = 1.0
+vignette = 0.56
+grain = 0.02
+narration_ink = 1.0
+focus_duration = 0.0
+focus_from_white = 0.0
+music_db = -60.0
+cicada_db = -60.0
+monitor_db = -60.0
+monitor_pitch = 1.0
+fade = 2.6
+music_path = "res://assets/audio/bgm_missdream.wav"
+amb_path = "res://assets/audio/amb_ng_picu.wav"
+amb_db = -24.0

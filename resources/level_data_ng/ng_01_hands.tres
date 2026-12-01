@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Resource" path="res://resources/environments_ng/env_ng_ward.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels_ng/ng_level_01_hands.tscn" id="4_scene"]
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"ng_01_hands"
+title = "The Ward"
+scene = ExtResource("4_scene")
+interact_order = Array[StringName]([&"ng01_musicbox", &"ng01_towel", &"ng01_oximeter", &"ng01_blanket"])
+environment = ExtResource("3_env")
+run_kind = 2
+frame_style = 7
+fade_out_black = true
+fade_in_black = true
+intro_ready_delay = 6.0

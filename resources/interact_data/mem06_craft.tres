@@ -1,0 +1,169 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://c7yy8el5qhvmk"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="2_line"]
+[ext_resource type="Script" uid="uid://sj7mxwj2blma" path="res://scripts/resources/interact_option.gd" id="3_opt"]
+
+[sub_resource type="Resource" id="Line_ok"]
+script = ExtResource("2_line")
+text = "(Bones, paper, colour, scissors, glue — a swallow is taking shape.)"
+hold = 3.6
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Opt_bamboo"]
+script = ExtResource("3_opt")
+option_id = &"bamboo"
+art_id = &"s2_bamboo"
+scale_k = 0.905
+correct = true
+sfx_step = &"wood"
+produced_art = &"s2_kite_frame"
+
+[sub_resource type="Resource" id="Opt_paper"]
+script = ExtResource("3_opt")
+option_id = &"paper"
+art_id = &"s2_paper_sheet"
+scale_k = 0.6162
+miss_text = "That's not the right one, sweetie. No rush."
+sfx_step = &"paper"
+produced_art = &"s2_kite_skinned"
+
+[sub_resource type="Resource" id="Opt_paint"]
+script = ExtResource("3_opt")
+option_id = &"paint"
+art_id = &"s2_paint"
+scale_k = 0.8023
+miss_text = "That's not the right one, sweetie. No rush."
+sfx_step = &"paint"
+produced_art = &"s2_kite_painted"
+
+[sub_resource type="Resource" id="Opt_scissors"]
+script = ExtResource("3_opt")
+option_id = &"scissors"
+art_id = &"s2_scissors"
+scale_k = 0.782
+miss_text = "That's not the right one, sweetie. No rush."
+sfx_step = &"snip"
+produced_art = &"s2_kite_trimmed"
+
+[sub_resource type="Resource" id="Opt_glue"]
+script = ExtResource("3_opt")
+option_id = &"glue"
+art_id = &"s2_glue"
+scale_k = 0.6625
+miss_text = "That's not the right one, sweetie. No rush."
+sfx_step = &"glue"
+produced_art = &"s2_kite_glued"
+
+[sub_resource type="Resource" id="Opt_notebook"]
+script = ExtResource("3_opt")
+option_id = &"notebook"
+art_id = &"s2_old_book_a"
+scale_k = 1.035
+miss_text = "“You can't make a kite out of homework, silly.”"
+
+[sub_resource type="Resource" id="Opt_textbook"]
+script = ExtResource("3_opt")
+option_id = &"textbook"
+art_id = &"s2_old_book_b"
+scale_k = 0.96
+miss_text = "“Not the textbook. Papa would tell me off.”"
+
+[sub_resource type="Resource" id="Line_intro_1"]
+script = ExtResource("2_line")
+text = "Daddy, one of the kids at school said he went to the park to fly a kite last week..."
+speaker = "Tangtang"
+hold = 3.2
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_intro_15"]
+script = ExtResource("2_line")
+text = "I wanna go fly a kite too!"
+speaker = "Tangtang"
+hold = 2.4
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_intro_16"]
+script = ExtResource("2_line")
+text = "Sure. Wanna make it even cooler?"
+speaker = "Papa"
+hold = 2.4
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_intro_17"]
+script = ExtResource("2_line")
+text = "How about we make one ourselves?"
+speaker = "Papa"
+hold = 2.6
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_intro_2"]
+script = ExtResource("2_line")
+text = "...First we make the frame and lay it on the paper. Then we draw a picture, cut out the shape, and glue it onto the frame..."
+speaker = "Papa"
+hold = 3.4
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_intro_19"]
+script = ExtResource("2_line")
+text = "One step at a time, Tangtang. Daddy's right here to help."
+speaker = "Papa"
+hold = 2.8
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_intro_3"]
+script = ExtResource("2_line")
+text = "I wanna fly the kite I made with Daddy!"
+speaker = "Tangtang"
+hold = 2.6
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_intro_4"]
+script = ExtResource("2_line")
+text = "That's what Daddy was thinking too. Come on, let's go!"
+speaker = "Papa"
+hold = 2.4
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_step0"]
+script = ExtResource("2_line")
+text = "(School taught us how to make a kite today. I want to make one too.)"
+hold = 2.8
+delay_before = 0.4
+
+[sub_resource type="Resource" id="Line_step1"]
+script = ExtResource("2_line")
+text = "(The bones are thin and light. Now the paper.)"
+hold = 2.8
+delay_before = 0.25
+
+[sub_resource type="Resource" id="Line_step2"]
+script = ExtResource("2_line")
+text = "(The paper is smooth. Two dots of ink for eyes.)"
+hold = 2.8
+delay_before = 0.25
+
+[sub_resource type="Resource" id="Line_step3"]
+script = ExtResource("2_line")
+text = "(Eyes done. Snip the wings along the line.)"
+hold = 2.8
+delay_before = 0.25
+
+[sub_resource type="Resource" id="Line_step4"]
+script = ExtResource("2_line")
+text = "(One last dab of glue. Then it's done.)"
+hold = 2.8
+delay_before = 0.25
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem06_craft"
+title = "The Kite"
+options = Array[Resource]([SubResource("Opt_bamboo"), SubResource("Opt_paper"), SubResource("Opt_paint"), SubResource("Opt_scissors"), SubResource("Opt_glue"), SubResource("Opt_notebook"), SubResource("Opt_textbook")])
+intro_lines = Array[Resource]([SubResource("Line_intro_1"), SubResource("Line_intro_15"), SubResource("Line_intro_16"), SubResource("Line_intro_17"), SubResource("Line_intro_2"), SubResource("Line_intro_19"), SubResource("Line_intro_3"), SubResource("Line_intro_4")])
+step_lines = Array[Resource]([SubResource("Line_step0"), SubResource("Line_step1"), SubResource("Line_step2"), SubResource("Line_step3"), SubResource("Line_step4")])
+completion_lines = Array[Resource]([SubResource("Line_ok")])
+nudge_text = "(Papa leans over to look. “Take your time.”)"
+nudge_after_misses = 0
+sfx_open = &""
+settle = 1.1

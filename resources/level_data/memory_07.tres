@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Script" path="res://scripts/resources/dialogue_line.gd" id="2_line"]
+[ext_resource type="Resource" path="res://resources/environments/env_kite_sky.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_memory_07.tscn" id="4_scene"]
+
+[sub_resource type="Resource" id="Line_comic_1"]
+script = ExtResource("2_line")
+text = "It's so nice out today!"
+speaker = "Tangtang"
+hold = 2.2
+big = false
+delay_before = 0.35
+
+[sub_resource type="Resource" id="Line_comic_2"]
+script = ExtResource("2_line")
+text = "So many kids are flying kites up there!"
+speaker = "Tangtang"
+hold = 2.4
+big = false
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_comic_3"]
+script = ExtResource("2_line")
+text = "I want mine to fly that high too!"
+speaker = "Tangtang"
+hold = 2.4
+big = false
+delay_before = 0.2
+
+[sub_resource type="Resource" id="Line_comic_4"]
+script = ExtResource("2_line")
+text = "Tangtang! Over here! This is a good spot!"
+speaker = "Papa"
+hold = 2.6
+big = false
+delay_before = 0.45
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"memory_07"
+title = "The Sky"
+scene = ExtResource("4_scene")
+interact_order = Array[StringName]([&"mem07_wind", &"mem07_reel"])
+opening_lines = Array[Resource]([])
+closing_lines = Array[Resource]([])
+comic_lines = Array[Resource]([SubResource("Line_comic_1"), SubResource("Line_comic_2"), SubResource("Line_comic_3"), SubResource("Line_comic_4")])
+environment = ExtResource("3_env")
+dialogue_box = false
+dialogue_bottom = false
+dialogue_compact = false
+frame_style = 6
+run_kind = 1
+fade_out_black = false
+fade_in_black = false
+intro_ready_delay = 20.0

@@ -1,0 +1,186 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/menu/menu_decor.gd" id="2_decor"]
+[ext_resource type="Texture2D" path="res://assets/art/menu/run1/bg.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/menu/run1/cloud_a.png" id="4_cloud_a"]
+[ext_resource type="Texture2D" path="res://assets/art/menu/run1/cloud_b.png" id="5_cloud_b"]
+[ext_resource type="Texture2D" path="res://assets/art/menu/run1/kite.png" id="6_kite"]
+[ext_resource type="Texture2D" path="res://assets/art/menu/run1/melon.png" id="7_melon"]
+[ext_resource type="Texture2D" path="res://assets/art/fx_glow_soft.png" id="8_glow"]
+[ext_resource type="Script" path="res://scripts/menu/menu_whiteout.gd" id="9_whiteout"]
+[ext_resource type="Shader" path="res://assets/shaders/menu_whiteout.gdshader" id="10_whiteout_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_whiteout"]
+shader = ExtResource("10_whiteout_shader")
+shader_parameter/strength = 0.0
+shader_parameter/whiteness = 0.0
+shader_parameter/max_lod = 3.2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kite"]
+atlas = ExtResource("6_kite")
+region = Rect2(844, 44, 342, 316)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_melon"]
+atlas = ExtResource("7_melon")
+region = Rect2(1009, 490, 143, 175)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Bg" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Decor" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_decor")
+
+[node name="CloudA" type="TextureRect" parent="Decor"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.18)
+texture = ExtResource("4_cloud_a")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CloudB" type="TextureRect" parent="Decor"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.13)
+texture = ExtResource("5_cloud_b")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Kite" type="Control" parent="Decor"]
+offset_left = 844.0
+offset_top = 44.0
+offset_right = 1186.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="Decor/Kite"]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.95, 0.78, 0.09)
+offset_left = -70.0
+offset_top = -70.0
+offset_right = 412.0
+offset_bottom = 386.0
+mouse_filter = 2
+texture = ExtResource("8_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Core" type="TextureRect" parent="Decor/Kite"]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.97, 0.86, 0.16)
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 346.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_kite")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Art" type="TextureRect" parent="Decor/Kite"]
+offset_right = 342.0
+offset_bottom = 316.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_kite")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Melon" type="Control" parent="Decor"]
+offset_left = 1009.0
+offset_top = 490.0
+offset_right = 1152.0
+offset_bottom = 665.0
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="Decor/Melon"]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.9, 0.74, 0.1)
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 199.0
+offset_bottom = 231.0
+mouse_filter = 2
+texture = ExtResource("8_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Core" type="TextureRect" parent="Decor/Melon"]
+material = SubResource("CanvasItemMaterial_add")
+modulate = Color(1, 0.95, 0.86, 0.15)
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 146.0
+offset_bottom = 178.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_melon")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Art" type="TextureRect" parent="Decor/Melon"]
+offset_right = 143.0
+offset_bottom = 175.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_melon")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Title" type="Label" parent="."]
+offset_left = 310.0
+offset_top = 0.0
+offset_right = 950.0
+offset_bottom = 208.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.996, 0.996, 0.984, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.19, 0.12, 0.12)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/font_size = 152
+text = "甜梦"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuBox" type="VBoxContainer" parent="."]
+offset_left = 470.0
+offset_top = 214.0
+offset_right = 790.0
+offset_bottom = 682.0
+theme_override_constants/separation = 32
+
+[node name="Whiteout" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_whiteout")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_whiteout")

@@ -1,0 +1,508 @@
+[gd_scene load_steps=34 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互一/组合1_前.png" id="3_bg1"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互三/组合2_前.jpg" id="4_bg2"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2745.PNG" id="5_cartframe"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2744.PNG" id="6_cart"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2754.PNG" id="7_popframe"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2749.PNG" id="8_ba"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2752.PNG" id="9_ca"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2750.PNG" id="10_bb"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2751.PNG" id="11_cb"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2755.PNG" id="12_syrt"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2756.PNG" id="13_syr"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2757.PNG" id="14_bubble"]
+[ext_resource type="AudioStream" path="res://assets/audio/警报.wav" id="15_alarm"]
+[ext_resource type="Resource" path="res://resources/interact_data_ng/ng03v2_rescue_1.tres" id="16_data"]
+[ext_resource type="Script" path="res://scripts/interact_ng/interact_ng_rescue01.gd" id="17_rescue"]
+[ext_resource type="Script" path="res://scripts/levels_ng/ng_rescue01_stage.gd" id="18_stage"]
+[ext_resource type="Shader" path="res://assets/shaders/sleep_blur.gdshader" id="19_blur"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互四/组合3.jpg" id="20_bg3"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互四/组合3_soft.png" id="21_soft3"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互三/IMG_2769.PNG" id="22_dripframe"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互三/IMG_2770.PNG" id="23_tube"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互三/IMG_2771.PNG" id="24_clamp"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互三/IMG_2772.PNG" id="25_penframe"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互三/IMG_2773.PNG" id="26_paper"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互三/IMG_2774.PNG" id="27_check"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互三/IMG_2775.PNG" id="28_pen"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互四/IMG_2779.PNG" id="29_dialog"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互四/ng03_monitor_off.png" id="30_mon"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互四/ng03_monitor_on.png" id="32_monon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("19_blur")
+shader_parameter/strength = 0.0
+shader_parameter/max_lod = 3.6
+shader_parameter/desat = 0.0
+shader_parameter/dim = 0.0
+
+[node name="NgLevel03RescueV2" type="Node2D"]
+script = ExtResource("1_entry")
+
+[node name="Backdrop1" type="Sprite2D" parent="."]
+z_index = -20
+texture = ExtResource("3_bg1")
+centered = false
+
+[node name="Backdrop2" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = -19
+texture = ExtResource("4_bg2")
+centered = false
+
+[node name="Backdrop3" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = -18
+texture = ExtResource("20_bg3")
+centered = false
+
+[node name="Backdrop3Soft" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = -17
+texture = ExtResource("21_soft3")
+centered = false
+
+[node name="WhiteFilter" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = -5
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(1, 1, 1, 0.5)
+mouse_filter = 2
+
+[node name="Blur" type="CanvasLayer" parent="."]
+layer = 7
+visible = false
+
+[node name="Rect" type="ColorRect" parent="Blur"]
+material = SubResource("ShaderMaterial_blur")
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Interacts" type="Node2D" parent="."]
+
+[node name="Rescue1" type="Node2D" parent="Interacts"]
+script = ExtResource("17_rescue")
+data = ExtResource("16_data")
+appear_on_unlock = false
+popup_cart_path = NodePath("PopupCart")
+popup_bottles_path = NodePath("PopupBottles")
+popup_syringe_path = NodePath("PopupSyringe")
+popup_drip_path = NodePath("PopupDrip")
+popup_pen_path = NodePath("PopupPen")
+popup_monitor_path = NodePath("PopupMonitor")
+cart_path = NodePath("PopupCart/Cart")
+bottle_a_path = NodePath("PopupBottles/BottleA")
+cap_a_path = NodePath("PopupBottles/CapA")
+bottle_b_path = NodePath("PopupBottles/BottleB")
+cap_b_path = NodePath("PopupBottles/CapB")
+syringe_path = NodePath("PopupSyringe/Syringe")
+syringe2_path = NodePath("PopupSyringe/Syringe2")
+syringe3_path = NodePath("PopupSyringe/Syringe3")
+plunger2_path = NodePath("PopupSyringe/Plunger2")
+plunger3_path = NodePath("PopupSyringe/Plunger3")
+plunger_path = NodePath("PopupSyringe/Plunger")
+cart_frame_path = NodePath("PopupCart/Frame")
+clamp_path = NodePath("PopupDrip/Clamp")
+pen_path = NodePath("PopupPen/Pen")
+check_a_path = NodePath("PopupPen/CheckA")
+check_b_path = NodePath("PopupPen/CheckB")
+box_a_path = NodePath("PopupPen/BoxA")
+box_b_path = NodePath("PopupPen/BoxB")
+monitor_screen_path = NodePath("PopupMonitor/Screen")
+monitor_off_tex = ExtResource("30_mon")
+monitor_on_tex = ExtResource("32_monon")
+knob_path = NodePath("PopupMonitor/Knob")
+dialog_root_path = NodePath("Dialogues")
+
+[node name="PopupCart" type="Node2D" parent="Interacts/Rescue1"]
+z_index = 10
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/PopupCart"]
+position = Vector2(285, 195)
+texture = ExtResource("5_cartframe")
+
+[node name="Cart" type="Sprite2D" parent="Interacts/Rescue1/PopupCart"]
+position = Vector2(212, 231)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("6_cart")
+
+[node name="PopupBottles" type="Node2D" parent="Interacts/Rescue1"]
+z_index = 11
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/PopupBottles"]
+position = Vector2(640, 300)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("7_popframe")
+
+[node name="BottleA" type="Sprite2D" parent="Interacts/Rescue1/PopupBottles"]
+position = Vector2(568, 320)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_ba")
+
+[node name="CapA" type="Sprite2D" parent="Interacts/Rescue1/PopupBottles"]
+visible = false
+position = Vector2(572, 282)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("9_ca")
+
+[node name="BottleB" type="Sprite2D" parent="Interacts/Rescue1/PopupBottles"]
+position = Vector2(712, 320)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("10_bb")
+
+[node name="CapB" type="Sprite2D" parent="Interacts/Rescue1/PopupBottles"]
+visible = false
+position = Vector2(716, 282)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("11_cb")
+
+[node name="PopupSyringe" type="Node2D" parent="Interacts/Rescue1"]
+z_index = 12
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+position = Vector2(1000, 505)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("7_popframe")
+
+[node name="Syringe" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+z_index = 2
+position = Vector2(1031.37, 416.58)
+scale = Vector2(0.6048, 0.6048)
+texture = ExtResource("13_syr")
+
+[node name="Plunger" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+z_index = 1
+position = Vector2(946.77, 502.98)
+scale = Vector2(0.6048, 0.6048)
+texture = ExtResource("12_syrt")
+
+[node name="Syringe2" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+visible = false
+z_index = 2
+position = Vector2(1060.49, 446.22)
+scale = Vector2(0.6048, 0.6048)
+texture = ExtResource("13_syr")
+
+[node name="Plunger2" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+visible = false
+z_index = 1
+position = Vector2(975.89, 532.62)
+scale = Vector2(0.6048, 0.6048)
+texture = ExtResource("12_syrt")
+
+[node name="Syringe3" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+z_index = 2
+position = Vector2(1098.45, 483.66)
+scale = Vector2(0.6048, 0.6048)
+texture = ExtResource("13_syr")
+
+[node name="Plunger3" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+z_index = 1
+position = Vector2(1013.85, 570.06)
+scale = Vector2(0.6048, 0.6048)
+texture = ExtResource("12_syrt")
+
+[node name="PlungerHandle2" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+visible = false
+z_index = 3
+position = Vector2(932.01, 577.69)
+scale = Vector2(0.6048, 0.6048)
+texture = ExtResource("12_syrt")
+region_enabled = true
+region_rect = Rect2(18, 165, 72, 68)
+
+[node name="PlungerHandle" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+z_index = 3
+position = Vector2(902.89, 548.05)
+scale = Vector2(0.6048, 0.6048)
+texture = ExtResource("12_syrt")
+region_enabled = true
+region_rect = Rect2(18, 165, 72, 68)
+
+[node name="PlungerHandle3" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
+z_index = 3
+position = Vector2(969.97, 615.13)
+scale = Vector2(0.6048, 0.6048)
+texture = ExtResource("12_syrt")
+region_enabled = true
+region_rect = Rect2(18, 165, 72, 68)
+
+[node name="PopupDrip" type="Node2D" parent="Interacts/Rescue1"]
+position = Vector2(360, 500)
+z_index = 13
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/PopupDrip"]
+texture = ExtResource("22_dripframe")
+
+[node name="Clamp" type="Sprite2D" parent="Interacts/Rescue1/PopupDrip"]
+z_index = 0
+position = Vector2(-36, -1)
+scale = Vector2(1.42, 1.42)
+texture = ExtResource("24_clamp")
+
+[node name="Tube" type="Sprite2D" parent="Interacts/Rescue1/PopupDrip"]
+z_index = 1
+texture = ExtResource("23_tube")
+
+[node name="PopupPen" type="Node2D" parent="Interacts/Rescue1"]
+position = Vector2(995, 170)
+z_index = 14
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/PopupPen"]
+texture = ExtResource("25_penframe")
+
+[node name="Paper" type="Sprite2D" parent="Interacts/Rescue1/PopupPen"]
+position = Vector2(0, -14)
+texture = ExtResource("26_paper")
+
+[node name="BoxA" type="Node2D" parent="Interacts/Rescue1/PopupPen"]
+position = Vector2(-77, 1)
+
+[node name="BoxB" type="Node2D" parent="Interacts/Rescue1/PopupPen"]
+position = Vector2(-90, 47)
+
+[node name="CheckA" type="Sprite2D" parent="Interacts/Rescue1/PopupPen"]
+visible = false
+position = Vector2(-77, 1)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("27_check")
+
+[node name="CheckB" type="Sprite2D" parent="Interacts/Rescue1/PopupPen"]
+visible = false
+position = Vector2(-90, 47)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("27_check")
+
+[node name="Pen" type="Sprite2D" parent="Interacts/Rescue1/PopupPen"]
+position = Vector2(-190, -65)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("28_pen")
+
+[node name="PopupMonitor" type="Node2D" parent="Interacts/Rescue1"]
+z_index = 15
+
+[node name="Screen" type="Sprite2D" parent="Interacts/Rescue1/PopupMonitor"]
+position = Vector2(642, 585)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("30_mon")
+
+[node name="Knob" type="Marker2D" parent="Interacts/Rescue1/PopupMonitor"]
+position = Vector2(536, 585)
+
+[node name="Dialogues" type="Node2D" parent="Interacts/Rescue1"]
+z_index = 40
+
+[node name="D1" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+visible = false
+position = Vector2(205, 325)
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D1"]
+texture = ExtResource("29_dialog")
+
+[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D1"]
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "没心跳了"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D2" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+visible = false
+position = Vector2(700, 190)
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D2"]
+texture = ExtResource("29_dialog")
+
+[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D2"]
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "孩子挺住！"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D3" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+visible = false
+position = Vector2(430, 105)
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D3"]
+texture = ExtResource("29_dialog")
+
+[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D3"]
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "再推一支！"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D4" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+visible = false
+position = Vector2(150, 520)
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D4"]
+texture = ExtResource("29_dialog")
+
+[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D4"]
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "呼吸还在吗？"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D5" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+visible = false
+position = Vector2(1040, 330)
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D5"]
+texture = ExtResource("29_dialog")
+
+[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D5"]
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "示数告诉我！"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D6" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+visible = false
+position = Vector2(760, 600)
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D6"]
+texture = ExtResource("29_dialog")
+
+[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D6"]
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "瞳孔怎么样了？"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D7" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+visible = false
+position = Vector2(310, 640)
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D7"]
+texture = ExtResource("29_dialog")
+
+[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D7"]
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "家属在哪？"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="D8" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+visible = false
+position = Vector2(980, 130)
+
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D8"]
+texture = ExtResource("29_dialog")
+
+[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D8"]
+offset_left = -150.0
+offset_top = -60.0
+offset_right = 150.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "信号太弱了……"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BubbleMom" type="Node2D" parent="."]
+visible = false
+z_index = 30
+
+[node name="Art" type="Sprite2D" parent="BubbleMom"]
+position = Vector2(640, 360)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("14_bubble")
+
+[node name="Text" type="Label" parent="BubbleMom"]
+offset_left = 418.0
+offset_top = 285.0
+offset_right = 862.0
+offset_bottom = 435.0
+theme_override_colors/font_color = Color(0.07, 0.07, 0.09, 1)
+text = "妈妈在"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BubbleMom2" type="Node2D" parent="."]
+visible = false
+z_index = 30
+
+[node name="Art" type="Sprite2D" parent="BubbleMom2"]
+position = Vector2(1030, 160)
+scale = Vector2(1.35, 1.35)
+texture = ExtResource("14_bubble")
+
+[node name="Text" type="Label" parent="BubbleMom2"]
+offset_left = 856.0
+offset_top = 100.0
+offset_right = 1204.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(0.07, 0.07, 0.09, 1)
+text = "妈妈在"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+
+[node name="Veil" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 900
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+mouse_filter = 2
+
+[node name="WhiteOut" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 950
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="Alarm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_alarm")
+
+[node name="Stage" type="Node2D" parent="."]
+script = ExtResource("18_stage")
+bg1_path = NodePath("../Backdrop1")
+bg2_path = NodePath("../Backdrop2")
+bg3_path = NodePath("../Backdrop3")
+soft3_path = NodePath("../Backdrop3Soft")
+filter_path = NodePath("../WhiteFilter")
+veil_path = NodePath("../Veil")
+whiteout_path = NodePath("../WhiteOut")
+alarm_path = NodePath("../Alarm")
+bubble_path = NodePath("../BubbleMom")
+bubble2_path = NodePath("../BubbleMom2")
+blur_path = NodePath("../Blur")
+rescue_path = NodePath("../Interacts/Rescue1")

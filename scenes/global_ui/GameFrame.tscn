@@ -1,0 +1,97 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_frame.gd" id="1_frame"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_picture_frame.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_sketch_frame.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_sketch_frame_sky.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_sketch_frame_ink.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_sketch_frame_green.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_sketch_frame_5.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_sketch_frame_kite.png" id="8_tex"]
+
+[node name="GameFrame" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_frame")
+
+[node name="Border" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_tex")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SketchBorder" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_tex")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SketchSky" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_tex")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SketchInk" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_tex")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SketchGreen" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_tex")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SketchPaper5" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_tex")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SketchKite" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_tex")
+expand_mode = 1
+stretch_mode = 0

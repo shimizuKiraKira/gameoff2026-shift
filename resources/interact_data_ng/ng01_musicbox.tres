@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://bvyx0jb8ai213"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_d"]
+[ext_resource type="Script" uid="uid://b6y6wyuu2lu58" path="res://scripts/resources/ng_step.gd" id="2_s"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="3_l"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("3_l")
+text = "You used to love this when you were four or five..."
+hold = 3.2
+big = false
+delay_before = 0.4
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("3_l")
+text = "It always made you happy... so Grandma brought it for you."
+hold = 3.4
+big = false
+delay_before = 1.0
+
+[sub_resource type="Resource" id="S0"]
+script = ExtResource("2_s")
+kind = "drag_snap"
+target_path = NodePath("../../Targets/CabinetSlot")
+radius_px = 112.0
+draw_radius_px = 78.0
+solid_arrow = true
+sfx = &"ng_snap"
+
+[sub_resource type="Resource" id="S1"]
+script = ExtResource("2_s")
+target_path = NodePath("Rig/Key/Hit")
+radius_px = 58.0
+draw_radius_px = 48.0
+sfx = &"ng_windkey"
+
+[sub_resource type="Resource" id="S2"]
+script = ExtResource("2_s")
+target_path = NodePath("Rig/Key/Hit")
+radius_px = 58.0
+draw_radius_px = 48.0
+sfx = &"ng_windkey"
+
+[sub_resource type="Resource" id="S3"]
+script = ExtResource("2_s")
+target_path = NodePath("Rig/Key/Hit")
+radius_px = 58.0
+draw_radius_px = 48.0
+sfx = &"ng_windkey"
+
+[sub_resource type="Resource" id="S4"]
+script = ExtResource("2_s")
+target_path = NodePath("Rig/Key/Hit")
+radius_px = 58.0
+draw_radius_px = 48.0
+sfx = &"ng_windkey"
+hinge = "open"
+
+[resource]
+script = ExtResource("1_d")
+interact_id = &"ng01_musicbox"
+title = "The Music Box"
+steps = Array[Resource]([SubResource("S0"), SubResource("S1"), SubResource("S2"), SubResource("S3"), SubResource("S4")])
+completion_lines = Array[Resource]([SubResource("L0"), SubResource("L1")])
+sfx_success = &"ng_lid"
+settle = 2.6

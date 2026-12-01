@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnvironmentState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/environment_state.gd" id="1_env"]
+
+[resource]
+script = ExtResource("1_env")
+blur = 0.0
+white = 0.04
+desat = 1.0
+vignette = 0.56
+grain = 0.02
+narration_ink = 1.0
+focus_duration = 0.0
+focus_from_white = 0.0
+music_db = -12.0
+cicada_db = -60.0
+monitor_db = -60.0
+monitor_pitch = 1.0
+fade = 2.6
+music_path = "res://assets/audio/bgm_missdream.wav"
+amb_path = "res://assets/audio/amb_ng_vent.wav"
+amb_db = -21.0
+; 第二关不再静音：music_db 与第一关发条拧满后的 MissDream 同档（-12 dB），
+; 也与一周目「放风筝」env_kite_sky 同档 —— MissDream 已按 SweetTime 的 RMS
+; 对齐过（tools/convert_ost_audio.py），所以同一 dB 就是同一听感响度。
+; music_path 指同一条文件 —— apply_environment 见到同一个流对象会早退，
+; 于是从发条拧满到第三关之前一路连续，不换曲、不从头播。
+; 第三关 env_ng_rescue_v2 的 music_db=-60 才把它收掉，改播抢救曲。

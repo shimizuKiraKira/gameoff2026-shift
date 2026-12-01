@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 load_steps=2]
+
+[ext_resource type="Script" path="res://scripts/resources/interact_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem08b_towel"
+title = "The Towel"
+prompt = "(drag the towel onto your forehead)"
+sfx_open = &""
+sfx_success = &"cloth"
+sfx_miss = &"cloth"
+settle = 7.4
+
+; 3.3 → 3.4 的正常交棒由景在右下角气泡化尽的那一帧喊
+; LevelDirector.release_settle_now()，不靠这个秒数；7.4 只作兜底
+; （3.3 演出 ≈6.7 s，读档 / 演出没喊时也要能把药这件交出去）。
+; 注意：本文件属性区里不能插注释行，Godot 会把后面的属性一起吞掉。

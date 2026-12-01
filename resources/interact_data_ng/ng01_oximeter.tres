@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://ceom1yqjdfbkj"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_d"]
+[ext_resource type="Script" uid="uid://b6y6wyuu2lu58" path="res://scripts/resources/ng_step.gd" id="2_s"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="3_l"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("3_l")
+text = "It won't hurt, sweetie... it won't hurt..."
+big = false
+delay_before = 0.5
+
+[sub_resource type="Resource" id="S0"]
+script = ExtResource("2_s")
+kind = "drag_snap"
+target_path = NodePath("../../Targets/Finger")
+radius_px = 56.0
+draw_radius_px = 72.0
+clean_guide = true
+sfx = &"ng_snap"
+
+[resource]
+script = ExtResource("1_d")
+interact_id = &"ng01_oximeter"
+title = "The Oximeter"
+steps = Array[Resource]([SubResource("S0")])
+completion_lines = Array[Resource]([SubResource("L0")])
+sfx_success = &"ng_clip_close"
+settle = 9.6

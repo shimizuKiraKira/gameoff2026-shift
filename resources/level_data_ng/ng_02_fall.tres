@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Resource" path="res://resources/environments_ng/env_ng_fall.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels_ng/ng_level_02_fall.tscn" id="4_scene"]
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"ng_02_fall"
+title = "The Ward in Autumn"
+scene = ExtResource("4_scene")
+interact_order = Array[StringName]([&"ng02a_machine", &"ng02a_nurse", &"ng02a_hand", &"ng02a_jar"])
+environment = ExtResource("3_env")
+run_kind = 2
+frame_style = 7
+fade_out_black = true
+fade_in_black = true
+intro_ready_delay = 40.0
+
+; 开场由 Stage 自己放行（窗外风筝 → 两格 → 台词 → 器材浮现 ≈ 20s），
+; 上面的 delay 只是兜底上限，必须比它长，否则导演会在台词中途就把机器解锁掉。

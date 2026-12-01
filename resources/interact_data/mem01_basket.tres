@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://qhbt6t1o86lc"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="2_line"]
+[ext_resource type="Script" uid="uid://sj7mxwj2blma" path="res://scripts/resources/interact_option.gd" id="3_opt"]
+
+[sub_resource type="Resource" id="Line_ice"]
+script = ExtResource("2_line")
+text = "Ooh, it's nice and cold!"
+hold = 2.6
+big = false
+delay_before = 0.2
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Opt_watermelon"]
+script = ExtResource("3_opt")
+option_id = &"watermelon"
+art_id = &"prop_watermelon"
+scale_k = 1.5
+correct = true
+
+[sub_resource type="Resource" id="Opt_notebook"]
+script = ExtResource("3_opt")
+option_id = &"notebook"
+art_id = &"prop_notebook"
+miss_text = "If you can't finish writing, that's all right. You don't need to eat it."
+miss_speaker = "Grandma"
+
+[sub_resource type="Resource" id="Opt_glasses"]
+script = ExtResource("3_opt")
+option_id = &"glasses"
+art_id = &"prop_glasses"
+miss_text = "Oh, honey, that's not for eating!"
+miss_speaker = "Grandma"
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem01_basket"
+title = "The Basket"
+options = Array[Resource]([SubResource("Opt_watermelon"), SubResource("Opt_notebook"), SubResource("Opt_glasses")])
+completion_lines = Array[Resource]([SubResource("Line_ice")])
+sfx_open = &""
+settle = 0.9

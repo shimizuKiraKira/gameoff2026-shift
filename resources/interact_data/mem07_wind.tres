@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://d0glcoqt7pj7m"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="2_line"]
+[ext_resource type="Script" uid="uid://sj7mxwj2blma" path="res://scripts/resources/interact_option.gd" id="3_opt"]
+
+[sub_resource type="Resource" id="Line_fog"]
+script = ExtResource("2_line")
+text = "But I can't see a thing in all this fog! I can't fly my kite like this..."
+hold = 2.6
+big = false
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Opt_fog"]
+script = ExtResource("3_opt")
+option_id = &"fog"
+label = "Foggy"
+variant = &"fog"
+lines = Array[Resource]([SubResource("Line_fog")])
+hold_preview = true
+
+[sub_resource type="Resource" id="Line_dark"]
+script = ExtResource("2_line")
+text = "The sun's making me so sleepy... but I can't fall asleep! I haven't even flown my kite yet!"
+hold = 2.6
+big = false
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Opt_dark"]
+script = ExtResource("3_opt")
+option_id = &"dark"
+label = "Dark"
+variant = &"dark"
+lines = Array[Resource]([SubResource("Line_dark")])
+hold_preview = true
+
+[sub_resource type="Resource" id="Line_blue"]
+script = ExtResource("2_line")
+text = "A day like this just calls for a kite!"
+hold = 2.4
+big = false
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Opt_blue"]
+script = ExtResource("3_opt")
+option_id = &"blue"
+label = "Blue"
+correct = true
+lines = Array[Resource]([SubResource("Line_blue")])
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem07_wind"
+title = "The Sky"
+options = Array[Resource]([SubResource("Opt_fog"), SubResource("Opt_dark"), SubResource("Opt_blue")])
+sfx_open = &"cloud"

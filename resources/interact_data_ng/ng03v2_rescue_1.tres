@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="InteractData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/interact_data.gd" id="1_d"]
+
+[resource]
+script = ExtResource("1_d")
+interact_id = &"ng03v2_rescue_1"
+title = "The First Rescue"
+steps = Array[Resource]([])
+rescue_seconds = 13.14
+settle = 0.0

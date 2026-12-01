@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://cd6rslt0jfl0g"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_d"]
+[ext_resource type="Script" uid="uid://b6y6wyuu2lu58" path="res://scripts/resources/ng_step.gd" id="2_s"]
+
+[sub_resource type="Resource" id="S0"]
+script = ExtResource("2_s")
+radius_px = 96.0
+arrow_only = true
+sfx = &"ng_pick"
+
+[sub_resource type="Resource" id="S1"]
+script = ExtResource("2_s")
+kind = "drag_snap"
+target_path = NodePath("../../Targets/BasinWater")
+radius_px = 120.0
+draw_radius_px = 96.0
+arrow_only = true
+sfx = &"ng_water"
+
+[sub_resource type="Resource" id="S2"]
+script = ExtResource("2_s")
+kind = "drag_snap"
+target_path = NodePath("../../Targets/Forearm")
+radius_px = 130.0
+draw_radius_px = 104.0
+arrow_only = true
+sfx = &"ng_wipe"
+
+[sub_resource type="Resource" id="S3"]
+script = ExtResource("2_s")
+kind = "wipe"
+target_path = NodePath("../../Targets/Forearm")
+count = 3
+radius_px = 110.0
+arrow_only = true
+dir = Vector2(1, 0.12)
+span_px = 150.0
+sfx = &"ng_wipe"
+
+[resource]
+script = ExtResource("1_d")
+interact_id = &"ng01_towel"
+title = "The Towel"
+steps = Array[Resource]([SubResource("S0"), SubResource("S1"), SubResource("S2"), SubResource("S3")])
+sfx_success = &"ng_water"
+settle = 2.6

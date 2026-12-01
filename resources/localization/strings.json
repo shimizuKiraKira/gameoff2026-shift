@@ -1,0 +1,1434 @@
+{
+	"_meta": {
+		"en": "_meta",
+		"zh": ""
+	},
+	"ui.pause.title": {
+		"en": "Paused",
+		"zh": "暂停"
+	},
+	"ui.pause.resume": {
+		"en": "Resume",
+		"zh": "继续游戏"
+	},
+	"ui.pause.save": {
+		"en": "Save",
+		"zh": "存档"
+	},
+	"ui.pause.load": {
+		"en": "Load",
+		"zh": "读档"
+	},
+	"ui.pause.settings": {
+		"en": "Settings",
+		"zh": "设置"
+	},
+	"ui.pause.menu": {
+		"en": "Return to Menu",
+		"zh": "返回主菜单"
+	},
+	"ui.pause.saving_unavailable": {
+		"en": "You can save once this moment settles.",
+		"zh": "等这一刻落定之后，才能存档。"
+	},
+	"ui.slots.title_save": {
+		"en": "Save",
+		"zh": "存档"
+	},
+	"ui.slots.title_load": {
+		"en": "Load",
+		"zh": "读档"
+	},
+	"ui.slots.slot": {
+		"en": "Slot %d",
+		"zh": "存档位 %d"
+	},
+	"ui.slots.empty": {
+		"en": "Empty",
+		"zh": "空"
+	},
+	"ui.slots.saved": {
+		"en": "Saved.",
+		"zh": "已保存。"
+	},
+	"ui.slots.overwrite": {
+		"en": "Click again to overwrite.",
+		"zh": "再点一次，覆盖这个存档。"
+	},
+	"ui.slots.load_failed": {
+		"en": "This save could not be opened.",
+		"zh": "这个存档读不出来。"
+	},
+	"ui.slots.chapter_end": {
+		"en": "End of a chapter",
+		"zh": "章节的尾声"
+	},
+	"ui.slots.back": {
+		"en": "Back",
+		"zh": "返回"
+	},
+	"ui.slots.none": {
+		"en": "No saves yet.",
+		"zh": "还没有存档。"
+	},
+	"ui.settings.title": {
+		"en": "Settings",
+		"zh": "设置"
+	},
+	"ui.settings.language": {
+		"en": "Language",
+		"zh": "语言"
+	},
+	"ui.settings.music": {
+		"en": "Music",
+		"zh": "音乐"
+	},
+	"ui.settings.sfx": {
+		"en": "Sound Effects",
+		"zh": "音效"
+	},
+	"ui.settings.close": {
+		"en": "Close",
+		"zh": "关闭"
+	},
+	"ui.settings.credit_art": {
+		"en": "Art & Planning",
+		"zh": "美术 策划"
+	},
+	"ui.settings.credit_music": {
+		"en": "Music, Sound & Programming",
+		"zh": "音乐音效 程序"
+	},
+	"ui.lang.en": {
+		"en": "English",
+		"zh": "English"
+	},
+	"ui.lang.zh": {
+		"en": "中文",
+		"zh": "中文"
+	},
+	"Sweet Dream": {
+		"en": "Sweet Dream",
+		"zh": "甜梦"
+	},
+	"Stay with Her": {
+		"en": "Stay with Her",
+		"zh": "开始陪护"
+	},
+	"Settings": {
+		"en": "Settings",
+		"zh": "设置"
+	},
+	"Close": {
+		"en": "Close",
+		"zh": "合上"
+	},
+	"The Kitchen": {
+		"en": "The Kitchen",
+		"zh": "厨房"
+	},
+	"The Yard": {
+		"en": "The Yard",
+		"zh": "院子"
+	},
+	"(The yard smells of grass and clean linen.)": {
+		"en": "(The yard smells of grass and clean linen.)",
+		"zh": "（院子里有青草和干净床单的味道。）"
+	},
+	"The Meadow": {
+		"en": "The Meadow",
+		"zh": "草地"
+	},
+	"The Room": {
+		"en": "The Room",
+		"zh": "房间"
+	},
+	"The Sky": {
+		"en": "The Sky",
+		"zh": "天空"
+	},
+	"The Basket": {
+		"en": "The Basket",
+		"zh": "篮子"
+	},
+	"The Washing Line": {
+		"en": "The Washing Line",
+		"zh": "晾衣绳"
+	},
+	"The Sun": {
+		"en": "The Sun",
+		"zh": "太阳"
+	},
+	"warm": {
+		"en": "warm",
+		"zh": "暖的"
+	},
+	"sweet": {
+		"en": "sweet",
+		"zh": "甜的"
+	},
+	"green": {
+		"en": "green",
+		"zh": "绿的"
+	},
+	"Tangtang": {
+		"en": "Tangtang",
+		"zh": "糖糖"
+	},
+	"The sun feels ": {
+		"en": "The sun feels ",
+		"zh": "太阳是"
+	},
+	".": {
+		"en": ".",
+		"zh": "。"
+	},
+	"Clouds": {
+		"en": "Clouds",
+		"zh": "云"
+	},
+	"Lie Back": {
+		"en": "Lie Back",
+		"zh": "躺下看云"
+	},
+	"(lie back — click to let the clouds close in)": {
+		"en": "(lie back — click to let the clouds close in)",
+		"zh": "（躺下——点一下，让云围拢过来）"
+	},
+	"……": {
+		"en": "……",
+		"zh": "……"
+	},
+	"The Music Box": {
+		"en": "The Music Box",
+		"zh": "八音盒"
+	},
+	"Five Notes": {
+		"en": "Five Notes",
+		"zh": "五个音"
+	},
+	"The Desk": {
+		"en": "The Desk",
+		"zh": "书桌"
+	},
+	"(School taught us how to make a kite today. I want to make one too.)": {
+		"en": "(School taught us how to make a kite today. I want to make one too.)",
+		"zh": "（今天学校教我们做风筝。我也想做一个。）"
+	},
+	"(The bones are thin and light. Now the paper.)": {
+		"en": "(The bones are thin and light. Now the paper.)",
+		"zh": "（竹条又细又轻。接下来该糊纸了。）"
+	},
+	"(The paper is smooth. Two dots of ink for eyes.)": {
+		"en": "(The paper is smooth. Two dots of ink for eyes.)",
+		"zh": "（纸抹平了。给燕子点两小墨当眼睛。）"
+	},
+	"(Eyes done. Snip the wings along the line.)": {
+		"en": "(Eyes done. Snip the wings along the line.)",
+		"zh": "（眼睛有了。顺着线剪出翅膀。）"
+	},
+	"(One last dab of glue. Then it's done.)": {
+		"en": "(One last dab of glue. Then it's done.)",
+		"zh": "（最后抹一点胶水，就好了。）"
+	},
+	"(You hold it up to the window. Outside, the clouds are coming apart.)": {
+		"en": "(You hold it up to the window. Outside, the clouds are coming apart.)",
+		"zh": "（你把它举到窗前。外面，云正在散开。）"
+	},
+	"The Kite": {
+		"en": "The Kite",
+		"zh": "风筝"
+	},
+	"(Bones, paper, colour, scissors, glue — a swallow is taking shape.)": {
+		"en": "(Bones, paper, colour, scissors, glue — a swallow is taking shape.)",
+		"zh": "（竹条、宣纸、颜料、剪刀、胶水——一只燕子渐渐成形。）"
+	},
+	"Not yet — the bones come first.": {
+		"en": "Not yet — the bones come first.",
+		"zh": "还不行——先扎骨架。"
+	},
+	"Not yet — the paper is still loose.": {
+		"en": "Not yet — the paper is still loose.",
+		"zh": "还不行——纸还没糊紧。"
+	},
+	"Not yet — paint the swallow first.": {
+		"en": "Not yet — paint the swallow first.",
+		"zh": "还不行——先给燕子上色。"
+	},
+	"Not yet — cut it to shape first.": {
+		"en": "Not yet — cut it to shape first.",
+		"zh": "还不行——先剪出形状。"
+	},
+	"That's not the right one, sweetie. No rush.": {
+		"en": "That's not the right one, sweetie. No rush.",
+		"zh": "用的不是这个哦，别着急。"
+	},
+	"“You can't make a kite out of homework, silly.”": {
+		"en": "“You can't make a kite out of homework, silly.”",
+		"zh": "“作业本可做不成风筝，傻孩子。”"
+	},
+	"“Not the textbook. Papa would tell me off.”": {
+		"en": "“Not the textbook. Papa would tell me off.”",
+		"zh": "“别拿课本。爸爸会骂我的。”"
+	},
+	"(Papa leans over to look. “Take your time.”)": {
+		"en": "(Papa leans over to look. “Take your time.”)",
+		"zh": "（爸爸探过身来看。“慢慢来。”）"
+	},
+	"The Park": {
+		"en": "The Park",
+		"zh": "公园"
+	},
+	"The Pavilion": {
+		"en": "The Pavilion",
+		"zh": "亭子"
+	},
+	"(The string lies in the grass, still moving a little.)": {
+		"en": "(The string lies in the grass, still moving a little.)",
+		"zh": "（线躺在草地上，还在轻轻动。）"
+	},
+	"(The reel is empty in your hand.)": {
+		"en": "(The reel is empty in your hand.)",
+		"zh": "（手里的线轴空了。）"
+	},
+	"“Tangtang. Come here.”": {
+		"en": "“Tangtang. Come here.”",
+		"zh": "“糖糖，过来。”"
+	},
+	"(You walk back to the pavilion.)": {
+		"en": "(You walk back to the pavilion.)",
+		"zh": "（你走回亭子那边。）"
+	},
+	"(Papa is sitting on the bench, holding something in his fist.)": {
+		"en": "(Papa is sitting on the bench, holding something in his fist.)",
+		"zh": "（爸爸坐在长凳上，手里攥着什么。）"
+	},
+	"(The sweet is warm and papery in your palm.)": {
+		"en": "(The sweet is warm and papery in your palm.)",
+		"zh": "（那颗糖在掌心里，温温的，隔着糖纸。）"
+	},
+	"(Above the pavilion, the sky is still very blue.)": {
+		"en": "(Above the pavilion, the sky is still very blue.)",
+		"zh": "（亭子上头的天，还是蓝得很。）"
+	},
+	"(No one is holding the string.)": {
+		"en": "(No one is holding the string.)",
+		"zh": "（没有人握着那根线。）"
+	},
+	"(It keeps going up.)": {
+		"en": "(It keeps going up.)",
+		"zh": "（它一直往上飞。）"
+	},
+	"“Papa says the wind is strong today — the best kind for a kite.”": {
+		"en": "“Papa says the wind is strong today — the best kind for a kite.”",
+		"zh": "“爸爸说今天风大——最适合放风筝。”"
+	},
+	"(Birds, other children, grass under your feet.)": {
+		"en": "(Birds, other children, grass under your feet.)",
+		"zh": "（鸟、别的孩子、脚底下的草。）"
+	},
+	"The String": {
+		"en": "The String",
+		"zh": "风筝线"
+	},
+	"(take the string from his hand)": {
+		"en": "(take the string from his hand)",
+		"zh": "（从他手里接过线）"
+	},
+	"“Hold it here. Not too tight.”": {
+		"en": "“Hold it here. Not too tight.”",
+		"zh": "“拿这儿。别攥太紧。”"
+	},
+	"(On the back of your hand, the edge of a bandage catches the light.)": {
+		"en": "(On the back of your hand, the edge of a bandage catches the light.)",
+		"zh": "（手背上，一张胶布的边缘反着光。）"
+	},
+	"The Wind": {
+		"en": "The Wind",
+		"zh": "风"
+	},
+	"(what is missing up there?)": {
+		"en": "(what is missing up there?)",
+		"zh": "（天上少了什么？）"
+	},
+	"wind": {
+		"en": "wind",
+		"zh": "风"
+	},
+	"fog": {
+		"en": "fog",
+		"zh": "雾"
+	},
+	"bed": {
+		"en": "bed",
+		"zh": "床"
+	},
+	"The wind — and the swallow climbs.": {
+		"en": "The wind — and the swallow climbs.",
+		"zh": "是风——燕子往上爬了。"
+	},
+	"(The string goes tight in your hand.)": {
+		"en": "(The string goes tight in your hand.)",
+		"zh": "（线在你手里绷紧了。）"
+	},
+	"Fog rolls in over the grass.": {
+		"en": "Fog rolls in over the grass.",
+		"zh": "雾漫过草地涌了过来。"
+	},
+	"“You can't fly a kite in this.”": {
+		"en": "“You can't fly a kite in this.”",
+		"zh": "“这样的天，风筝放不起来。”"
+	},
+	"(The fog thins away. Pick again.)": {
+		"en": "(The fog thins away. Pick again.)",
+		"zh": "（雾散开了。再选一次。）"
+	},
+	"The sky goes dark. The kite drops into the grass.": {
+		"en": "The sky goes dark. The kite drops into the grass.",
+		"zh": "天暗下来。风筝落进草里。"
+	},
+	"“Not yet — I don't want to sleep yet.”": {
+		"en": "“Not yet — I don't want to sleep yet.”",
+		"zh": "“还不行——我还不想睡。”"
+	},
+	"(Morning comes back. Pick again.)": {
+		"en": "(Morning comes back. Pick again.)",
+		"zh": "（天又亮了。再选一次。）"
+	},
+	"What He Said": {
+		"en": "What He Said",
+		"zh": "他说的话"
+	},
+	"(his words scatter — drag them back)": {
+		"en": "(his words scatter — drag them back)",
+		"zh": "（他的话被吹散了——把它们拖回去）"
+	},
+	"Hold on,": {
+		"en": "Hold on,",
+		"zh": "抓紧了，"
+	},
+	"don't": {
+		"en": "don't",
+		"zh": "别"
+	},
+	"let go.": {
+		"en": "let go.",
+		"zh": "松手。"
+	},
+	"Tangtang,": {
+		"en": "Tangtang,",
+		"zh": "糖糖，"
+	},
+	"can you hear": {
+		"en": "can you hear",
+		"zh": "你听得见"
+	},
+	"me?": {
+		"en": "me?",
+		"zh": "吗？"
+	},
+	"(His voice tears away in the wind.)": {
+		"en": "(His voice tears away in the wind.)",
+		"zh": "（他的声音被风扯散了。）"
+	},
+	"(This one comes from further away.)": {
+		"en": "(This one comes from further away.)",
+		"zh": "（这一句从更远处传来。）"
+	},
+	"(You heard him. He is right there.)": {
+		"en": "(You heard him. He is right there.)",
+		"zh": "（你听见了。他就在那儿。）"
+	},
+	"The Reel": {
+		"en": "The Reel",
+		"zh": "线轴"
+	},
+	"(turn the reel — let the line out)": {
+		"en": "(turn the reel — let the line out)",
+		"zh": "（转动线轴——把线放出去）"
+	},
+	"(The line runs out until there is nothing left to give.)": {
+		"en": "(The line runs out until there is nothing left to give.)",
+		"zh": "（线一直放，直到再也放不出一点。）"
+	},
+	"(Then it snaps.)": {
+		"en": "(Then it snaps.)",
+		"zh": "（然后它断了。）"
+	},
+	"“My swallow… my kite…”": {
+		"en": "“My swallow… my kite…”",
+		"zh": "“我的燕子……我的风筝……”"
+	},
+	"The Sweet": {
+		"en": "The Sweet",
+		"zh": "糖"
+	},
+	"(take the sweet from his palm)": {
+		"en": "(take the sweet from his palm)",
+		"zh": "（从他掌心里拿走那颗糖）"
+	},
+	"“Don't cry. Papa will make you another one.”": {
+		"en": "“Don't cry. Papa will make you another one.”",
+		"zh": "“别哭。爸爸再给你做一个。”"
+	},
+	"“Here, sweetheart. Have a sweet and stop crying.”": {
+		"en": "“Here, sweetheart. Have a sweet and stop crying.”",
+		"zh": "“来，乖。吃颗糖，不哭了。”"
+	},
+	"Sleep Now": {
+		"en": "Sleep Now",
+		"zh": "睡吧"
+	},
+	"“My head is so hot… Mama says it'll be better after a sleep.”": {
+		"en": "“My head is so hot… Mama says it'll be better after a sleep.”",
+		"zh": "“头好烫……妈妈说睡一觉就好了。”"
+	},
+	"(The quilt is heavy. Somewhere down the hall, a clock is ticking.)": {
+		"en": "(The quilt is heavy. Somewhere down the hall, a clock is ticking.)",
+		"zh": "（被子很沉。走廊那头，有一只钟在滴答。）"
+	},
+	"(The white closes gently over everything.)": {
+		"en": "(The white closes gently over everything.)",
+		"zh": "（白色轻轻合上，把一切都盖住了。）"
+	},
+	"The Towel": {
+		"en": "The Towel",
+		"zh": "凉毛巾"
+	},
+	"(drag the towel onto your forehead)": {
+		"en": "(drag the towel onto your forehead)",
+		"zh": "（把毛巾拖到自己额头上）"
+	},
+	"“It's cool.”": {
+		"en": "“It's cool.”",
+		"zh": "“凉凉的……”"
+	},
+	"“There. A fresh towel — it won't feel so bad now.”": {
+		"en": "“There. A fresh towel — it won't feel so bad now.”",
+		"zh": "“换了毛巾就不难受了。”"
+	},
+	"Medicine and a Sweet": {
+		"en": "Medicine and a Sweet",
+		"zh": "药和糖"
+	},
+	"(unscrew the cap first)": {
+		"en": "(unscrew the cap first)",
+		"zh": "（先拧开瓶盖）"
+	},
+	"(the pill first — then the sweet)": {
+		"en": "(the pill first — then the sweet)",
+		"zh": "（先吃药片，再吃糖）"
+	},
+	"“Take the medicine first, baby — then Mama will give you the sweet.”": {
+		"en": "“Take the medicine first, baby — then Mama will give you the sweet.”",
+		"zh": "“宝宝乖乖吃药，妈妈才会给你糖吃哦。”"
+	},
+	"“Sweet…”": {
+		"en": "“Sweet…”",
+		"zh": "“甜的……”"
+	},
+	"“Good girl. See — it's better now.”": {
+		"en": "“Good girl. See — it's better now.”",
+		"zh": "“乖。你看，现在好多了吧。”"
+	},
+	"(Mama waits, her hand still open.)": {
+		"en": "(Mama waits, her hand still open.)",
+		"zh": "（妈妈等着，手还摊着。）"
+	},
+	"What Mama Says": {
+		"en": "What Mama Says",
+		"zh": "妈妈说的话"
+	},
+	"(touch the words — they'll find their place)": {
+		"en": "(touch the words — they'll find their place)",
+		"zh": "（碰一下那些字，它们会自己归位）"
+	},
+	"“Don't be scared,": {
+		"en": "“Don't be scared,",
+		"zh": "“宝宝不怕，"
+	},
+	"baby —": {
+		"en": "baby —",
+		"zh": "宝贝，"
+	},
+	"Mama is": {
+		"en": "Mama is",
+		"zh": "妈妈就"
+	},
+	"right here.”": {
+		"en": "right here.”",
+		"zh": "在这里。”"
+	},
+	"“Don't be scared, baby — Mama is right here.”": {
+		"en": "“Don't be scared, baby — Mama is right here.”",
+		"zh": "“宝宝不怕，宝贝，妈妈就在这里。”"
+	},
+	"(turn the key — wind it all the way)": {
+		"en": "(turn the key — wind it all the way)",
+		"zh": "（转钥匙，把它上满）"
+	},
+	"(One more turn, and the melody has nowhere left to go.)": {
+		"en": "(One more turn, and the melody has nowhere left to go.)",
+		"zh": "（再转一圈，旋律就没地方可去了。）"
+	},
+	"(Behind it, something is beeping. Slow. Steady.)": {
+		"en": "(Behind it, something is beeping. Slow. Steady.)",
+		"zh": "（在它后面，有什么在滴、滴地响。很慢，很稳。）"
+	},
+	"The Lamp": {
+		"en": "The Lamp",
+		"zh": "台灯"
+	},
+	"The Ceiling Lamp": {
+		"en": "The Ceiling Lamp",
+		"zh": "天花板上的灯"
+	},
+	"(turn off the lamp)": {
+		"en": "(turn off the lamp)",
+		"zh": "（关掉台灯）"
+	},
+	"“Hold the bear. Let me tuck you in.”": {
+		"en": "“Hold the bear. Let me tuck you in.”",
+		"zh": "“抱好小熊，盖好被子。”"
+	},
+	"“Goodnight, Tangtang.”": {
+		"en": "“Goodnight, Tangtang.”",
+		"zh": "“晚安，糖糖。”"
+	},
+	"Mama Says": {
+		"en": "Mama Says",
+		"zh": "妈妈说"
+	},
+	"(pick the word)": {
+		"en": "(pick the word)",
+		"zh": "（选一个词）"
+	},
+	"“Mama says: ": {
+		"en": "“Mama says: ",
+		"zh": "“妈妈说："
+	},
+	"”": {
+		"en": "”",
+		"zh": "”"
+	},
+	"wake up": {
+		"en": "wake up",
+		"zh": "醒来"
+	},
+	"sleep": {
+		"en": "sleep",
+		"zh": "睡吧"
+	},
+	"(The word drifts off your hand — it won't go in.)": {
+		"en": "(The word drifts off your hand — it won't go in.)",
+		"zh": "（那个词从手里飘走了，放不进去。）"
+	},
+	"(The other word is still in your hand.)": {
+		"en": "(The other word is still in your hand.)",
+		"zh": "（另一个词还在你手里。）"
+	},
+	"“Sleep now.”": {
+		"en": "“Sleep now.”",
+		"zh": "“睡吧。”"
+	},
+	"“Sleep now, baby. Mama's here.”": {
+		"en": "“Sleep now, baby. Mama's here.”",
+		"zh": "“睡吧，宝贝。妈妈在。”"
+	},
+	"“I'm very sorry for your loss.”": {
+		"en": "“I'm very sorry for your loss.”",
+		"zh": "“家属，节哀吧。”"
+	},
+	"(click to go back)": {
+		"en": "(click to go back)",
+		"zh": "（点一下回到开始）"
+	},
+	"The Ward": {
+		"en": "The Ward",
+		"zh": "病房"
+	},
+	"The Oximeter": {
+		"en": "The Oximeter",
+		"zh": "血氧夹"
+	},
+	"The Nurse": {
+		"en": "The Nurse",
+		"zh": "护士"
+	},
+	"Her Hand": {
+		"en": "Her Hand",
+		"zh": "她的手"
+	},
+	"The Blanket": {
+		"en": "The Blanket",
+		"zh": "被子"
+	},
+	"Grandma": {
+		"en": "Grandma",
+		"zh": "奶奶"
+	},
+	"Grandma's here.": {
+		"en": "Grandma's here.",
+		"zh": "奶奶在这儿。"
+	},
+	"You never cried when you heard this, when you were small.": {
+		"en": "You never cried when you heard this, when you were small.",
+		"zh": "你小时候一听这个就不哭了。"
+	},
+	"Your hands are so cold.": {
+		"en": "Your hands are so cold.",
+		"zh": "手怎么这么凉。"
+	},
+	"Auntie, don't touch the side with the line. Slowly.": {
+		"en": "Auntie, don't touch the side with the line. Slowly.",
+		"zh": "阿姨，有针的那边别碰，慢慢来。"
+	},
+	"Hold her hand for me. I'll double-check.": {
+		"en": "Hold her hand for me. I'll double-check.",
+		"zh": "您扶着她的手，我来复核。"
+	},
+	"It doesn't hurt. It doesn't hurt.": {
+		"en": "It doesn't hurt. It doesn't hurt.",
+		"zh": "不疼，不疼。"
+	},
+	"Tuck it in. Don't catch cold.": {
+		"en": "Tuck it in. Don't catch cold.",
+		"zh": "盖好，别着凉。"
+	},
+	"Tangtang, wake up.": {
+		"en": "Tangtang, wake up.",
+		"zh": "糖糖呀，快醒过来呀。"
+	},
+	"Papa, how do you make a kite?": {
+		"en": "Papa, how do you make a kite?",
+		"zh": "爸爸，风筝怎么做呀？"
+	},
+	"...First we make the frame and lay it on the paper. Then we draw a picture, cut out the shape, and glue it onto the frame...": {
+		"en": "...First we make the frame and lay it on the paper. Then we draw a picture, cut out the shape, and glue it onto the frame...",
+		"zh": "嗯……先做架子、然后贴在纸上、画画、裁形状、再把它粘在架子上……"
+	},
+	"I wanna fly the kite I made with Daddy!": {
+		"en": "I wanna fly the kite I made with Daddy!",
+		"zh": "我想和爸爸一起放我自己做的风筝！"
+	},
+	"Sure thing. Let's make one together.": {
+		"en": "Sure thing. Let's make one together.",
+		"zh": "好呀，我们来一起做一个吧。"
+	},
+	"Grandma misses you.": {
+		"en": "Grandma misses you.",
+		"zh": "奶奶想你了呀。"
+	},
+	"How can you be so unlucky, child.": {
+		"en": "How can you be so unlucky, child.",
+		"zh": "你怎么这么可怜呀。"
+	},
+	"Was it me? Did I not look after you... that day in the rain...": {
+		"en": "Was it me? Did I not look after you... that day in the rain...",
+		"zh": "是不是奶奶没看好你……那天不该让你淋雨……"
+	},
+	"Auntie, let's step outside and breathe.": {
+		"en": "Auntie, let's step outside and breathe.",
+		"zh": "阿姨，我们先出去喘口气。"
+	},
+	"(Somewhere in the room, a small box is still open.)": {
+		"en": "(Somewhere in the room, a small box is still open.)",
+		"zh": "（房间某处，一只小盒子还开着。）"
+	},
+	"Chapter One · Daydream": {
+		"en": "Chapter One · Daydream",
+		"zh": "第一章 · 白日梦"
+	},
+	"(click to go back to the quiet)": {
+		"en": "(click to go back to the quiet)",
+		"zh": "（点一下，回到安静里）"
+	},
+	"Papa's here.": {
+		"en": "Papa's here.",
+		"zh": "爸爸来了。"
+	},
+	"You need this to breathe now...": {
+		"en": "You need this to breathe now...",
+		"zh": "你现在要靠这个才能呼吸呀……"
+	},
+	"You used to run on the lawn.": {
+		"en": "You used to run on the lawn.",
+		"zh": "之前你还可以在草坪上跑呢……"
+	},
+	"Does it hurt, sweetheart...": {
+		"en": "Does it hurt, sweetheart...",
+		"zh": "疼不疼啊，姑娘……"
+	},
+	"Family, please don't touch the machine. I'll take a look.": {
+		"en": "Family, please don't touch the machine. I'll take a look.",
+		"zh": "家属不要动机器，我来看。"
+	},
+	"Eat it when you're better.": {
+		"en": "Eat it when you're better.",
+		"zh": "等你好了再吃。"
+	},
+	"Tangtang, can you hear me?": {
+		"en": "Tangtang, can you hear me?",
+		"zh": "糖糖，你听得见吗？"
+	},
+	"Visiting hours are over.": {
+		"en": "Visiting hours are over.",
+		"zh": "探视时间到了。"
+	},
+	"The Ward in Autumn": {
+		"en": "The Ward in Autumn",
+		"zh": "病房里的秋天"
+	},
+	"The Ventilator": {
+		"en": "The Ventilator",
+		"zh": "呼吸机"
+	},
+	"The Call Bell": {
+		"en": "The Call Bell",
+		"zh": "呼叫铃"
+	},
+	"Her Left Hand": {
+		"en": "Her Left Hand",
+		"zh": "她的左手"
+	},
+	"The Candy": {
+		"en": "The Candy",
+		"zh": "糖果"
+	},
+	"The Candy Jar": {
+		"en": "The Candy Jar",
+		"zh": "糖罐"
+	},
+	"The Machines": {
+		"en": "The Machines",
+		"zh": "仪器"
+	},
+	"The Ward in Winter": {
+		"en": "The Ward in Winter",
+		"zh": "冬天的病房"
+	},
+	"Outside the Curtain": {
+		"en": "Outside the Curtain",
+		"zh": "床帘外"
+	},
+	"The Last Night": {
+		"en": "The Last Night",
+		"zh": "最后一夜"
+	},
+	"Can we step outside for a minute?": {
+		"en": "Can we step outside for a minute?",
+		"zh": "能出来一下吗？"
+	},
+	"She's not responding to anything we're doing now.": {
+		"en": "She's not responding to anything we're doing now.",
+		"zh": "现在做什么，她都没有反应了。"
+	},
+	"Is there any chance she wakes up?": {
+		"en": "Is there any chance she wakes up?",
+		"zh": "她还有没有可能醒过来？"
+	},
+	"No. Not the way you mean.": {
+		"en": "No. Not the way you mean.",
+		"zh": "没有。不是您想的那样。"
+	},
+	"Take as long as you need.": {
+		"en": "Take as long as you need.",
+		"zh": "慢慢来，不着急。"
+	},
+	"You can say goodbye to her now.": {
+		"en": "You can say goodbye to her now.",
+		"zh": "最后再和孩子道个别吧。"
+	},
+	"The First Round": {
+		"en": "The First Round",
+		"zh": "第一轮"
+	},
+	"The Second Round": {
+		"en": "The Second Round",
+		"zh": "第二轮"
+	},
+	"The Third Round": {
+		"en": "The Third Round",
+		"zh": "第三轮"
+	},
+	"Mom Behind the Glass": {
+		"en": "Mom Behind the Glass",
+		"zh": "玻璃后的妈妈"
+	},
+	"Mom Behind the Glass II": {
+		"en": "Mom Behind the Glass II",
+		"zh": "玻璃后的妈妈 · 二"
+	},
+	"Mom Behind the Glass III": {
+		"en": "Mom Behind the Glass III",
+		"zh": "玻璃后的妈妈 · 三"
+	},
+	"Mom Behind the Glass IV": {
+		"en": "Mom Behind the Glass IV",
+		"zh": "玻璃后的妈妈 · 四"
+	},
+	"Mom Behind the Glass V": {
+		"en": "Mom Behind the Glass V",
+		"zh": "玻璃后的妈妈 · 五"
+	},
+	"Let Her Stop Suffering": {
+		"en": "Let Her Stop Suffering",
+		"zh": "别让她受苦了"
+	},
+	"There's a rhythm again. She's holding, for now.": {
+		"en": "There's a rhythm again. She's holding, for now.",
+		"zh": "节律回来了。暂时稳住了。"
+	},
+	"That was shorter than the one before it.": {
+		"en": "That was shorter than the one before it.",
+		"zh": "这一次比上一次更短。"
+	},
+	"Stop. We're stopping here.": {
+		"en": "Stop. We're stopping here.",
+		"zh": "停。就到这里。"
+	},
+	"It won't hold on its own.": {
+		"en": "It won't hold on its own.",
+		"zh": "它自己撑不住了。"
+	},
+	"Tangtang, don't be scared.": {
+		"en": "Tangtang, don't be scared.",
+		"zh": "糖糖，别怕。"
+	},
+	"Mom's here... you go to sleep.": {
+		"en": "Mom's here... you go to sleep.",
+		"zh": "妈妈在……你睡吧。"
+	},
+	"Mom's here. It's all right.": {
+		"en": "Mom's here. It's all right.",
+		"zh": "妈妈在。没事的。"
+	},
+	"Mom's here.": {
+		"en": "Mom's here.",
+		"zh": "妈妈在"
+	},
+	"Let her stop suffering.": {
+		"en": "Let her stop suffering.",
+		"zh": "别让她受苦了"
+	},
+	"We'll keep her comfortable. Nothing more will hurt her.": {
+		"en": "We'll keep her comfortable. Nothing more will hurt her.",
+		"zh": "我们会让她舒服一点。不会再让她疼了。"
+	},
+	"I'll write it down. Both of you, together.": {
+		"en": "I'll write it down. Both of you, together.",
+		"zh": "我记下来。你们两个人一起。"
+	},
+	"Tangtang, good night.": {
+		"en": "Tangtang, good night.",
+		"zh": "糖糖，晚安。"
+	},
+	"The Label on the Bag": {
+		"en": "The Label on the Bag",
+		"zh": "输液袋的标签"
+	},
+	"Reminisce": {
+		"en": "Reminisce",
+		"zh": "开始回忆"
+	},
+	"Continue": {
+		"en": "Continue",
+		"zh": "继续游戏"
+	},
+	"Load": {
+		"en": "Load",
+		"zh": "加载存档"
+	},
+	"Options": {
+		"en": "Options",
+		"zh": "设置"
+	},
+	"Quit": {
+		"en": "Quit",
+		"zh": "退出游戏"
+	},
+	"ui.settings.credits": {
+		"en": "Credits",
+		"zh": "制作人员"
+	},
+	"It's so nice out today!": {
+		"en": "It's so nice out today!",
+		"zh": "今天天气真好！"
+	},
+	"So many kids are flying kites up there!": {
+		"en": "So many kids are flying kites up there!",
+		"zh": "天上有好多小朋友们放的风筝呀！"
+	},
+	"I want mine to fly that high too!": {
+		"en": "I want mine to fly that high too!",
+		"zh": "我也想让我的风筝飞那么高！"
+	},
+	"Tangtang! Over here! This is a good spot!": {
+		"en": "Tangtang! Over here! This is a good spot!",
+		"zh": "糖糖！过来，这里适合！"
+	},
+	"But I can't see a thing in all this fog! I can't fly my kite like this...": {
+		"en": "But I can't see a thing in all this fog! I can't fly my kite like this...",
+		"zh": "可是这样什么都看不见，就放不了风筝了……"
+	},
+	"The sun's making me so sleepy... but I can't fall asleep! I haven't even flown my kite yet!": {
+		"en": "The sun's making me so sleepy... but I can't fall asleep! I haven't even flown my kite yet!",
+		"zh": "太阳晒得我好困……但是不能睡呀，我还没放风筝呢！"
+	},
+	"A day like this just calls for a kite!": {
+		"en": "A day like this just calls for a kite!",
+		"zh": "这么好的天，就应该放风筝呀！"
+	},
+	"Ah!": {
+		"en": "Ah!",
+		"zh": "啊！"
+	},
+	"Waaah... my kite!!": {
+		"en": "Waaah... my kite!!",
+		"zh": "呜呜……\n我的风筝！！"
+	},
+	"Aw, don't cry. Look—Daddy did a little magic!": {
+		"en": "Aw, don't cry. Look—Daddy did a little magic!",
+		"zh": "别哭嘛，你看，爸爸变了个魔法！"
+	},
+	"That's your favorite candy, isn't it?": {
+		"en": "That's your favorite candy, isn't it?",
+		"zh": "这不是你最爱吃的糖嘛？"
+	},
+	"Only kids who don't cry get some.": {
+		"en": "Only kids who don't cry get some.",
+		"zh": "只有不哭的小朋友可以吃哦。"
+	},
+	"Later, Daddy'll make lots and lots of pretty kites with you!": {
+		"en": "Later, Daddy'll make lots and lots of pretty kites with you!",
+		"zh": "之后爸爸再陪你做很多很多好看的花风筝！"
+	},
+	"Mm... really...？": {
+		"en": "Mm... really...？",
+		"zh": "嗯……约好了……"
+	},
+	"Next time, I'm making a flower-shaped one!": {
+		"en": "Next time, I'm making a flower-shaped one!",
+		"zh": "我下次要做个花的风筝……"
+	},
+	"Papa": {
+		"en": "Papa",
+		"zh": "爸爸"
+	},
+	"The sky is ___": {
+		"en": "The sky is ___",
+		"zh": "天空是 ___ 的"
+	},
+	"Foggy": {
+		"en": "Foggy",
+		"zh": "有雾的"
+	},
+	"Dark": {
+		"en": "Dark",
+		"zh": "暗的"
+	},
+	"Blue": {
+		"en": "Blue",
+		"zh": "蓝的"
+	},
+	"Oh, honey, that's not for eating!": {
+		"en": "Oh, honey, that's not for eating!",
+		"zh": "呵呵，孩子，这个可不能吃呀！"
+	},
+	"If you can't finish writing, that's all right. You don't need to eat it.": {
+		"en": "If you can't finish writing, that's all right. You don't need to eat it.",
+		"zh": "写不完就算啦，没必要吃呀"
+	},
+	"Ooh, it's nice and cold!": {
+		"en": "Ooh, it's nice and cold!",
+		"zh": "冰冰凉凉的！"
+	},
+	"But something feels a little off...": {
+		"en": "But something feels\na little off...",
+		"zh": "不过感觉哪里\n怪怪的……"
+	},
+	"The sun only looks like that when it first comes up, right?": {
+		"en": "The sun only looks like that when it first comes up, right?",
+		"zh": "刚出来的太阳才是这个颜色的吧？"
+	},
+	"Tangtang! Come give Grandma a hand!": {
+		"en": "Tangtang! Come give Grandma a hand!",
+		"zh": "糖糖！过来帮奶奶个忙！"
+	},
+	"Grandma says to hang these clothes up, smallest to biggest...": {
+		"en": "Grandma says to hang these clothes up, smallest to biggest...",
+		"zh": "奶奶说要把这些衣服从小到大挂好……"
+	},
+	"Ahh!": {
+		"en": "Ahh!",
+		"zh": "哎呀！"
+	},
+	"Such nice weather...": {
+		"en": "Such nice weather...",
+		"zh": "天气可真好……"
+	},
+	"Nice and cozy here with Grandma, huh?": {
+		"en": "Nice and cozy here with Grandma, huh?",
+		"zh": "奶奶这待着舒服吧？"
+	},
+	"It's a pity, though—your mom and dad'll be here to pick you up in a couple of days.": {
+		"en": "It's a pity, though—your mom and dad'll be here to pick you up in a couple of days.",
+		"zh": "可惜呀，你爸妈过两天就把你接回去了。"
+	},
+	"Come back and play with Grandma after that, won't you? I'll cut you a big slice of watermelon!": {
+		"en": "Come back and play with Grandma after that, won't you? I'll cut you a big slice of watermelon!",
+		"zh": "之后再来找奶奶玩哈，奶奶给你切大西瓜！"
+	},
+	"“My head's so hot… and my whole body feels heavy…”": {
+		"en": "“My head's so hot… and my whole body feels heavy…”",
+		"zh": "“头好烫，身子好重……”"
+	},
+	"“Mommy said… if I go to sleep, I'll feel better…”": {
+		"en": "“Mommy said… if I go to sleep, I'll feel better…”",
+		"zh": "“妈妈说……睡一觉就好了……”"
+	},
+	"“Come on, be a good girl and take your medicine. It'll help you get better. Then Mommy'll give you some candy.”": {
+		"en": "“Come on, be a good girl and take your medicine. It'll help you get better. Then Mommy'll give you some candy.”",
+		"zh": "“乖乖吃药才好得快哦，先把药吃了，妈妈就给你糖吃。”"
+	},
+	"“Medicine first, sweetheart. Then Mommy'll give you some candy.”": {
+		"en": "“Medicine first, sweetheart. Then Mommy'll give you some candy.”",
+		"zh": "“要先吃药，妈妈才能给你糖吃哦。”"
+	},
+	"“Don't be scared, baby. Mama's here.”": {
+		"en": "“Don't be scared, baby. Mama's here.”",
+		"zh": "“宝宝不怕，妈妈在。”"
+	},
+	"“Baby, ____.”": {
+		"en": "“Baby, ____.”",
+		"zh": "“宝宝啊，____。”"
+	},
+	"“Baby, sleep now.”": {
+		"en": "“Baby, sleep now.”",
+		"zh": "“宝宝啊，睡吧。”"
+	},
+	"All right. Medicine's done. Now get some good sleep.": {
+		"en": "All right. Medicine's done. Now get some good sleep.",
+		"zh": "好啦，吃完药就好好睡一觉吧。"
+	},
+	"Baby... wake up.": {
+		"en": "Baby... wake up.",
+		"zh": "宝宝……醒醒。"
+	},
+	"Mama... what's wrong?": {
+		"en": "Mama... what's wrong?",
+		"zh": "妈妈……怎么了？"
+	},
+	"......": {
+		"en": "......",
+		"zh": "……"
+	},
+	"Stay with Mama a while before you sleep...": {
+		"en": "Stay with Mama a while before you sleep...",
+		"zh": "和妈妈待一会再睡吧……"
+	},
+	"Mama... can't bear to let you go.": {
+		"en": "Mama... can't bear to let you go.",
+		"zh": "妈妈……舍不得你。"
+	},
+	"Baby": {
+		"en": "Baby",
+		"zh": "宝宝"
+	},
+	"don't be scared": {
+		"en": "don't be scared",
+		"zh": "不怕"
+	},
+	"Mama's here": {
+		"en": "Mama's here",
+		"zh": "妈妈在"
+	},
+	"(tap the cap off the bottle)": {
+		"en": "(tap the cap off the bottle)",
+		"zh": "（点一下瓶盖）"
+	},
+	"(put the pill in my palm)": {
+		"en": "(put the pill in my palm)",
+		"zh": "（把药片放到掌心）"
+	},
+	"(turn the key)": {
+		"en": "(turn the key)",
+		"zh": "（点发条上弦）"
+	},
+	"(press the lamp switch)": {
+		"en": "(press the lamp switch)",
+		"zh": "（按一下台灯开关）"
+	},
+	"(pull the lamp switch down)": {
+		"en": "(pull the lamp switch down)",
+		"zh": "（向下拉动台灯开关）"
+	},
+	"(tap the lamp)": {
+		"en": "(tap the lamp)",
+		"zh": "（点一下天花板上的灯）"
+	},
+	"(drag the word into the blank)": {
+		"en": "(drag the word into the blank)",
+		"zh": "（把词拖进空里）"
+	},
+	"Medicine and Candy": {
+		"en": "Medicine and Candy",
+		"zh": "药和糖"
+	},
+	"What Mama Said": {
+		"en": "What Mama Said",
+		"zh": "妈妈说的话"
+	},
+	"Baby, ____": {
+		"en": "Baby, ____",
+		"zh": "宝宝啊，____"
+	},
+	"Tangtang... Grandma's right here. Why won't you open your eyes?": {
+		"en": "Tangtang... Grandma's right here.\nWhy won't you open your eyes?",
+		"zh": "糖糖……奶奶在这，\n你怎么闭着眼睛呀？"
+	},
+	"You used to love this when you were four or five...": {
+		"en": "You used to love this when you were four or five...",
+		"zh": "你四五岁的时候就爱听这个……"
+	},
+	"It always made you happy... so Grandma brought it for you.": {
+		"en": "It always made you happy... so Grandma brought it for you.",
+		"zh": "你一听这个就开心……所以奶奶给你带过来了。"
+	},
+	"There's no rush, ma'am. Just be careful not to knock the IV line while you wipe her arm.": {
+		"en": "There's no rush, ma'am. Just be careful not to knock the IV line while you wipe her arm.",
+		"zh": "您慢点给她擦胳膊，小心别碰到留置针哈。"
+	},
+	"Why's she so cold...": {
+		"en": "Why's she so cold...",
+		"zh": "她身上怎么这么凉呀……"
+	},
+	"Would you hold her hand for me?": {
+		"en": "Would you hold her hand for me?",
+		"zh": "您帮我扶着她的手哈。"
+	},
+	"It won't hurt, sweetie... it won't hurt...": {
+		"en": "It won't hurt, sweetie... it won't hurt...",
+		"zh": "不疼哈，不疼……"
+	},
+	"No need to be scared here on your own. Grandma's right here...": {
+		"en": "No need to be scared here on your own. Grandma's right here...",
+		"zh": "你自己在这不用害怕哈，奶奶在这……"
+	},
+	"Can't have you catching a cold. Let's get you tucked in...": {
+		"en": "Can't have you catching a cold. Let's get you tucked in...",
+		"zh": "别着凉了，盖好……"
+	},
+	"…": {
+		"en": "…",
+		"zh": "……"
+	},
+	"Grandma misses you...": {
+		"en": "Grandma misses you...",
+		"zh": "奶奶想你了……"
+	},
+	"Won't you open your eyes for Grandma, sweetheart?": {
+		"en": "Won't you open your eyes for Grandma, sweetheart?",
+		"zh": "能不能睁眼看看奶奶呀？"
+	},
+	"Tangtang, can you hear Grandma calling you?": {
+		"en": "Tangtang, can you hear Grandma calling you?",
+		"zh": "糖糖，能听见奶奶喊你嘛？"
+	},
+	"Come on, wake up... God... please...": {
+		"en": "Come on, wake up... God... please...",
+		"zh": "快醒过来呀，好不好，好不好呀……"
+	},
+	"Come on, ma'am. Let's step outside and get you some air.": {
+		"en": "Come on, ma'am. Let's step outside and get you some air.",
+		"zh": "阿姨，我们出去透透气吧。"
+	},
+	"…Tangtang, Daddy's here.": {
+		"en": "…Tangtang, Daddy's here.",
+		"zh": "……糖糖，爸爸来了。"
+	},
+	"Still not awake, huh...": {
+		"en": "Still not awake, huh...",
+		"zh": "还是没醒啊……"
+	},
+	"Right now... you need these machines just to breathe...": {
+		"en": "Right now... you need these machines just to breathe...",
+		"zh": "你现在……必须得靠这些机器才能呼吸了……"
+	},
+	"Why is this happening to you...": {
+		"en": "Why is this happening to you...",
+		"zh": "为什么你要遭这个罪呀……"
+	},
+	"I'd trade places with you if I could...": {
+		"en": "I'd trade places with you if I could...",
+		"zh": "让我来替你都行……"
+	},
+	"We'll take good care of her, Dad.": {
+		"en": "We'll take good care of her, Dad.",
+		"zh": "家属，我们来吧。"
+	},
+	"Her condition's still unstable, I'm afraid.": {
+		"en": "Her condition's still unstable, I'm afraid.",
+		"zh": "孩子现在状况还不稳定。"
+	},
+	"You've had so many needles... and you've always been so scared of them...": {
+		"en": "You've had so many needles... and you've always been so scared of them...",
+		"zh": "一直要扎针，你最怕打针了……"
+	},
+	"Does it hurt? You're so brave... you know that?": {
+		"en": "Does it hurt? You're so brave... you know that?",
+		"zh": "疼不疼呀，你特别勇敢，知道吗？"
+	},
+	"So keep fighting, baby... please don't give up...": {
+		"en": "So keep fighting, baby... please don't give up...",
+		"zh": "所以要坚持到底，不要放弃呀……"
+	},
+	"You love candy, don't you?": {
+		"en": "You love candy, don't you?",
+		"zh": "你最爱吃糖了对不对？"
+	},
+	"When you're better, you can have this whole jar of candy...": {
+		"en": "When you're better, you can have this whole jar of candy...",
+		"zh": "等到好起来，就可以吃这罐糖了……"
+	},
+	"Tangtang...": {
+		"en": "Tangtang...",
+		"zh": "糖糖……"
+	},
+	"Can you still hear Daddy talking to you...": {
+		"en": "Can you still hear Daddy talking to you...",
+		"zh": "你还能听见爸爸和你讲话吗……"
+	},
+	"Daddy still wants to see you grow up...": {
+		"en": "Daddy still wants to see you grow up...",
+		"zh": "爸爸还想看着你长大……"
+	},
+	"Sorry to cut in, but visiting hours are over...": {
+		"en": "Sorry to cut in, but visiting hours are over...",
+		"zh": "抱歉打扰了，家长，但是探视时间到了……"
+	},
+	"Let her rest a little longer.": {
+		"en": "Let her rest a little longer.",
+		"zh": "让她再休息休息吧。"
+	},
+	"ng_end.line.01_doctor": {
+		"en": "The brain damage is already severe. Given how she is now, even more medication might only keep her alive for a short while...",
+		"zh": "脑损伤已经很重了。以她现在的情况，就算继续加药，也许也只能维持很短的一段时间……"
+	},
+	"ng_end.line.02_father": {
+		"en": "Doctor... does that mean there's... no chance she'll wake up?",
+		"zh": "医生，那她是不是……没有可能醒了……"
+	},
+	"ng_end.line.03_doctor": {
+		"en": "She's been resuscitated several times over the past few days. Taking everything into account, her chances of waking up... are very slim now.",
+		"zh": "这几天她已经经历了很多次抢救。我们综合看下来，她能醒过来的可能性……已经非常小了。"
+	},
+	"ng_end.line.04_doctor": {
+		"en": "That isn't a decision we should make for you, but she really can't survive without the machines now...",
+		"zh": "决定不该由我们替你们做，但是她现在确实没法离开机器了……"
+	},
+	"ng_end.line.05_doctor": {
+		"en": "Given how she is now, if we take her off the machines, she may only have about half an hour...",
+		"zh": "如果断掉和机器的连接，以她现在的情况，可能生命体征只能维持半小时左右……"
+	},
+	"ng_end.line.06_father_silent": {
+		"en": "...",
+		"zh": "……"
+	},
+	"ng_end.line.07_mother_silent": {
+		"en": "...",
+		"zh": "……"
+	},
+	"ng_end.line.08_doctor": {
+		"en": "I know this is incredibly hard for you. You don't have to answer right now. Take some time to talk it over.",
+		"zh": " 我知道，这对你们来说太难了。你们不用现在回答，也可以再商量一下……"
+	},
+	"ng_end.line.09_mother_drop": {
+		"en": "Please... don't let her suffer anymore.",
+		"zh": "别让她受苦了。"
+	},
+	"ng_end.farewell": {
+		"en": "When you're ready, stay with her for a little while\nand say your goodbyes.",
+		"zh": "如果你们准备好了，就再陪她一会儿，\n好好和她道个别吧。"
+	},
+	"ng_end.credits": {
+		"en": "Planning, Writing & Art: Firmiana\nProgramming, Sound & Music: ShimizuKiraKira",
+		"zh": "策划、文案、美术：Firmiana\n程序、音效、音乐：ShimizuKiraKira"
+	},
+	"ng_end.disclaimer": {
+		"en": "All illnesses, treatments, and medical equipment depicted in this game are artistic fiction grounded in reality. They do not represent actual medical procedures.",
+		"zh": "本游戏中涉及的所有病症、治疗方法和医疗仪器均为有现实基础的艺术虚构，不代表真实救治流程。"
+	},
+	"ng_end.thanks": {
+		"en": "Thank you for playing",
+		"zh": "感谢游玩"
+	},
+	"The First Rescue": {
+		"en": "The First Rescue",
+		"zh": "第一次抢救"
+	},
+	"The Last Decision": {
+		"en": "The Last Decision",
+		"zh": "最后的决定"
+	},
+	"Daddy, one of the kids at school said he went to the park to fly a kite last week...": {
+		"en": "Daddy, one of the kids at school said he went to the park to fly a kite last week...",
+		"zh": "爸爸，今天我听同学说他上周去公园放风筝了……"
+	},
+	"I wanna go fly a kite too!": {
+		"en": "I wanna go fly a kite too!",
+		"zh": "我也想去放风筝！"
+	},
+	"Sure. Wanna make it even cooler?": {
+		"en": "Sure. Wanna make it even cooler?",
+		"zh": "好呀，你想不想更酷一点？"
+	},
+	"How about we make one ourselves?": {
+		"en": "How about we make one ourselves?",
+		"zh": "我们自己来做个风筝怎么样？"
+	},
+	"One step at a time, Tangtang. Daddy's right here to help.": {
+		"en": "One step at a time, Tangtang. Daddy's right here to help.",
+		"zh": "慢慢来，糖糖，我会在旁边帮你的。"
+	},
+	"That's what Daddy was thinking too. Come on, let's go!": {
+		"en": "That's what Daddy was thinking too. Come on, let's go!",
+		"zh": "爸爸也是这么想的，走吧。"
+	},
+	"ng_rescue.line.mom1": {
+		"en": "I'm right here, sweetheart. Don't be scared.",
+		"zh": "别怕，妈妈在啊。"
+	},
+	"ng_rescue.line.mom2": {
+		"en": "Mommy's staying with you. Please... just hang on...",
+		"zh": "妈妈陪着你呢，一定要挺住啊。"
+	},
+	"ng_rescue.dialog.4": {
+		"en": "Her oxygen's really low!",
+		"zh": "血氧很低！"
+	},
+	"ng_rescue.dialog.5": {
+		"en": "No heartbeat!",
+		"zh": "没心跳了！"
+	},
+	"ng_rescue.dialog.6": {
+		"en": "Push a dose of epinephrine!",
+		"zh": "推一支肾上腺素！"
+	},
+	"ng_rescue.dialog.7": {
+		"en": "Stay with me, kiddo!",
+		"zh": "孩子挺住啊！"
+	},
+	"ng_rescue.dialog.8": {
+		"en": "She's barely responding...",
+		"zh": "反应太微弱了……"
+	},
+	"ng_end.line.01b_doctor": {
+		"en": "She's very weak now. Another round of resuscitation may only make her suffer more without really helping her.",
+		"zh": "孩子的身体现在很虚弱。再这样反复抢救，我们担心她会更辛苦，也未必真的能帮到她。"
+	},
+	"ng_end.line.01c_doctor": {
+		"en": "Her body can't take much more, and at this point, continuing treatment may no longer be in her best interest.",
+		"zh": "身体已经经不住这么折腾了，继续治疗有可能不是在帮她。"
+	}
+}

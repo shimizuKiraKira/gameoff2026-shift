@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://yrc3bfs26ck2"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_d"]
+[ext_resource type="Script" uid="uid://b6y6wyuu2lu58" path="res://scripts/resources/ng_step.gd" id="2_s"]
+[ext_resource type="Script" uid="uid://sgb4ghomdcdl" path="res://scripts/resources/dialogue_line.gd" id="3_l"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("3_l")
+text = "You love candy, don't you?"
+big = false
+delay_before = 0.8
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("3_l")
+text = "When you're better, you can have this whole jar of candy..."
+hold = 3.4
+big = false
+delay_before = 2.4
+
+[sub_resource type="Resource" id="S0"]
+script = ExtResource("2_s")
+kind = "drag_snap"
+target_path = NodePath("../../Targets/CabTop")
+radius_px = 104.0
+draw_radius_px = 72.0
+sfx = &"ng_snap"
+
+[resource]
+script = ExtResource("1_d")
+interact_id = &"ng02a_jar"
+title = "The Candy Jar"
+steps = Array[Resource]([SubResource("S0")])
+completion_lines = Array[Resource]([SubResource("L0"), SubResource("L1")])
+sfx_success = &"ng_candy"
+settle = 1.0

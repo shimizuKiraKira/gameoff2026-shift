@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="InteractData" format=3 uid="uid://bcq085mxgyg11"]
+
+[ext_resource type="Script" uid="uid://b6fp62gmb6b8h" path="res://scripts/resources/interact_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://sj7mxwj2blma" path="res://scripts/resources/interact_option.gd" id="3_opt"]
+
+[sub_resource type="Resource" id="Opt_towel"]
+script = ExtResource("3_opt")
+option_id = &"towel"
+art_id = &"prop_towel"
+
+[sub_resource type="Resource" id="Opt_shirt"]
+script = ExtResource("3_opt")
+option_id = &"shirt"
+art_id = &"prop_shirt"
+
+[sub_resource type="Resource" id="Opt_skirt"]
+script = ExtResource("3_opt")
+option_id = &"skirt"
+art_id = &"prop_skirt"
+
+[sub_resource type="Resource" id="Opt_dress"]
+script = ExtResource("3_opt")
+option_id = &"dress"
+art_id = &"prop_dress"
+
+[resource]
+script = ExtResource("1_data")
+interact_id = &"mem02_laundry"
+title = "The Washing Line"
+prompt = "Grandma says to hang these clothes up, smallest to biggest..."
+options = Array[Resource]([SubResource("Opt_towel"), SubResource("Opt_shirt"), SubResource("Opt_skirt"), SubResource("Opt_dress")])
+sfx_open = &"cloth"
+sfx_tail = &"clip"
+cry_text = "Ahh!"
+settle = 1.0
