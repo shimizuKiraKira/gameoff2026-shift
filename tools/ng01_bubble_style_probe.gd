@@ -34,7 +34,6 @@ const CASES := [
 ]
 
 var _tag := "ink"
-var _lang := "zh"
 var _fails := 0
 var _bg: Node2D = null
 var _bubble: NgBubble = null
@@ -160,7 +159,7 @@ func _capture(name: String) -> void:
 	if img == null:
 		_check(false, "%s 取图失败" % name)
 		return
-	var path := "res://docs/shots/ng1_bubble_live/%s_%s_%s.png" % [_tag, name, _lang]
+	var path := "res://docs/shots/ng1_bubble_live/%s_%s_%s.png" % [_tag, name, _locale]
 	img.save_png(path)
 	print("[ng01bubble] shot -> ", path)
 

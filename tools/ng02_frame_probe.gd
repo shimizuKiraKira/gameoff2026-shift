@@ -4,12 +4,18 @@ extends Node
 
 var _entry: Node = null
 var _tag := "frame"
+var _ztest := false
+var _frame_z: int = -1
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--tag="):
 			_tag = a.substr(6)
+		elif a == "--ztest":
+			_ztest = true
+		elif a.begins_with("--framez="):
+			_frame_z = int(a.substr(9))
 	LevelDirector.set_dialogue_auto_advance(true)
 	await LevelDirector.ensure_ready()
 	GameGlobal.wipe_save()
@@ -44,6 +50,17 @@ func _ready() -> void:
 	_entry.get_node("Acts/Ward/LeftCell/Nurse").modulate.a = 0.0
 	var bubble := _entry.get_node("Overlay/Bubble")
 	bubble.visible = true
+	# ztest：人为把越界素材抬到 z=50 —— 旧帧 z=40 压不住，新帧 z=100 压得住
+	var frame := _entry.get_node("Acts/Ward/Frame") as CanvasItem
+	if _frame_z >= 0:
+		frame.z_as_relative = false
+		frame.z_index = _frame_z
+	if _ztest:
+		for np in ["Acts/Ward/LeftCell/Devices/Vent", "Acts/Ward/RightCell/ChildArt"]:
+			var n := _entry.get_node(np) as CanvasItem
+			if n != null:
+				n.z_as_relative = false
+				n.z_index = 50
 	for c in _entry.get_node("Acts/Ward/Interacts").get_children():
 		if c is CanvasItem:
 			(c as CanvasItem).visible = false

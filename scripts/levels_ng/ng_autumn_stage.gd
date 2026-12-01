@@ -145,6 +145,20 @@ const TEX_HAND_OPEN := preload("res://assets/art/n_office_stage2/交互四/IMG_2
 ## 柜子格：手格从右格滑到左格的距离（右格 x − 左格 x）
 const SLIDE_DX := CELL_RIGHT.position.x - CELL_LEFT.position.x
 
+# ---------------------------------------------------------------- 握手稿（IMG_2724）站位
+#
+# 用户要求：两只手整体放大，爸爸手最左那条轮廓线紧贴画框，不能漏灰缝。
+# 握手稿 554×720，墨线 alpha 包围盒最左列 x=8（实测，不是透明边距）。
+# 统一放大到 1.10：右格会裁掉右侧一小段胳膊，左格则几乎铺满；
+#  tops/bottom 各裁进框条 71px，稿子上沿/下沿的硬裁口也被框条盖住。
+# 左线向框条里塞 4px，避免抗锯齿留下一条灰边。
+const HAND_ART_SCALE := 1.1
+const HAND_ART_INK_X := 8.0
+const HAND_ART_TUCK := 4.0
+## 右格/左格共用同一个本地 x：右格 = 本值 + SLIDE_DX，正好都咬住各自左框。
+const HAND_ART_X := CELL_LEFT.position.x - HAND_ART_INK_X * HAND_ART_SCALE - HAND_ART_TUCK
+const HAND_ART_Y := CELL_LEFT.position.y + (CELL_LEFT.size.y - 720.0 * HAND_ART_SCALE) / 2.0
+
 # ---------------------------------------------------------------- 关底手部素材
 #
 # IMG_2733（爸爸的手+胳膊）顶端是**硬裁断**的，必须藏进画框上沿的框条里，
@@ -254,7 +268,7 @@ func _place_for_save() -> void:
 		_slider.position.x = 0.0
 		_hand_cell_bg.scale = HAND_BG_SCALE_L
 		_hand_cell_art.position = HAND_ART_POS_L
-		_hand_cell_art.scale = Vector2(ART_SCALE, ART_SCALE)
+		_hand_cell_art.scale = Vector2(HAND_ART_SCALE, HAND_ART_SCALE)
 		_cab_cell.modulate.a = 1.0
 		_cab_sky_left.visible = false
 		_bubble.set_style(TEX_BUBBLE_NONE)
@@ -450,9 +464,9 @@ func _hold_hand() -> void:
 #   画稿 2724 不能拉伸，改成「在左格里居中」—— 宽 500 留在 675 的格里，两侧是纸白。
 const HAND_BG_SCALE_R := Vector2(493.0 / 546.0, 650.0 / 720.0)
 const HAND_BG_SCALE_L := Vector2(675.0 / 546.0, 650.0 / 720.0)
-const HAND_ART_POS_R := Vector2(40.0, 33.0)
-## 左格里居中：43 + (675 − 554×0.9028) / 2
-const HAND_ART_POS_L := Vector2(130.4, 33.0)
+## 两态共用同一站位：右手稿的左线在两格都贴框，不再居中留 87px 灰边。
+const HAND_ART_POS_R := Vector2(HAND_ART_X, HAND_ART_Y)
+const HAND_ART_POS_L := Vector2(HAND_ART_X, HAND_ART_Y)
 
 
 func _slide_to_cabinet() -> void:
