@@ -1,5 +1,5 @@
 extends Node
-## 二周目第三关「第一次抢救（重建版）」整段探针（开发用，非 headless 才出图）。
+## 二周目第三关「抢救（重建版）」整段探针（开发用，非 headless 才出图）。
 ##   godot --path . --resolution 1280x720 res://tools/ng03r1_probe.tscn -- --tag=cur
 ##   godot --path . --resolution 1280x720 res://tools/ng03r1_probe.tscn -- --tag=fail
 ##
@@ -62,12 +62,12 @@ func _run_success() -> void:
 	await _capture("ng03r1_%s_s1_cart" % _tag)
 	_log("s1_cart")
 
-	# 推车：从左下角推到小边框最右边（阻力 0.8，鼠标要多走 25%）
+	# 推车：从左下角推到小边框最右边（CART_SPEED=88px/s，按住也至少 1.7 秒才滑到底）
 	var cart: Node2D = _entry.get_node("Interacts/Rescue1/PopupCart/Cart")
 	var from: Vector2 = cart.global_position
-	var to: Vector2 = Vector2(from.x + 320.0, from.y)
+	var to: Vector2 = Vector2(from.x + 380.0, from.y)
 	await _drag_hold(from, to, 24)
-	await _settle(0.8)
+	await _settle(1.8)   # 松手后车还在以 88px/s 滑完剩下的行程（总需 1.7s）
 	await _capture("ng03r1_%s_s2_bottles" % _tag)
 	_log("s2_bottles")
 
@@ -96,6 +96,8 @@ func _run_success() -> void:
 	await _settle(0.9)
 	print("[ng03r1] 半程松手 位移=%.2f px，1 秒后漂移=%.2f px（应为 60 / 0）"
 			% [half.distance_to(home), syr.global_position.distance_to(half)])
+	# ②' 活塞真动了就必须起推注声（真实录音 ng_push，不是那记「嗒」）
+	_check_last_sfx(&"ng_push", "推活塞")
 	# ③ 接着拖到底完成左针，再把右针也推到底（中间针已删，两根完成才过）
 	await _drag_hold(syr.global_position, syr.global_position + axis * 240.0, 26)
 	await _settle(0.3)
@@ -171,6 +173,24 @@ func _run_fail() -> void:
 
 
 # ---------------------------------------------------------------- 等待工具
+
+## 校验「刚刚响的那一记」是哪个音效：SFX 池是环形发牌，
+## 最后发出去的那只 player 上挂的就是最近一次 play_sfx 的 stream。
+func _check_last_sfx(want: StringName, label: String) -> void:
+	var pool: Array = AudioDirector.get("_pool")
+	var bank: Dictionary = AudioDirector.get("_bank")
+	if pool.is_empty() or not bank.has(want):
+		_fail("%s：音效池或 %s 没注册" % [label, want])
+		return
+	var i := (int(AudioDirector.get("_pool_idx")) - 1 + pool.size()) % pool.size()
+	var p: AudioStreamPlayer = pool[i]
+	var got: String = ""
+	if p != null and p.stream != null:
+		got = String(p.stream.resource_path).get_file()
+	if p != null and p.stream == bank[want]:
+		print("[ng03r1] %s → %s 起来 PASS（%s）" % [label, want, got])
+	else:
+		_fail("%s 之后最后响的是 %s，应为 %s" % [label, got, want])
 
 func _until_unlocked(id: StringName, timeout := 30.0) -> Node:
 	var t := 0.0

@@ -24,6 +24,9 @@ const TEX_BIG_INK := preload("res://assets/art/n_office_stage1/交互6/IMG_2695_
 ## 柜子格开场奶奶那两句专用的半透明手绘长条框（加粗版）。
 ## 填充 alpha 仍为 175/255，柜子的墨线能从框里透出来；**千万别补白底**。
 const TEX_SCRAWL := preload("res://assets/art/office_stage2/交互1/dialogueBox_ink.png")
+## 幕4 手放下时奶奶那句「不用害怕，奶奶在这」专用框（交互2/IMG_2661_ink）：
+## 用户 12-01 指定的手绘方框，尾巴在左上；线稿派生、闭合区整块填白、整体黑白。
+const TEX_GRAN := preload("res://assets/art/n_office_stage1/交互2/IMG_2661_ink.png")
 ## 关底那四句顶升的奶奶台词专用：黑色涂抹框（交互6/IMG_2694.PNG）。
 ## 1280×720 的画布上只画了中间一块黑（alpha 包围盒 (273,385)-(1014,612)），
 ## 本体是不透明的深黑（RGB≈8）—— 白字压在上面，就是策划稿里那种「黑条白字」。
@@ -58,9 +61,13 @@ const DARK_MARGIN_V := 26
 const BODY_BIG := Rect2(127.0, 52.0, 1027.0, 613.0)      # 尾巴在左
 const BODY_SMALL := Rect2(44.0, 58.0, 335.0, 191.0)      # 尾巴在右
 const BODY_SCRAWL := Rect2(23.0, 25.0, 727.0, 212.0)
+## IMG_2661 的 alpha 包围盒 (17,31)-(437,342)。尾巴在左上（x 49-79、y 31-60），
+## 主框顶边从 y≈61 开始：左边距 66 / 上边距 32 把尾巴锁进角块，拉伸不变形。
+const BODY_GRAN := Rect2(17.0, 31.0, 420.0, 311.0)
 const COMIC_BIG_MARGIN := Vector4(95, 64, 26, 26)        # left/right/top/bottom
 const COMIC_SMALL_MARGIN := Vector4(26, 55, 20, 20)
 const SCRAWL_MARGIN := Vector4(45, 45, 25, 25)
+const GRAN_MARGIN := Vector4(66, 26, 32, 26)
 
 const CHAR_DELAY := 0.032
 const FADE_IN := 0.22
@@ -77,6 +84,8 @@ const PAD_SCRAWL := Vector2(58.0, 40.0)
 const PAD_DARK := Vector2(50.0, 36.0)
 ## 白色大对话框：四周涂抹边不规则，留 54/44 既压不到边，两行字也排得开。
 const PAD_NURSE := Vector2(54.0, 44.0)
+## IMG_2661 框：左侧尾巴探进来一点，上下手绘边也不规则，留 52/40。
+const PAD_GRAN := Vector2(52.0, 40.0)
 
 var _fill: Panel = null
 var _art: Sprite2D = null
@@ -96,6 +105,8 @@ var _nurse: bool = false
 ## 粗墨线纸白皮肤：常规大气泡 / 小气泡（替代细线 IMG_2695 / 2693）
 var _comic_big: bool = false
 var _comic_small: bool = false
+## 幕4「奶奶在这呢」专用手绘方框（IMG_2661 派生，与其它样式互斥）
+var _gran: bool = false
 ## 关掉小气泡的白色垫底（关底省略号那句：只留描边和字，背景透出去）
 var _no_fill: bool = false
 var _font_px: int = 24
@@ -195,6 +206,7 @@ func set_art(big: bool) -> void:
 	_scrawl = false
 	_dark = false
 	_nurse = false
+	_gran = false
 	_clear_comic()
 	_no_fill = false
 	_apply_box()
@@ -209,6 +221,7 @@ func set_comic(on: bool = true) -> void:
 		_dark = false
 		_nurse = false
 		_comic_small = false
+		_gran = false
 		_no_fill = false
 	_apply_box()
 
@@ -222,6 +235,7 @@ func set_comic_small(on: bool = true) -> void:
 		_dark = false
 		_nurse = false
 		_comic_big = false
+		_gran = false
 		_no_fill = false
 	_apply_box()
 
@@ -229,6 +243,19 @@ func set_comic_small(on: bool = true) -> void:
 func _clear_comic() -> void:
 	_comic_big = false
 	_comic_small = false
+
+
+## 幕4 手放下段奶奶那句：用户指定的手绘方框（IMG_2661 派生，尾巴在左上）。
+func set_gran(on: bool = true) -> void:
+	_gran = on
+	if on:
+		_big = false
+		_scrawl = false
+		_dark = false
+		_nurse = false
+		_clear_comic()
+		_no_fill = false
+	_apply_box()
 
 
 ## 柜子格开场两句奶奶台词：换成半透明手绘长条框。
@@ -239,6 +266,7 @@ func set_scrawl(on: bool = true) -> void:
 		_big = false
 		_dark = false
 	_nurse = false
+	_gran = false
 	_clear_comic()
 	_no_fill = false
 	_apply_box()
@@ -258,6 +286,7 @@ func set_dark(on: bool) -> void:
 		_big = false
 		_scrawl = false
 	_nurse = false
+	_gran = false
 	_clear_comic()
 	_no_fill = false
 	_ink = Color(0.97, 0.97, 0.96, 1.0) if on else Color(0.13, 0.12, 0.11, 1.0)
@@ -274,6 +303,7 @@ func set_nurse(on: bool = true) -> void:
 		_big = false
 		_scrawl = false
 		_dark = false
+	_gran = false
 	_clear_comic()
 	_no_fill = false
 	_apply_box()
@@ -305,7 +335,7 @@ func _set_patch(tex: Texture2D, body: Rect2, m: Vector4, target: Rect2) -> void:
 func _apply_box() -> void:
 	if _art == null or _label == null or _fill == null:
 		return
-	if _dark or _comic_big or _comic_small or _scrawl:
+	if _dark or _comic_big or _comic_small or _scrawl or _gran:
 		# 黑框与全部粗墨线皮肤都走九宫格：整体缩放会把描边拉成横竖不同粗细。
 		_art.visible = false
 		_fill.visible = false
@@ -327,6 +357,8 @@ func _apply_box() -> void:
 				_set_patch(tex, BODY_SMALL, COMIC_SMALL_MARGIN, target)
 			elif _scrawl:
 				_set_patch(TEX_SCRAWL, BODY_SCRAWL, SCRAWL_MARGIN, _box)
+			elif _gran:
+				_set_patch(TEX_GRAN, BODY_GRAN, GRAN_MARGIN, _box)
 	else:
 		# 旧细线皮肤与关底护士白框（用户要求保留原样）：按 alpha 本体非等比缩放
 		_art.visible = true
@@ -339,7 +371,7 @@ func _apply_box() -> void:
 		_art.position = _box.position - inner.position * sc
 		_fill.visible = not _big and not _scrawl and not _nurse and not _no_fill
 
-	var pad := PAD_DARK if _dark else (PAD_SCRAWL if _scrawl else (PAD_NURSE if _nurse else (PAD_BIG if _big or _comic_big else PAD_SMALL)))
+	var pad := PAD_DARK if _dark else (PAD_SCRAWL if _scrawl else (PAD_GRAN if _gran else (PAD_NURSE if _nurse else (PAD_BIG if _big or _comic_big else PAD_SMALL))))
 	var inset := Rect2(_box.position + pad, _box.size - pad * 2.0)
 	_fill.position = inset.position
 	_fill.size = inset.size

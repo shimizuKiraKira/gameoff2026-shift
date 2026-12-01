@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cng03sfxprobe"]
+
+[ext_resource type="Script" path="res://tools/ng03_sfx_probe.gd" id="1_sfx"]
+
+[node name="Ng03SfxProbe" type="Node"]
+script = ExtResource("1_sfx")

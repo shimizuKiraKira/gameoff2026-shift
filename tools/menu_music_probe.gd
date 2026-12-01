@@ -195,7 +195,7 @@ func _ready() -> void:
 	_check("电平留在结尾关的 -10 dB", _near(AudioDirector.music_db(), LATE_MUSIC_DB),
 			"实测 %.1f dB" % AudioDirector.music_db())
 
-	# ⑫ 三态点「开始陪护」回一态（_begin_accompany 里那次 enter_menu(FIRST)）：
+	# ⑫ 三态点「再次回忆」回一态（_begin_accompany 里那次 enter_menu(FIRST)）：
 	#    结尾曲进副声道送走，stiilCalm 从第一个音起，落到 -15 dB。
 	AudioDirector.enter_menu(MenuState.FIRST)
 	_check("回一态：结尾曲进副声道（不硬切）",

@@ -177,11 +177,12 @@ func _run_os(k: int) -> void:
 		show_prompt(data.prompt)
 
 
-func _say_gated(text: String, hold: float = 2.4) -> void:
+func _say_gated(text: String, hold: float = 2.4, speaker: String = "") -> void:
 	if text.strip_edges().is_empty():
 		return
 	var line := DialogueLine.new()
 	line.text = text
+	line.speaker = speaker
 	line.hold = hold
 	_os_serial += 1
 	var my := _os_serial
@@ -389,7 +390,9 @@ func _reject(i: int) -> void:
 	_wobble[i] = 1.0
 	miss(i)
 	if opt != null and not opt.miss_text.strip_edges().is_empty():
-		_say_gated(opt.miss_text, 2.4)
+		# miss_speaker 非空 = 这句是人物说的（书桌关爸爸的「没关系，慢慢来」），
+		# 底部对话框按说话人换字色；留空仍是旁白式提示。
+		_say_gated(opt.miss_text, 2.4, opt.miss_speaker)
 
 
 func _complete() -> void:

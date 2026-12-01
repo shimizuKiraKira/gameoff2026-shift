@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_data")
 interact_id = &"mem04_notes"
-title = "Five Notes"
+title = "Pentatonic Scale"
 sfx_open = &""
 sfx_success = &""
 sfx_miss = &""

@@ -76,6 +76,9 @@ func _single_drag() -> void:
 	await _capture("oxi_drag_%s_1_inslot" % _tag)
 	_release(seat)
 	await get_tree().process_frame
+	# 与下面这几张图并行地量节奏（12-01 用户要求）：① 举手图开始淡出 →
+	# 手放下底图完全站住该「快」；② 底图站住 → 奶奶两层浮现该空 2 秒。
+	_watch_handdown()
 	# 换图现在包在一次「失焦 → 换图 → 对焦」里（0.20 起糊，0.26 到峰值换图，
 	# 再用 0.62 对回来）。三张图各拍一段：正在糊、刚换完、对完焦。
 	await _settle(0.34)
@@ -92,7 +95,19 @@ func _single_drag() -> void:
 	await _capture("oxi_drag_%s_2_settled" % _tag)
 
 	# 再等一会儿看会不会自己「继续」：手放下 → 奶奶俯身扶手的画稿浮现（自动演出）
-	await _settle(8.0)
+	var spins := 0
+	while spins < 1800 and _t_nana < 0.0:
+		spins += 1
+		await get_tree().process_frame
+	print("[oxi] tag=", _tag, " hand_down_fade=", snappedf(_t_down, 0.02), "s",
+			" gap_to_nana=", snappedf(_t_nana - _t_down, 0.01), "s")
+	# 用户 12-01 晚：手放下这一层要跟背景同一帧进来，不许淡入。
+	# 换图那一帧就是满不透明 —— 只要还量到明显的一段淡入就算失败。
+	if _t_down < 0.0 or _t_down > 0.05:
+		print("[oxi] FAIL 手放下不是硬切，淡入耗时 ", _t_down, "s")
+	if _t_nana < 0.0 or absf((_t_nana - _t_down) - 2.0) > 0.4:
+		print("[oxi] FAIL 奶奶浮现的间隔不是 2 秒 gap=", _t_nana - _t_down)
+	await _settle(1.2)
 	var stage: Node = _entry.get_node_or_null("Stage")
 	var nana: CanvasItem = _entry.get_node_or_null("Acts/Arm/NanaArm") as CanvasItem
 	print("[oxi] tag=", _tag, " later step=", int(it.get("_step_i")),
@@ -100,3 +115,33 @@ func _single_drag() -> void:
 			" nana_a=", (nana.modulate.a if nana != null else -1.0),
 			" busy=", (bool(stage.get("_busy")) if stage != null else false))
 	await _capture("oxi_drag_%s_3_later" % _tag)
+
+
+## 并行计时：手放下这张图**出现的那一帧**当起点（现在它是整幅硬切，
+## 没有淡出可拿来做起点）→ 记它到满不透明的耗时 → 记奶奶衣袖第一次可见的耗时。
+var _t_down := -1.0
+var _t_nana := -1.0
+
+
+func _watch_handdown() -> void:
+	var banner := _entry.get_node("Acts/Arm/Banner") as Sprite2D
+	var cloth := _entry.get_node_or_null("Acts/Arm/NanaCloth") as CanvasItem
+	var spins := 0
+	while spins < 3000:
+		spins += 1
+		var tex := banner.texture
+		if tex != null and tex.resource_path.ends_with("IMG_2670.PNG"):
+			break
+		await get_tree().process_frame
+	var t0 := Time.get_ticks_msec()
+	spins = 0
+	while spins < 3000 and banner.modulate.a < 0.99:
+		spins += 1
+		await get_tree().process_frame
+	_t_down = (Time.get_ticks_msec() - t0) / 1000.0
+	spins = 0
+	while spins < 3000 and (cloth == null or not cloth.visible):
+		spins += 1
+		await get_tree().process_frame
+	_t_nana = (Time.get_ticks_msec() - t0) / 1000.0
+

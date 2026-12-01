@@ -13,6 +13,9 @@ extends CanvasLayer
 ## 由 LevelData.frame_style 决定；默认 1，所以除第二关外的关卡都是棕色速写框。
 ## 想换哪一套框，只覆盖对应 PNG；关卡场景里不再各摆一份。
 ## 框外不透明，所以八音盒开盖甩出画幅的部分是真的被切掉的。
+## 画框内缘（尤其下沿）不能留一圈半透明的「喷溅边」：画框压在草地上时，
+## 绿色会从那圈半透明像素里透出来，看着像框和背景之间有绿缝。
+## ui_sketch_frame_5.png 的下沿 2026-12-01 已改成不透明硬边（2px 抗锯齿），别回退。
 
 @onready var border: TextureRect = $Border
 @onready var sketch_border: TextureRect = $SketchBorder

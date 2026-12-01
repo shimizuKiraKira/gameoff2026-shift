@@ -47,6 +47,10 @@ const RESOURCES := [
 	"res://resources/interact_data_ng/ng02a_hand.tres",
 	"res://resources/interact_data_ng/ng02a_jar.tres",
 	"res://resources/level_data_ng/ng_02_fall.tres",
+	# 第二周目（R2.8 续：医生办公室 → 护士站缴费）
+	"res://resources/environments_ng/env_ng_office.tres",
+	"res://resources/level_data_ng/ng_02b_office.tres",
+	"res://resources/level_data_ng/ng_02c_nurse.tres",
 	# 第二周目（第三~五关：护士段 / 床帘外 / 结局 CG —— 第五关已由 R3.6 移植版替换）
 	"res://resources/environments_ng/env_ng_ending.tres",
 	"res://resources/level_data_ng/ng_05_ending.tres",
@@ -69,6 +73,8 @@ const SCENES := [
 	"res://scenes/interact_prefabs_ng/InteractNg_Oximeter.tscn",
 	"res://scenes/interact_prefabs_ng/InteractNg_Blanket.tscn",
 	"res://scenes/levels_ng/ng_level_02_fall.tscn",
+	"res://scenes/levels_ng/ng_level_02b_office.tscn",
+	"res://scenes/levels_ng/ng_level_02c_nurse.tscn",
 	"res://scenes/cg/ng_ending_entry.tscn",
 	"res://scenes/ending/NgEndingCG.tscn",
 	"res://scenes/interact_prefabs/Interact_Touch.tscn",
@@ -167,8 +173,7 @@ func _describe(path: String, res: Resource) -> void:
 	elif res is MenuData:
 		var m: MenuData = res
 		print("OK  ", path, " entries=", m.entry_list().size(),
-				" labels=", m.entry_list().map(func(x): return x.label),
-				" credits=", m.about_credits.size())
+				" labels=", m.entry_list().map(func(x): return x.label))
 	elif res is EpisodeEndingData:
 		var e: EpisodeEndingData = res
 		print("OK  ", path, " subtitle=", e.subtitle,

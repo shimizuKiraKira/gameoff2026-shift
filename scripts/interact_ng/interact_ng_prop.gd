@@ -943,8 +943,8 @@ func _draw() -> void:
 	var step := _current()
 	if step == null:
 		return
-	# 极简引导（血氧夹）：世界层一处圆圈都不画。红色引导在
-	# Overlay/OxiGuide（滤镜之上）画，画在这里会被 desat=1.0 抽成灰。
+	# 极简引导（血氧夹）：世界层一处圆圈都不画。灰阶圈和圆点在
+	# Acts/Arm/OxiGuide（z=25，血氧夹之下）画，血氧夹能遮住它。
 	if step.clean_guide:
 		return
 	# 毛巾：连圈也不留，整件交互只剩一支实线箭头
@@ -1141,9 +1141,9 @@ func _draw_hint_ring() -> void:
 	NgGuideArt.ring(self, to_local(gp), r, 0.14 + 0.16 * k, _guide_ink())
 
 
-## 血氧夹的极简引导（红色虚线圈 + 短实线箭头）不画在这里：
-## 世界层在 GlobalFilter(layer 10) 之下，病房环境 desat=1.0 会把红色抽成灰。
-## 实现见 scripts/levels_ng/ng_oxi_guide.gd（挂在 Overlay / CanvasLayer 12）。
+## 血氧夹的极简引导（灰阶虚线圈 + 呼吸圆点）不画在这里：
+## 实现见 scripts/levels_ng/ng_oxi_guide.gd（挂在世界层 Acts/Arm，
+## z=25 压在画稿之上、血氧夹 z=30 之下，红素材由 GlobalFilter 抽成灰阶）。
 
 
 ## 二周目第一关毛巾的「只留一支实线箭头」。

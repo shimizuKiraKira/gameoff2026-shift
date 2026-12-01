@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Resource" path="res://resources/environments_ng/env_ng_office.tres" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels_ng/ng_level_02b_office.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"ng_02b_office"
+title = "The Doctor's Office"
+scene = ExtResource("3_scene")
+interact_order = Array[StringName]([])
+environment = ExtResource("2_env")
+run_kind = 2
+frame_style = 7
+fade_out_black = true
+fade_in_black = true
+intro_ready_delay = 0.0
+
+; 二周目 R2.8 的续篇：护士说完「探视时间到了」→ 医生叫住爸爸 → 办公室。
+; 这一镜没有交互（CutsceneEntry），台词全在 Stage 脚本里按点击推进，
+; 所以 interact_order 空、opening/closing 也空。

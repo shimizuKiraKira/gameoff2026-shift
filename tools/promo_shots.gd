@@ -449,7 +449,8 @@ func _shot(shot_name: String) -> void:
 	if h != null:
 		vis = h.get("visible")
 		h.set("visible", false)
-	# 引导提示字（「（点发条上弦）」这类）是 UI 不是画面内容，宣传图里收掉
+	# 引导提示字（「（点发条上弦）」这类）是 UI 不是画面内容，宣传图里收掉。
+	# 3.7 的拉绳没有字幕、改成画面里那只橙色箭头 —— 同样是提示，一起收。
 	var prompts: Array = []
 	var ids = LevelDirector.get("_interacts")
 	if ids != null:
@@ -461,12 +462,19 @@ func _shot(shot_name: String) -> void:
 			if pl != null and pl.visible:
 				prompts.append([pl, pl.modulate.a])
 				pl.visible = false
+			if n is SleepBeat:
+				# 3.7 拉绳 / 3.6 发条的提示箭头同为提示 UI，宣传图里一起收
+				for prop in ["_pull_arrow", "_wind_arrow"]:
+					var arrow: Sprite2D = (n as SleepBeat).get(prop)
+					if arrow != null and arrow.visible:
+						prompts.append([arrow, arrow.modulate.a])
+						arrow.visible = false
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	var err := img.save_png(OUT_DIR + shot_name + ".png")
 	print("[promo] ", shot_name, " -> ", err)
 	for e in prompts:
-		(e[0] as Label).visible = true
-		(e[0] as Label).modulate.a = e[1]
+		(e[0] as CanvasItem).visible = true
+		(e[0] as CanvasItem).modulate.a = e[1]
 	if h != null:
 		h.set("visible", vis)

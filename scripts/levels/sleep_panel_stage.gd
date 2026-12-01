@@ -8,9 +8,10 @@ extends Node2D
 ##
 ## 段落与《第一周目第三关示意图提示词》一一对应：
 ##   3.1 全黑，左上角一盏天花板灯；**玩家点灯**之后，右下角的白对话框说两句
-##   3.2 双格亮起；右格上半是妈妈攥着毛巾的手
-##   3.3 手撤走 → 柜面浮现出药瓶与糖 → 右格下半沉进暗里，暗区里一句台词
-##   3.4 左格换成摊开的掌心（药在这一段被拧开、拖过去）
+##   3.2 双格亮起；右格上半是妈妈攥着毛巾的手，右格下半露出抽屉（不压棕）
+##   3.3 手撤走 → 柜面浮现出药瓶与糖，**药瓶一露头左格就开始渐变**到摊开的掌心
+##       （妈妈要在右下角说话的那一拍才把右格下半压成棕色，那句化掉时棕色退干净）
+##   3.4 左格已经是掌心（3.3 里化完的），右格下半的抽屉重新露出来
 ##   3.5 视线先糊 → 模糊里整幅涨亮 → **满白的那一帧**上换画面（左右两格一起：
 ##       左格换成「吃药之后」，右格换成抽屉 + 整格相框）→ 光退 → 大对话框
 ##   3.6 大对话框收掉，露出柜面上的台灯与八音盒
@@ -35,9 +36,16 @@ extends Node2D
 ## 改这两段的演出时长时，必须连 .tres 里的 settle 一起改。
 ##
 ## 版式（1280×720）：左格 (50,29)–(575,697)，右格 (671,29)–(1253,697)；
-## 3.2–3.4 的相框在右格 y≈370 处有一道横档（上半放手、下半放抽屉），
-## 3.5 起换成整格相框。两张相框与两张「压暗块 / 灯板」都是美术给的原尺寸，
-## 场景里只摆位置、不缩放。
+## **本关全程只用「只有中缝」那张相框（FrameTall）**：3.2–3.4 与 3.5 之后是同一张，
+## 右格自始至终是一整格（2026-12-01 用户要求：右侧底部不再用棕色盖住，也不要用
+## 带横档的那张双格框）。带横档的 FrameSplit 留在场景里但没有一帧可见，
+## 3.5 换画面时那两行 visible 只是照旧把它按死。右格下半那块深棕（DimBlock）
+## 只属于 3.3「妈妈在右下角说话」那一句：气泡浮起来之前压上去、气泡化尽时退干净，
+## 其余段落一律是抽屉。两张相框与两张「压暗块 / 灯板」都是美术给的原尺寸，
+## 场景里只摆位置、不缩放。相框都是 z=15 —— 四周边框永远在最上：
+## 手（14）、发条钥匙与各交互件（12）越出格线的部分都被不透明的纸边盖住；
+## 相框格线以内全透明，格内的画面层级不变。气泡(70)、黑/白场(60/66)、
+## 压暗(50) 与 3.8 白字(81) 依旧在相框之上。
 ## 右格边框是手绘的斜边：内沿最高处 y=22、最低处 y=26，下沿 y≈685–694，
 ## 左右 x≈666–1252。3.7/3.8 那张 644×720 的夜景摆在 (640,20)，四边都压进
 ## 不透明的框线里 —— 顶上不留那道 6px 纸白，也看不见任何一边溢出框外。
@@ -77,10 +85,33 @@ const WARM_37 := 0.32
 const DIM_37_OFF := 0.24
 const OFF_FADE := 0.38
 ## 3.8 对话框在夜景上的观感：纯白纸片太跳，峰值透明度与亮度都稍微压一点，
-## 让它透出底下的画。只作用于 3.8 这一只气泡（3.7 发条那句用的也是它，
-## 但那句在 set_soft_look 之前播，不受影响）。
+## 让它透出底下的画。只作用于 3.8 段（3.7 台灯那句也用这只气泡，但它在
+## _beat_37 里先按 BUBBLE37_PEAK 单独压过一次，两句各用各的峰值）。
 const BUBBLE38_PEAK := 0.86
 const BUBBLE38_TINT := Color(0.95, 0.94, 0.92)
+## 3.8 那只气泡的空句：刚进选择框、选完「醒来」回来、彩蛋演完都换回这一句。
+const BUBBLE38_KEY := "“Baby, ____.”"
+
+## 3.8 的小彩蛋（2026-12-01 用户要求）：
+## 选过「醒来」、气泡重新挂上「宝宝啊，____。」之后，玩家若在画面前停满
+## EGG_WAIT 秒还没把「睡吧」拖进空里，妈妈会自己再问一句 —— 气泡上的字当场
+## 换成「妈妈还是舍不得你呀。」（EGG_KEY），**一直挂着，等玩家点一下屏幕**才
+## 原样换回来（见 _input / _egg_revert），之后整趟不再出现。
+## 只改这一只气泡的「字」：气泡、字号、位置、白字卡、底部提示一件都不动；
+## 换字走 SleepBubble.set_line()，切语言时这两句也各自跟着译文走。
+const EGG_WAIT := 50.0
+const EGG_KEY := "“Mama still can't bear to let you go.”"
+
+## 3.7 台灯亮起后妈妈那一句的峰值透明度：夜景上纯白气泡太跳，
+## 播之前整只压到 0.8 —— 气泡与字（同一条 modulate）一起透出底下的画。
+## 这句播完气泡自然淡出；3.8 的 word_wake 分支会用 BUBBLE38 的值重设一次。
+const BUBBLE37_PEAK := 0.8
+
+## 3.1 点灯后右下角那只对话框（与 3.8 共用同一张白气泡图）在纯黑底上太白太实，
+## 按要求把峰值透明度压到 0.7：淡入只到 0.7，气泡与字一起透出底下的黑，
+## 不再是一块刺眼的纯白。只作用于 3.1 这一只（bubble_31 后面不再复用），
+## 不染 rgb（tint 走纯白），只降 alpha。
+const BUBBLE31_PEAK := 0.7
 
 ## 3.5 的转场节拍（整段 ≈ 4.75 秒，比 medicine 的 settle 5.0 短，
 ## 下一段的字块不会在光还没退干净的时候就解锁）：
@@ -100,6 +131,14 @@ const BLOOM_TINT := Color(1.0, 0.985, 0.95, 0.0)
 ## 3.5 之后那张立绘的调色：比 3.2 淡一点（原来的左格本来就是靠这一手压薄的）
 const PALE_GIRL := Color(0.92, 0.90, 0.88, 1.0)
 
+## 3.3 里左格「躺着 → 摊开的掌心」的渐变（2026-12-01 用户要求：柜面上的药瓶
+## 一开始浮现，左边就跟着化过去，**不要等右下角那句话说完**）。
+## PALM_DELAY 与药瓶淡入的 delay(0.8) 对齐偏早一点，PALM_FADE 必须短于
+## `await _wait(2.0)` 那段空等 —— 化完时妈妈那句还没开口，左格已经是手了。
+## 额头上那块毛巾跟同一条曲线一起退：它属于「躺着」那张图，掌心这边没有它。
+const PALM_DELAY := 0.6
+const PALM_FADE := 1.2
+
 @onready var backdrop: Sprite2D = $"../Backdrop"
 @onready var left_cell: ColorRect = $Panels/LeftCell
 @onready var left_girl: Sprite2D = $Panels/LeftGirl
@@ -118,7 +157,12 @@ const PALE_GIRL := Color(0.92, 0.90, 0.88, 1.0)
 @onready var frame_tall: Sprite2D = $FrameTall
 ## 3.2–3.4 右格里那条「柜面 / 桌沿」横线：原来是画框自带的横隔条，
 ## 现在是单独一张手绘墨线（见 Stage3bAssets.TABLE_LINE）。
-## z = 2：压在柜子(0)之上、相框(8)与妈妈的手(14)之下。
+## z = 2：压在柜子(0)之上、相框(15)与妈妈的手(14)之下。
+## 相框(15)必须压在妈妈的手(14)之上：手稿（345×347，摆在 y=10）的顶部本来就
+## 越过右格上沿的墨线，3.3 手往上撤的那 24px 也会越到格外的黑纸上。
+## 相框那张图在格线以外是**不透明**的深棕纸边（逐像素核过：手的整段 x 范围
+## 860–1205，纸边至少盖到 y18），所以只要相框在手之上，越界的部分就被纸边
+## 盖住、看不出穿模；格子以内相框是全透明的，手在格内的画面不受影响。
 @onready var table_line: Sprite2D = $TableLine
 @onready var bottle: Sprite2D = $Items/Bottle
 ## 瓶盖是景的一部分：3.3 柜面浮现时它就扣在瓶口上，点开（cap_off）之后淡化收掉。
@@ -156,6 +200,15 @@ const PALE_GIRL := Color(0.92, 0.90, 0.88, 1.0)
 
 var _blur_mat: ShaderMaterial = null
 var _busy: bool = false
+## 彩蛋的等待用「代号」作废：把「睡吧」拖进去（word_fill_done）、收尾沉黑
+## （_beat_end）都 +1 —— 正在 await 的那一段醒来一看代号变了就自己退场，
+## 不会在结局页上凭空冒出一句问话。
+var _egg_gen: int = 0
+## 演过一次就不再演：之后即使在这只气泡前再停 50 秒，也不会第二次改字。
+var _egg_shown: bool = false
+## 「妈妈还是舍不得你呀。」已经挂上、正等玩家点一下屏幕换回去。
+## 换字不等秒数，只认这一下点击（见 _input / _egg_revert）。
+var _egg_waiting_click: bool = false
 
 
 func _ready() -> void:
@@ -190,6 +243,9 @@ func _ready() -> void:
 	# 3.1 与 3.8 共用同一只白气泡（624×250，s3b_bubble_38）：这一关的「对话框」
 	# 只认这一种形状。3.1 摆在右下角 (904,547)，3.8 摆在下方 (650,558)。
 	bubble_31.set_skin(Stage3bAssets.tex(Stage3bAssets.BUBBLE_38))
+	# 3.1 的黑场里这只气泡调低存在感（见 BUBBLE31_PEAK）；say/hold_open 淡入
+	# 自然落到新的峰值，字跟着 modulate.a 一起透。
+	bubble_31.set_soft_look(BUBBLE31_PEAK, Color.WHITE)
 	bubble_33.set_skin(Stage3bAssets.tex(Stage3bAssets.BUBBLE_33))
 	# 3.4「妈妈说话」那只墨线框（513×196）：场景里摆 scale 0.9（2026-11-18 由 0.75 放大，
 	# 按玩家标注把可见框放到约 462×176，横向基本填满右格上方那道标注区）。
@@ -324,7 +380,11 @@ func _on_cue(cue: StringName) -> void:
 			# 3.8 进选择框时把这只气泡压淡一点（3.7 发条那句还在原亮度）。
 			# set_soft_look 只改 rgb 与峰值 alpha，不改字号 / 位置 / padding。
 			bubble_38.set_soft_look(BUBBLE38_PEAK, BUBBLE38_TINT)
-			await bubble_38.hold_open("“Baby, ____.”")
+			await bubble_38.hold_open(BUBBLE38_KEY)
+			# 「宝宝啊，____。」挂好、选择权交回玩家的这一刻开始计彩蛋的 50 秒。
+			# 还没选「醒来」时 _arm_egg 自己会跳过（见 SleepBeat.is_after_wake），
+			# 读档回到「只剩睡吧」这一刻走的也是这里 —— 两条路都等得到。
+			_arm_egg()
 		&"word_wake":
 			# 策划书 6：选「醒来」才播这五句（3.7 那句已在 _beat_37 播过）。
 			# 念完把选择框重新挂上，交给交互件收掉「醒来」卡、放玩家再选「睡吧」。
@@ -338,11 +398,14 @@ func _on_cue(cue: StringName) -> void:
 				await bubble_38.say(key, 2.2)
 				if not is_inside_tree():
 					return
-			await bubble_38.hold_open("“Baby, ____.”")
+			await bubble_38.hold_open(BUBBLE38_KEY)
 			var sleep_beat := get_node_or_null("../Interacts/Sleep")
 			if sleep_beat != null:
 				sleep_beat.call("resume_after_wake")
 		&"word_fill_done":
+			# 玩家真的把「睡吧」拖进去了：彩蛋的等待当场作废（哪怕正在演那两秒，
+			# 下面这句也会把字盖成定稿的「宝宝啊，睡吧。」）
+			_egg_cancel()
 			bubble_38.set_line("“Baby, sleep now.”")
 		_:
 			pass
@@ -428,14 +491,14 @@ func _on_completed(interact_id: StringName, _variant: StringName) -> void:
 			pass
 
 
-## 3.3：手撤走 → 柜面与药瓶/糖浮现 → 右格下半沉进暗里，暗区里一句台词
+## 3.3：手撤走 → 柜面与药瓶/糖浮现（左格同时渐变到掌心），棕区里一句台词
 func _beat_33() -> void:
 	if _busy:
 		return
 	_busy = true
 	await _wait(0.2)
-	# 交互件把毛巾吸附到额头之后自己淡出，这里接过来 —— 3.3 的整段时间里
-	# 额头上都得有那块毛巾，直到 3.4 把左格换成摊开的掌心。
+	# 交互件把毛巾吸附到额头之后自己淡出，这里接过来 —— 药瓶露头之前，
+	# 额头上得先有那块毛巾，不然「敷上去」那一下会缺一拍。
 	var tf := create_tween()
 	tf.tween_property(towel_face, "modulate:a", 1.0, 0.5)
 	await _wait(0.3)
@@ -447,8 +510,21 @@ func _beat_33() -> void:
 	tw.tween_property(bottle, "modulate:a", 1.0, 0.9).set_delay(0.8)
 	tw.tween_property(bottle_cap, "modulate:a", 1.0, 0.9).set_delay(0.8)
 	tw.tween_property(candy, "modulate:a", 1.0, 0.9).set_delay(1.0)
+	# 左格**不等台词**：药瓶一露头就搭上同一条时间线，1.2s 从「躺着」化到
+	# 摊开的掌心（掌心压在糖糖之上，淡化时是一层正常的溶像，不是硬切）。
+	# 额头那块毛巾跟着同一条曲线退掉 —— 它画在躺着那张图上。
+	left_palm.visible = true
+	left_palm.modulate.a = 0.0
+	tw.tween_property(left_palm, "modulate:a", 1.0, PALM_FADE) \
+			.set_delay(PALM_DELAY).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(left_girl, "modulate:a", 0.0, PALM_FADE) \
+			.set_delay(PALM_DELAY).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(towel_face, "modulate:a", 0.0, PALM_FADE) \
+			.set_delay(PALM_DELAY).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await _wait(2.0)
-	# 右格下半「变黑」：现在是美术给的那块深棕（和相框同色），抽屉整块沉进去
+	# 妈妈要在右下角说这句了：**只为这一句**把右格下半压成棕色（抽屉整块沉进去，
+	# 白气泡压在上面才读得清）。棕色块的顶边 y=358 正好接在柜面（RightShelf）下沿，
+	# 褪色 / 显色时都看不出接缝。3.2 与 3.4 都不压。
 	var tw2 := create_tween()
 	tw2.tween_property(dim_block, "modulate:a", 1.0, 1.0) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -456,20 +532,18 @@ func _beat_33() -> void:
 	await bubble_33.hold_open(
 			"“Come on, be a good girl and take your medicine. It'll help you get better. Then Mommy'll give you some candy.”")
 	await _wait(2.6)
-	# 3.4 要重新看见药瓶与糖：暗块与那句台词一起退掉，左格换成摊开的掌心。
+	# 3.4 只收右格：棕色跟这句台词**同一拍**退干净（同一时长、同一曲线），
+	# 抽屉在气泡化尽的那一帧就回到画面上 —— 不再有「气泡没了棕色还挂着」的半拍。
 	# 柜面上的药瓶与糖**不**在这里退 —— 3.4 还要用它们（瓶盖拧开、糖可以拖），
 	# 糖交给交互件接手时再收（见 _on_cue 的 medicine_open），瓶子留到 3.5 才收。
-	# 暗块、那句台词、白场换画面**同一拍起步**：气泡化尽的那一帧，暗已经退完、
-	# 白也已经退尽、左格已经换成掌心 —— 这就是 3.4 的第一帧，不再有「气泡没了
-	# 但画面还在空转」的那一秒。白闪比气泡略短，换画面的切点全藏在白里。
+	# 左格早在这句开口之前就化到掌心了（见上面 PALM_FADE），这里只是把状态钉死，
+	# 不会再有一下跳变 —— 原来那句「气泡没了再硬切」的观感整个撤掉。
 	var handoff := bubble_33.fade_out
 	var tw3 := create_tween()
 	tw3.tween_property(dim_block, "modulate:a", 0.0, handoff) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	var bubble_out := bubble_33.start_release()
-	# 提示词 3.3：「此时画面整体变白过渡到下一个交互」
-	var flash := _flash_white(0.14, _swap_to_palm, 0.24)
-	await flash.finished
+	_swap_to_palm()
 	await bubble_out.finished
 	# 聊天框消失 == 3.4 开场：同帧解锁、高亮给满、瓶盖立即可点。
 	# settle 只兜底，正常流程不再靠一个猜出来的秒数交棒。
@@ -477,11 +551,14 @@ func _beat_33() -> void:
 	_busy = false
 
 
-## 3.3 → 3.4：左格从躺在床上的糖糖换成摊开的掌心
+## 3.3 → 3.4：左格的「躺着 → 掌心」在 3.3 的药瓶那一拍就渐变完了（见 PALM_FADE），
+## 这里只把终点状态钉死：3.4 的第一帧、以及读档 / 演出被打断时都落在这套值上。
 func _swap_to_palm() -> void:
 	towel_face.modulate.a = 0.0
 	left_palm.visible = true
+	left_palm.modulate.a = 1.0
 	left_girl.visible = false
+	left_girl.modulate.a = 0.0
 
 
 ## 白场：淡到全白 → 在全白里换好画面 → 再淡回来。
@@ -573,9 +650,14 @@ func _swap_after_pill() -> void:
 	left_girl_after.modulate = PALE_GIRL
 	right_shelf.visible = false
 	right_drawers.visible = true
+	# 3.3 那句台词用过的棕色块：正常情况下 3.4 开场就随气泡化尽了，
+	# 这里再整件收一次，读档 / 演出被打断时也不会留一块棕在抽屉上。
+	dim_block.visible = false
 	bottle.modulate.a = 0.0
 	bottle_cap.modulate.a = 0.0
 	candy.modulate.a = 0.0
+	# 本关全程是同一张只有中缝的相框（FrameTall），3.2–3.4 与这里一模一样：
+	# 这两行留着只是把「横档版永不出现」这件事写死，换画面那一帧不会有框在跳。
 	frame_split.visible = false
 	frame_tall.visible = true
 	# 整格版没有「柜面横线」这条分界，横线跟着分格框一起收
@@ -636,7 +718,10 @@ func _beat_37() -> void:
 	tw.tween_property(dim, "color:a", DIM_37, 2.2) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tw.tween_property(warm_glow, "modulate:a", WARM_37, 1.9)
-	# 3.7：台灯亮起来之后妈妈那一句（清单 3.7）
+	# 3.7：台灯亮起来之后妈妈那一句（清单 3.7）。夜景上纯白气泡太跳，
+	# 播之前先把峰值透明度压低（BUBBLE37_PEAK）：淡入只到 0.8，气泡与字
+	# 一起透出底下的夜景。3.8 的 word_wake 分支会再用 BUBBLE38 的值重设。
+	bubble_38.set_soft_look(BUBBLE37_PEAK, Color.WHITE)
 	await bubble_38.say("All right. Medicine's done. Now get some good sleep.", 2.4)
 
 
@@ -681,11 +766,74 @@ const END_FADE := 1.7
 
 
 func _beat_end() -> void:
+	# 结局已经开始：彩蛋若还在等 / 正在演那两秒，一律作废，字交给收尾的黑色带走
+	_egg_cancel()
 	black.visible = true
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(black, "color:a", 1.0, END_FADE) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	bubble_38.release_with(tw, END_FADE)
+
+
+# ---------------------------------------------------------------- 3.8 彩蛋
+
+## 开等：只认「已经选过醒来」的那一刻（还没选就一秒都不等）。
+##
+## 计时的起点是「气泡重新挂上『宝宝啊，____。』、选择权刚交回玩家」——
+## 也就是 word_wake 那五句念完、resume_after_wake 之后再发的那一次
+## word_fill_open（见 _on_cue）。这 50 秒里玩家随时可以把「睡吧」拖进去，
+## 那一下就会把这一段作废（word_fill_done / _beat_end → _egg_cancel）。
+func _arm_egg() -> void:
+	if _egg_shown:
+		return
+	var sleep_beat := get_node_or_null("../Interacts/Sleep") as SleepBeat
+	if sleep_beat == null or not sleep_beat.is_after_wake():
+		return
+	_egg_gen += 1
+	var gen := _egg_gen
+	await get_tree().create_timer(EGG_WAIT, false).timeout
+	# 等人这 50 秒里：已经填了「睡吧」/ 已经沉黑 / 已经离开这一关 —— 什么都不演
+	if gen != _egg_gen or _egg_shown or not is_inside_tree():
+		return
+	if GameGlobal.is_interact_done(SLEEP):
+		return
+	_egg_shown = true
+	# 换字是「当场」的：不淡入不淡出，气泡本身一直挂着、亮度位置都不动，
+	# 读起来才像那句话本来就在那儿，只是刚刚被说出来。
+	# 挂上之后**不自己收** —— 什么时候换回「宝宝啊，____。」由玩家的那一下点击定
+	# （见 _input / _egg_revert）；中途把「睡吧」拖进去则由 _egg_cancel 作废。
+	bubble_38.set_line(EGG_KEY)
+	_egg_waiting_click = true
+
+
+## 彩蛋这句只认「玩家点一下屏幕」：左键按下就换回空句。
+##
+## 走 _input 而不是 _unhandled_input —— 那一下常常正好落在「睡吧」上（按下即被
+## 交互件接走、开始拖），等 unhandled 就永远等不到。这里只改字、不吞事件：
+## 该拖的照拖，按在别处也照样算「点了一下」。
+func _input(event: InputEvent) -> void:
+	if not _egg_waiting_click:
+		return
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			_egg_revert()
+
+
+## 把彩蛋那句换回「宝宝啊，____。」。已经被作废（填了「睡吧」/ 已沉黑）时
+## 什么都不做，免得把定稿的「宝宝啊，睡吧。」再盖回空句。
+func _egg_revert() -> void:
+	if not _egg_waiting_click:
+		return
+	_egg_waiting_click = false
+	bubble_38.set_line(BUBBLE38_KEY)
+
+
+## 作废正在等 / 已经挂上的彩蛋（拖进「睡吧」、收尾沉黑都走这里）
+func _egg_cancel() -> void:
+	_egg_gen += 1
+	# 已经挂着的那一句也不再等点击：马上要被定稿句盖掉、或跟着黑场一起化掉
+	_egg_waiting_click = false
 
 
 # ---------------------------------------------------------------- 读档
@@ -701,12 +849,17 @@ func _apply_save_look() -> void:
 	if GameGlobal.is_interact_done(TOWEL):
 		black.visible = false
 		right_hand.modulate.a = 0.0
-		# 手收走之后紧接着就是 3.3 的收尾 / 3.4 的画面：左格换成摊开的掌心，
-		# 额头上那块毛巾收掉（3.3 结尾 _swap_to_palm 做的就是这三行）。
-		# 少了这三行，重进 3.4 会看见糖糖还躺着、掌心却没出现。
+		# 手收走之后紧接着就是 3.3 的收尾 / 3.4 的画面：左格已经是摊开的掌心，
+		# 额头上那块毛巾收掉。少了这几行，重进 3.4 会看见糖糖还躺着、掌心却没出现。
+		# 两个 alpha 一起写死：3.3 里左格是渐变过去的，存档可能停在淡化半截上。
 		towel_face.modulate.a = 0.0
 		left_palm.visible = true
+		left_palm.modulate.a = 1.0
 		left_girl.visible = false
+		left_girl.modulate.a = 0.0
+		# 3.4 的右格下半是抽屉，不再是妈妈的台词底下那块棕 —— 棕色只活在
+		# 3.3 那一句的时长里，重进 3.4 必须把它收干净（不然抽屉被整块盖住）。
+		dim_block.modulate.a = 0.0
 		right_shelf.modulate.a = 1.0
 		# 3.3 的画面：柜面浮现出药瓶、瓶盖与糖
 		bottle.modulate.a = 1.0
@@ -719,6 +872,8 @@ func _apply_save_look() -> void:
 		bottle_cap.modulate.a = 0.0
 		candy.modulate.a = 0.0
 		left_palm.visible = false
+		# 右下角的棕色块只盖到 3.4 结束，读档停在 3.5+ 时整块收掉
+		dim_block.visible = false
 		# 读档回来直接摆成溶解完的样子（不重播那 1 秒的过渡）
 		left_girl.visible = false
 		left_girl.modulate = Color.WHITE
@@ -767,6 +922,8 @@ func _reset_look() -> void:
 	# 这里只换 texture，左右格精灵的位置 / scale / centered 一个都不碰。
 	_set_night_art(false)
 	left_palm.visible = false
+	# 掌心的 alpha 每关归 1：3.3 是渐变过去的，上一趟的 0.x 不能被带进来
+	left_palm.modulate = Color.WHITE
 	left_girl.visible = true
 	# 3.5 那张「吃药之后」开场不出现；调色每关重置，免得把上一趟的淡色带回来
 	left_girl.modulate = Color.WHITE
@@ -774,8 +931,11 @@ func _reset_look() -> void:
 	left_girl_after.modulate = Color(PALE_GIRL, 0.0)
 	left_bear.visible = false
 	right_night.visible = false
-	frame_split.visible = true
-	frame_tall.visible = false
+	# 本关**从头到尾**只用「只有中缝」那张相框（用户 2026-12-01 要求）：
+	# 右侧底部不再用棕色盖住，也不要带横档那张双格框 —— 右格自始至终一整格，
+	# 3.2 / 3.4 看见的就是抽屉。横档版按死在不可见，免得读档或场景默认值把它带回来。
+	frame_split.visible = false
+	frame_tall.visible = true
 	table_line.visible = true
 	right_hand.modulate.a = 1.0
 	right_shelf.modulate.a = 0.0
@@ -789,6 +949,10 @@ func _reset_look() -> void:
 		wind_beat.visible = false
 		wind_beat.modulate.a = 1.0
 	towel_face.modulate.a = 0.0
+	# 右下角的棕色块**不再是常驻**（2026-12-01 用户要求：3.2 / 3.4 不要用棕色
+	# 盖住右侧底部，只在 3.3 妈妈于右下角说话时压上去，见 _beat_33）：
+	# 开场把它收成 0，抽屉从两格亮起就在画面上。
+	dim_block.visible = true
 	dim_block.modulate.a = 0.0
 	dim.color = Color(0, 0, 0, 0)
 	warm_glow.modulate.a = 0.0

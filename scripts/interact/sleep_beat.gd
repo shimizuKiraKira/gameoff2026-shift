@@ -10,7 +10,8 @@ extends BaseInteract
 ##             从瓶口弹到柜面上 → 把药片拖到掌心（把糖拖过去＝错）
 ##   WORDS     点字块，让它们回到右上那只大对话框里
 ##   WIND      点发条，转够四下八音盒才响
-##   LAMP      **按住台灯拉绳往下拽够一段**才关灯；点一下 / 轻碰不换状态
+##   LAMP      **按住台灯拉绳往下拽够一段**才关灯；点一下 / 轻碰不换状态。
+##             这一件不挂底部字幕，改用绳下方那只朝下的橙色箭头（见 PULL_ARROW_*）
 ##   WORD_FILL 把「睡吧」拖进「宝宝啊，____。」（拖「醒来」会被吹走）
 ##
 ## 位置全部用绝对坐标（本节点固定摆在 0,0）：这一关的版式是死的两格，
@@ -136,6 +137,17 @@ const WIND_RING_RECT := Rect2(1159.5, 195.8, 58.3, 80.2)
 const WIND_STEPS := 4
 ## 一下点下去转 90° 用多久
 const WIND_STEP_TIME := 0.30
+## 3.6 发条不再挂底部字幕：钥匙上方钉一只**黄色**朝下箭头指着双环
+## （2026-12-01，仿照 3.7 拉绳箭头的同一套做法；素材 s3b_wind_arrow 与橙箭头同形）。
+## 位置来自用户截图里那只红箭头的实测（截图 1920×1079 → 屏幕 ×0.667）：
+## 红箭头 x1168..1180 / y102..178，尖端离双环顶 203.8 约 26px。这里取中心
+## (1174,140)，贴图 122×202 @ 0.42 → 51×85，尖端 y≈182 —— 跟红箭头同一处，
+## 不碰双环（y 203.8 起）、不碰八音盒盒身（右缘 1153.5 以左）。
+## 黄色在纸白墙面上的对比度天生比橙低，透明度压到 0.6（用户点名「低一点」）；
+## 再往下（≤0.5）就会陷进墙色里，往上（≥0.7）开始扎眼。
+const WIND_ARROW_POS := Vector2(1174.0, 140.0)
+const WIND_ARROW_SCALE := 0.42
+const WIND_ARROW_ALPHA := 0.6
 ## 台灯拉绳：3.7 / 3.8 的夜景贴图里本来就画了一根（屏幕 x≈760..788、y≈196..257，
 ## 杆心 x≈774、坠子中心 (774,244)）。以前这里另摆一张独立画稿 s3b_pull_switch，
 ## 那张是「细长杆 + 小椭圆坠」（30×86），和夜景那根「短杆 + 大圆坠」根本不是同一支笔，
@@ -158,15 +170,38 @@ const PULL_MAX := 64.0
 const PULL_HIT := 130.0
 ## 下拉进度画在绳子下方（绳底 y≈273），不碰绳体本身，也不新增可点区域
 const PULL_FEED_FROM := Vector2(774, 282)
+## 3.7 不再挂底部字幕：改用一只朝下的橙色箭头钉在绳的正下方，一眼就是「往下拽」。
+## 屏幕上跟「往下」有关的三段东西（改摆位时三处一起对）：
+##   绳体         x 752..796 / y 179..273（44×94，中心 SWITCH_POS = 774,226）
+##   下拉反馈线   从 PULL_FEED_FROM (774,282) 往下最长 PULL_MAX 64px → 到 y≈346 为止（见 _draw）
+##   柜面上沿     横线在 y≈320..355（夜景整幅画着，见 s3b_right_night.png）
+## 所以箭头整只落在柜面下沿以下：中心 (774,396) → 顶边 353.6，离反馈线尾 346 还有
+## 7.6px，上下浮动 ±5px 时最近也留 2.6px —— 任何一帧都不会压在「往下拽」这条轨迹上，
+## 也不盖绳和坠子；左右 748..800 全在柜体立面里、不跨中缝。
+## 贴图 122×202 @ 0.42 → 51×85，顶边 353.6 → 中心 y = 353.6 + 85/2 ≈ 396。
+const PULL_ARROW_POS := Vector2(774.0, 396.0)
+const PULL_ARROW_SCALE := 0.42
+## 不画满：这张素材是纯色实心的，100% 摆在夜景里会像贴上去的一块塑料。
+## 压到 0.72 之后它会透出底下的木纹与暖光，读起来像画里淡淡的一笔，
+## 但仍是画面里唯一的高饱和橙，指路的作用不减（再往下压到 0.6 左右，
+## 深色柜体上就只剩一团发灰的影子，「朝下」这个形状先糊掉）。
+const PULL_ARROW_ALPHA := 0.72
+## 两只提示箭头（3.7 橙 / 3.6 黄）共用的一上一下浮动：幅度只有几像素，
+## 箭头自己在动，「往这儿动手」才不只是一张贴纸。
+const HINT_ARROW_BOB := 5.0
+const HINT_ARROW_BOB_SPEED := 2.4
 ## 3.1 那盏天花板灯是**景**画的（LampFixture 摆在本节点同一个原点 0,0）：
 ## 暗板 410×370 摆在 (30,10)、灯晕 387×348 摆在 (41,21)，两者同心在约 (234,195)。
 ## 这一件自己不画任何东西，只给这块地方一个圆热区 —— 点灯晕、点板子边缘都算点中，
 ## 点黑场不算。热区给 190 是照着灯晕半径给的（盖住整块板的内圈）。
 const LIGHT_POS := Vector2(234, 195)
 const LIGHT_HIT := 190.0
-## 字块飞进去的那一点 = 3.5 那只对话框的中心（场景里 Bubble35 摆 (944,158)、缩放 0.77）。
+## 字块飞进去的那一点 = 3.5 那只对话框的中心（场景里 Bubble35 摆 (993,158)、缩放 0.77）。
+## 2026-12-01 横向居中修正：气泡主体（纹理 x 0..556）对齐床头柜桌面板
+## （RightDrawers 摆 (688,250)，桌板在纹理 x 49..540 → 屏幕 737..1228，中心 982.5），
+## 主体中心随缩放偏在原点左侧 10.4px，故 position.x = 982.5 + 10.4 ≈ 993。
 ## 挪对话框就得跟着挪这里，否则纸片会落在框外。
-const BUBBLE_SLOT := Vector2(944, 158)
+const BUBBLE_SLOT := Vector2(993, 158)
 const BLANK_SLOT := Vector2(650, 570)
 ## 「点了一下」与「拖动」的分界：按下到松手，指针走过的最大位移不超过这个像素数，
 ## 就算单纯点了一下。3.4 的药品 / 糖果只认「拖进掌心」这一种手势：
@@ -193,6 +228,37 @@ const WORD_FILL_TINT := Color(0.96, 0.95, 0.93)
 ## 看上去像「点了以后字块凭空消失」。60 → 屏上 12+60=72，压过 Bubbles(70)、
 ## 又低于 3.8 那只 Sleep 交互(81)，两段的先后关系不乱。
 const WORDS_Z := 60
+
+## ---------------------------------------------------------------- 3.5 纸片排布
+## 三张纸片原来是一律 118×54、坐标写死，Label 也钉成 118 宽。坑在两套字体度量：
+## `lb.size = 118` 是在**挂字体覆盖之前**设的，Control 那时按主题字体（PFanHuTuTi）
+## 的最小宽度把控件撑开 —— 26 号下 `don't be scared` 排 157.7、`Mama's here` 排 128.3；
+## 而字是用手写体（MaShanZheng，两者只有 118.3 / 105.6）画的。框比字宽、左上角却
+## 还钉在 −59，于是字在这只偏宽的框里居中 → 整段往右滑 (157.7−118.3)/2 ≈ 19.7px
+## （`Mama's here` 11.4px），右侧直接顶出纸边。2026-12-01 截图按墨迹量到 18.0 / 5.1px，
+## 与这套算法对得上。
+## 现在：卡宽由字量出来（字宽 + 两侧留白），Label 先挂字体再定宽、框宽**等于**字宽
+## 并与纸片同心，grow 方向改成 BOTH（万一再被最小宽度撑一次，也是两边一起长）。
+## 三张卡之间留固定缝，整排按 CARD_ROW_CX 居中；语言一换整排重量一遍
+## （见 _relayout_words），中文 / 英文各排各的、都不会偏。
+const CARD_H := 54.0
+## 纸片的最小宽度：中文两个字也要有一块像样的纸
+const CARD_MIN_W := 118.0
+## 词与纸边之间的呼吸（每侧）
+const CARD_PAD_X := 12.0
+## 卡与卡之间的缝
+const CARD_GAP := 18.0
+## 字号：短词按 26 排，整排塞不下再一起降（见 _words_font_size）
+const CARD_FONT := 26
+const CARD_FONT_MIN := 14
+## 整排的中心与基线：左格内沿 50..575 的中线 312.5，y 沿用原来的 648
+## （纸片压在被子那片空处，提示语在它们上面一行）。宽度会变，这两个数不动，
+## 只是左右各让出 / 收进一点，整排始终落在左格里。
+const CARD_ROW_CX := 312.5
+const CARD_ROW_Y := 648.0
+## 整排最多能占多宽：左格内沿 50..575（525 宽），两侧各留 22 的余量，
+## 纸片再长也不会贴到框线上。英文三个词按 26 号排是 476，正好在里头。
+const CARD_ROW_MAX := 480.0
 
 ## ---------------------------------------------------------------- 引导字幕
 ## 七条提示（天花板灯 / 额头 / 瓶盖 / 字块 / 发条上弦 / 拉绳 / 填词）统一显示在
@@ -251,6 +317,10 @@ var _pull_active: bool = false
 var _pull_start_y: float = 0.0
 var _pull_amount: float = 0.0
 var _pull_switch: Sprite2D = null
+## 3.7 那只朝下的提示箭头（不是可拖的东西，不进 _sprites，也不参与命中）
+var _pull_arrow: Sprite2D = null
+## 3.6 那只朝下的黄色提示箭头（同上，指发条双环）
+var _wind_arrow: Sprite2D = null
 
 
 func _on_ready() -> void:
@@ -263,6 +333,15 @@ func _on_ready() -> void:
 		var vp := get_viewport()
 		if vp != null and not vp.size_changed.is_connected(_place_prompt):
 			vp.size_changed.connect(_place_prompt)
+	# 3.7 / 3.6 的提示都改成画面里的箭头（见 PULL_ARROW_* / WIND_ARROW_*）：
+	# 底部那句字幕整只藏掉 —— 字幕和箭头说的是同一件事，一起挂反而把视线
+	# 拽到屏幕底边，而要动手的东西都在上半屏。只藏 Label，不动 data.prompt /
+	# prompt_after：词条与 .tres 仍留档，切语言 / 存档位 / 校验工具都不受影响。
+	# 3.2「药和糖」同理（2026-12-02 按需求撤掉底字幕）：瓶盖上的热区和那颗会弹
+	# 出来的药片已经把「点瓶盖 → 把药片拖进掌心」说清楚了，底部再挂一句只是重复。
+	if (beat == Beat.LAMP or beat == Beat.WIND or beat == Beat.MEDICINE) \
+			and prompt_label != null:
+		prompt_label.visible = false
 	match beat:
 		Beat.TOWEL:
 			_build_towel()
@@ -296,6 +375,10 @@ func _on_language_changed(code: String) -> void:
 		for c in n.get_children():
 			if c is Label:
 				(c as Label).text = Loc.t(key)
+	# 3.5 的纸片宽度是量着字定的（见 CARD_*）：换了语言要按新语言整排重排一遍，
+	# 否则英文的长词会顶出中文宽度的纸边，三张卡还会互相压住。
+	if beat == Beat.WORDS:
+		_relayout_words()
 
 
 ## 把引导字幕钉在视口底部中央：anchors 显式归零（父节点是 Node2D，anchor 无效），
@@ -339,7 +422,7 @@ func _on_unlock() -> void:
 			if _candy != null:
 				_candy.visible = true
 			if _opened:
-				show_prompt(data.prompt_after)
+				_show_after_prompt()
 			# unlock() 刚给提示语挂了一条淡入：掐掉，这一帧就写满
 			if prompt_label != null:
 				if _prompt_tw != null and _prompt_tw.is_valid():
@@ -396,6 +479,9 @@ func _on_press(p: Vector2) -> void:
 			_pull_active = true
 			_pull_start_y = p.y
 			_pull_amount = 0.0
+			# 手一搭上绳子就把箭头收掉：它已经把「往下拽」交代完了，
+			# 再挂着会和刚画出来的那条反馈线挤在同一根竖线上。
+			_set_pull_arrow_visible(false)
 			queue_redraw()
 		Beat.LIGHT:
 			# 点一下灯就交出去：亮起来 / 两句内心话 / 黑场化开都由景接（_beat_31）
@@ -463,6 +549,8 @@ func _finish_pull(p: Vector2) -> void:
 	_pull_amount = 0.0
 	queue_redraw()
 	if dist < PULL_TRAVEL:
+		# 拉得不够 / 往上拖 / 只是点了一下：这一下当没发生，箭头原样挂回去
+		_set_pull_arrow_visible(true)
 		return
 	_busy = true
 	cue_success()
@@ -610,8 +698,21 @@ func _pop_pill() -> void:
 	_popping = false
 	unlocked = true
 	hovered = false
-	show_prompt(data.prompt_after)
+	_show_after_prompt()
 	maybe_nudge()
+
+
+## 3.4 拧开瓶盖之后的第二句字幕。
+## 2026-12-01 按需求撤掉「（把药片放到掌心）」：左格那只摊开的掌心已经把落点点明了，
+## 底部再念一遍是重复的第三处提示（药瓶那句 + 掌心 + 字幕）。
+## 所以 data.prompt_after 现在留空，这里见空串就**收掉**字幕 —— 不能什么都不做，
+## 否则瓶盖那句会一直挂到底，读起来像「还没拧开」。
+## 以后真要加回第二句，只改 mem08b_medicine.tres 的 prompt_after 即可，这里不用动。
+func _show_after_prompt() -> void:
+	if data == null or data.prompt_after.strip_edges().is_empty():
+		hide_prompt()
+		return
+	show_prompt(data.prompt_after)
 
 
 ## 药片「长多大」只由它此刻在哪儿决定 —— 拖到哪里就多大多大，往回拖就照着同一条线缩回去。
@@ -677,18 +778,115 @@ func _drop_medicine(sprite: Sprite2D, p: Vector2) -> void:
 # ---------------------------------------------------------------- 3.5 字块
 
 func _build_words() -> void:
-	var words := ["Baby", "don't be scared", "Mama's here"]
+	var words: Array[String] = ["Baby", "don't be scared", "Mama's here"]
 	# 三张纸片沿左格下沿排一行：原来竖着压在糖糖脸上，挡住表情；
 	# 现在落在被子那片空处，提示语「点字块」正好在它们上面一行。
-	var homes := [Vector2(150, 648), Vector2(302, 648), Vector2(452, 648)]
+	# 宽度不再写死 —— 先量这一排词要多宽，塞不下就整排一起降字号，
+	# 再由 _words_homes() 以左格中线为轴摆开（见 CARD_* 的注释）。
+	var font_size := _words_font_size(words)
+	var widths := _words_widths(words, font_size)
+	var homes := _words_homes(widths)
 	for i in 3:
 		# z 用 WORDS_Z 而不是默认的 13：纸片要盖过那只白对话框（见常量注释）
-		var card := _card(String(words[i]), homes[i], WORDS_Z)
+		var card := _card(words[i], widths[i], homes[i], WORDS_Z, font_size)
 		card.set_meta(&"slot", i)
 		# word key 也记在卡上：点中时原样报给景，景自己过 Loc ——
 		# 句子仍只活在 strings.json 里，两边不各存一份字。
-		card.set_meta(&"word", String(words[i]))
+		card.set_meta(&"word", words[i])
 		_keep(card)
+
+
+## 一行字在这个字号下的排布宽度。**和 Label 的最小宽度是同一个量** ——
+## 纸片的宽度、"字有没有超出纸边"、字号要不要降，全按这一个数算。
+func _text_width(text: String, font_size: int) -> float:
+	return Fonts.title().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+
+
+## 三张卡各自的宽度：字宽 + 两侧留白，再托一个 CARD_MIN_W 的底。
+func _words_widths(keys: Array[String], font_size: int) -> Array[float]:
+	var out: Array[float] = []
+	for k in keys:
+		var tw := _text_width(Loc.t(k), font_size)
+		out.append(maxf(CARD_MIN_W, tw + CARD_PAD_X * 2.0))
+	return out
+
+
+## 整排占的横向总长（卡宽之和 + 卡与卡之间的缝）。
+func _words_total(widths: Array[float]) -> float:
+	var total := CARD_GAP * float(maxi(widths.size() - 1, 0))
+	for w in widths:
+		total += w
+	return total
+
+
+## 整排塞不下就一起降字号：字宽与字号近似成正比，降一档量一次，够用就走。
+## 三张卡永远同一个字号 —— 一长一短两张卡用两种字号，笔画粗细会一眼看出不齐。
+func _words_font_size(keys: Array[String]) -> int:
+	var fs: int = CARD_FONT
+	while fs > CARD_FONT_MIN:
+		if _words_total(_words_widths(keys, fs)) <= CARD_ROW_MAX:
+			return fs
+		fs -= 1
+	return CARD_FONT_MIN
+
+
+## 整排以 CARD_ROW_CX 为轴摆开：卡与卡之间是固定的一道缝，纸片随词变宽时
+## 只是往两边各长一点，不会一头挤死、一头空出一大片。
+func _words_homes(widths: Array[float]) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	var x := CARD_ROW_CX - _words_total(widths) * 0.5
+	for w in widths:
+		out.append(Vector2(x + w * 0.5, CARD_ROW_Y))
+		x += w + CARD_GAP
+	return out
+
+
+## 换语言之后整排重排：字号、卡宽、卡位一起按新语言重新量。
+## 只换 text 不重量的话，英文的长词会顶出中文宽度的纸边、三张卡还会互相压住。
+## 已经点过（正飞进对话框 / 已经化掉）的卡只换字与卡宽，不挪位 —— 它的位置不归这里管了。
+func _relayout_words() -> void:
+	var keys: Array[String] = ["Baby", "don't be scared", "Mama's here"]
+	var font_size := _words_font_size(keys)
+	var widths := _words_widths(keys, font_size)
+	var homes := _words_homes(widths)
+	for n in get_children():
+		if not (n is Sprite2D) or not n.has_meta(&"slot"):
+			continue
+		var card := n as Sprite2D
+		var slot := int(card.get_meta(&"slot"))
+		if slot < 0 or slot >= widths.size():
+			continue
+		_fit_card(card, widths[slot], font_size)
+		if not _flag(card, &"done"):
+			card.position = homes[slot]
+			_home[card] = homes[slot]
+
+
+## 把一张已经建好的卡改成新的宽度与字号：纸面、字、命中框（meta size）一起改，
+## 字仍然钉在纸面正中。Label 的框宽跟着字重算，所以换语言不会再把字挤到一边。
+func _fit_card(card: Sprite2D, width: float, font_size: int) -> void:
+	var size := Vector2(width, CARD_H)
+	card.set_meta(&"size", size)
+	card.set_meta(&"font_size", font_size)
+	var lb: Label = null
+	for c in card.get_children():
+		if c is ColorRect:
+			var bg := c as ColorRect
+			bg.size = size
+			bg.position = -size * 0.5
+		elif c is Label:
+			lb = c as Label
+	if lb == null:
+		return
+	if card.has_meta(&"loc_key"):
+		lb.text = Loc.t(String(card.get_meta(&"loc_key")))
+	lb.add_theme_font_size_override("font_size", font_size)
+	# 与 _card 同一条保险：最小宽度撑大时两边一起长，框心不跑
+	lb.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	lb.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var tw := _text_width(lb.text, font_size)
+	lb.size = Vector2(tw, size.y)
+	lb.position = Vector2(-lb.size.x * 0.5, -size.y * 0.5)
 
 
 func _press_words(p: Vector2) -> void:
@@ -751,6 +949,17 @@ func _build_wind() -> void:
 	_key_bar = _key_layer(key_bar_texture if key_bar_texture != null else key_texture)
 	_key_face = _key_layer(key_texture)
 	_apply_key(0.0)
+
+	# 提示箭头（黄）。z 用**绝对 8**：压在纸面格(0)、八音盒(z 1) 之上，
+	# 仍在相框(15) 之下；它悬在墙面空白处，不碰双环也不碰盒身。
+	# 不进 _sprites、不走 _keep：不是可点的东西，也不该参与命中判定。
+	var arrow := _mk(Stage3bAssets.WIND_ARROW, WIND_ARROW_POS, 8)
+	arrow.z_as_relative = false
+	arrow.z_index = 8
+	arrow.scale = Vector2(WIND_ARROW_SCALE, WIND_ARROW_SCALE)
+	arrow.modulate = Color(1, 1, 1, WIND_ARROW_ALPHA)
+	arrow.set_meta(&"home_y", WIND_ARROW_POS.y)
+	_wind_arrow = arrow
 
 
 ## 发条的一层：贴在转轴上、偏移到画布中心。两张图共用同一套 position/offset/scale。
@@ -828,6 +1037,39 @@ func _build_lamp() -> void:
 	sw.scale = Vector2(SWITCH_SCALE, SWITCH_SCALE)
 	_keep(sw)
 	_pull_switch = sw
+
+	# 提示箭头。z 用**绝对 8**：压在夜景(0)、柜面墨线(2) 之上，仍在相框(15)、
+	# 压暗层(50) 之下 —— 于是它和绳、和整幅夜景吃同一份压暗 / 暖光，
+	# 看起来是画里的一只标记，而不是贴在屏幕上的 UI。
+	# 不进 _sprites、不走 _keep：它不是可拖的东西，也不该参与命中判定。
+	var arrow := _mk(Stage3bAssets.PULL_ARROW, PULL_ARROW_POS, 8)
+	arrow.z_as_relative = false
+	arrow.z_index = 8
+	arrow.scale = Vector2(PULL_ARROW_SCALE, PULL_ARROW_SCALE)
+	arrow.modulate = Color(1, 1, 1, PULL_ARROW_ALPHA)
+	arrow.set_meta(&"home_y", PULL_ARROW_POS.y)
+	_pull_arrow = arrow
+
+
+## 箭头显隐：拿到绳子 / 拉够了就收，没拉够再挂回去（见 _on_press / _finish_pull）
+func _set_pull_arrow_visible(on: bool) -> void:
+	if _pull_arrow == null:
+		return
+	_pull_arrow.visible = on
+
+
+## 提示箭头在原地一上一下地浮：幅度只有几像素，不碰它指着的东西。
+## 只在该件跑着的时候动（基类 _process 只在 unlock 之后调到这里）。
+func _on_process(_delta: float) -> void:
+	_bob_hint_arrow(_pull_arrow)
+	_bob_hint_arrow(_wind_arrow)
+
+
+func _bob_hint_arrow(a: Sprite2D) -> void:
+	if a == null or not a.visible:
+		return
+	a.position.y = float(a.get_meta(&"home_y")) \
+			+ sin(t * HINT_ARROW_BOB_SPEED) * HINT_ARROW_BOB
 
 
 ## 景在关灯后 / 重进关卡时调用：盖在画面上的这根绳也要跟着换，
@@ -943,6 +1185,13 @@ func resume_after_wake() -> void:
 	stage_cue.emit(&"word_fill_open")
 
 
+## 3.8 是不是已经走过「醒来」那一支（「醒来」收掉、只剩「睡吧」、等玩家再选）。
+## 景的彩蛋只认这一刻之后的停留：还没选「醒来」时，停多久都不演
+## （见 sleep_panel_stage.gd 的 EGG_*）。
+func is_after_wake() -> bool:
+	return beat == Beat.WORD_FILL and _wake_chosen and not solved
+
+
 ## 把除 keep 以外的词卡一起淡掉（带一点上飘，别让它像被硬关掉）
 func _fade_other_chips(keep: Sprite2D) -> void:
 	for n in get_children():
@@ -1010,6 +1259,9 @@ func _restore_solved() -> void:
 func cancel_gesture() -> void:
 	_pull_active = false
 	_pull_amount = 0.0
+	# 暂停 / 读档前手松开：箭头也挂回去（它只在「握着绳子」那一下被收掉）
+	if not solved:
+		_set_pull_arrow_visible(true)
 	# 药片拖到一半被暂停 / 读档：按原位、原尺寸收回。
 	# 不管它的话，暂停回来画面中间会留一颗「半大、停在半路」的药。
 	# 已经定在掌心之后 _drag 就是 null 了，这一句不会再碰它 —— 药片保持
@@ -1045,11 +1297,16 @@ func _mk_tex(tex: Texture2D, pos: Vector2, z: int) -> Sprite2D:
 
 
 ## 一张纸色小卡 + 一行手写字。命中框记在 meta 里 —— 无贴图的 Sprite2D 量不出尺寸。
-func _card(text: String, pos: Vector2, z: int) -> Sprite2D:
+##
+## 宽窄与字号由调用方给（3.5 按词量出来，见 _build_words）：纸片永远比字宽一点、
+## Label 永远和字一样宽并与纸面同心 —— **这一点是「字在卡里居中」的全部前提**。
+## 别把 Label 的宽度钉成纸片宽度：它会被最小宽度（按主题字体量）撑开、再沿 END
+## 往右长，字就整体右偏（英文模式的老毛病，见 CARD_* 的注释）。
+func _card(text: String, width: float, pos: Vector2, z: int, font_size: int) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.position = pos
 	s.z_index = z
-	var size := Vector2(118.0, 54.0)
+	var size := Vector2(width, CARD_H)
 	var bg := ColorRect.new()
 	bg.color = PAPER
 	bg.size = size
@@ -1058,19 +1315,30 @@ func _card(text: String, pos: Vector2, z: int) -> Sprite2D:
 	s.add_child(bg)
 	var lb := Label.new()
 	lb.text = Loc.t(text)
-	lb.size = size
-	lb.position = -size * 0.5
 	lb.add_theme_font_override("font", Fonts.title())
-	lb.add_theme_font_size_override("font_size", 26)
+	lb.add_theme_font_size_override("font_size", font_size)
 	lb.add_theme_color_override("font_color", INK)
 	lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 【居中真正的保险】Label 的最小宽度是按**主题字体**（PFanHuTuTi）量的，
+	# 而字是用手写体覆盖画出来的，两者差三四十像素。控件一旦被最小宽度撑大，
+	# 默认沿 END（往右）长 —— 左上角钉在原地，字就整体右偏（这就是老毛病）。
+	# 改成 BOTH：撑大时两边一起长，框心始终是纸片中心，字永远居中。
+	lb.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	lb.grow_vertical = Control.GROW_DIRECTION_BOTH
 	s.add_child(lb)
+	# 字的排布宽度：跟排布时用的是同一个量（_text_width），纸上留白才左右相等。
+	# 设完宽度再按**实际宽度**摆位置：万一引擎把 size 又撑大了一点，
+	# 框仍然是居中在纸片上的，字不会再往一边滑。
+	var tw := _text_width(lb.text, font_size)
+	lb.size = Vector2(tw, size.y)
+	lb.position = Vector2(-lb.size.x * 0.5, -size.y * 0.5)
 	add_child(s)
 	s.set_meta(&"size", size)
 	# 3.5 的字块也记下 key：切成英文后纸片上的中文同样要当场换掉。
 	s.set_meta(&"loc_key", text)
+	s.set_meta(&"font_size", font_size)
 	return s
 
 

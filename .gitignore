@@ -18,10 +18,16 @@ build/
 
 # Local-only temp / tooling / analysis artifacts
 .tmp_analysis/
+.tmp_*.py
 .workbuddy/
 .ai-memory/
+tools/_ztmp.*
 docs/shots/
 docs/*.docx
+
+# Scratch screenshots at project root
+/scene_no_subtitle.png
+/scene_no_subtitle.png.import
 
 # System files
 .DS_Store

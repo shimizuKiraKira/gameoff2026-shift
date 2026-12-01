@@ -73,7 +73,8 @@ func _ready() -> void:
 	print("step3 unlock: ", _live_ids())
 
 	for i in 4:
-		await _click(Vector2(1170, 300))
+		# 发条热区 WIND_RING_RECT (1159.5,195.8,58.3,80.2)：点环中心，(1170,300) 已偏出
+		await _click(Vector2(1188, 236))
 		await _wait(0.5)
 	await _wait(1.4)
 	print("after wind: ", _live_ids())

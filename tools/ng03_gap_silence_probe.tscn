@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/ng03_gap_silence_probe.gd" id="1_p"]
+
+[node name="Ng03GapSilenceProbe" type="Node"]
+script = ExtResource("1_p")

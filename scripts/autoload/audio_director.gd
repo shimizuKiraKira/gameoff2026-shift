@@ -21,12 +21,16 @@ const MENU_MUSIC_PATH := "res://assets/audio/bgm_stiilcalm.wav"
 ## 「待入二周目」的主界面也已改用 Wane（见 enter_menu），不再用这一首。
 ## 从发条拧好起一路播过第二关（env_ng_fall 指同一条文件、同档 -12 dB，
 ## 与一周目「放风筝」env_kite_sky 同档；apply_environment 见同一流对象
-## 会早退，不换曲也不从头播），到第三关 env_ng_rescue_v2 的
-## music_db=-60 才收掉，改播抢救曲。
+## 会早退，不换曲也不从头播），到医生办公室 env_ng_office 才收 ——
+## 那一镜起换成 Wane（见 WANE_PATH），病房关底医生把爸爸叫走、黑幕落下来，
+## 再亮起来就是另一首了。护士站与办公室共用同一份环境，仍继续 Wane，
+## 一直到第三关 env_ng_rescue_v2 的 music_db=-60 才彻底收掉，改播抢救曲。
 const NG_THEME_MUSIC_PATH := "res://assets/audio/bgm_missdream.wav"
 ## 一周目结局页（宣布死亡那一页）专用：外部 OST Wane。峰均比偏大，转换时
 ## 被峰值上限顶住只推到 RMS -21.7（比其余曲子轻约 4 dB）—— 死讯那一页
 ## 本来就该是最轻的，正好不必再压电平。
+## 二周目「医生办公室 + 护士站」也用这一首（env_ng_office.tres 的 music_path）：
+## 从大夫开口说死讯那一场起，一直响到护士站结束。
 const WANE_PATH := "res://assets/audio/bgm_wane.wav"
 ## 三态菜单（全篇结束）的主题曲 = 结尾关（ng_05_ending / env_ng_ending.tres）
 ## 正在播的《Just a sweet dream》。两边必须指同一条文件：结尾关黑场直接
@@ -82,9 +86,20 @@ const SFX_NAMES: Array[StringName] = [
 	&"open_musicbox", &"note_c", &"note_e", &"note_g", &"note_a",
 	# 二周目第二关：爸爸的叹气（素材是 mp3，见 _load_audio）
 	&"ng_sigh",
+	# 二周目护士站缴费：银行卡推进窗口后机器那一记「嘀」
+	# （外部 CC0 素材，见 tools/convert_card_sfx.py）
+	&"ng_card",
+	# 二周目第三关监护仪：点错旋钮的拒绝音 / 第三次点对的确认音
+	# （外部 CC0 素材，见 tools/convert_monitor_sfx.py）
+	&"ng_error", &"ng_confirm",
+	# 第二轮推车陷阱重推成功：合成素材（正弦双音 G4->C5，见 tools/convert_cart_reward.py）
+	&"ng_reward",
 	# 第一周目做风筝：涂色 / 剪纸 / 上胶 / 收线绷断。原先只在 .tres 里写了 ID、
 	# 表里没注册也没有文件，四步全静默；素材是 Freesound CC0 实录音，见对照表。
 	&"paint", &"snip", &"glue", &"snap",
+	# 二周目第三关判死：从音乐最高音那一记起，心跳一记比一记慢、一记比一记轻，
+	# 到黑屏前自己停掉（外部 CC0 素材，见 tools/convert_heartbeat_sfx.py）
+	&"ng_heartbeat",
 ]
 
 ## 上面那五个不走 assets/audio/sfx_<id>.wav，而是 start/ 里的正式素材。
@@ -127,16 +142,32 @@ const SFX_VOL_DB := {&"glitch": -11.0, &"menu_note": -19.0, &"paper": -11.0,
 	&"ng_label": -25.0, &"ng_drawer": -19.0, &"ng_cart": -20.0,
 	&"ng_syringe": -22.0, &"ng_push": -20.0, &"ng_stamp": -15.0,
 	&"ng_curtain": -19.0,
+	# 判死心跳：素材按「单记峰值归一化到 -1dBFS」生成（整段 RMS 对齐会把
+	# 断续的心跳本身压没，2026-12-01 用户反馈听不见后重做）。配合 stage 判死
+	# 时把曲尾音乐渐弱让位到 -12dB，这里 -4dB 保证第一记贴脸、末记将没没。
+	&"ng_heartbeat": -4.0,
 	# 八音盒关：与旧占位音符 (note_1..5) 同一档，素材本身已在转换时对齐响度
 	&"open_musicbox": -6.0, &"note_c": -7.0, &"note_e": -7.0,
 	&"note_g": -7.0, &"note_a": -7.0,
 	# 二周目第二关：叹气是收尾前最后一声人声，轻，但要比环境声先被听见
 	&"ng_sigh": -14.0,
+	# 刷卡提示音：素材主体只有 0.08 秒（峰值 -9.7dB、RMS -23dB），
+	# 折算成实际主体约 -28dB —— 比同门 ng_snap（呼叫处 -18）抬 3dB，
+	# 因为它是这镜唯一的「钱交上了」的凭据；再响就成 UI 提示音了。
+	&"ng_card": -15.0,
 	# 掰开安瓿瓶的那一记：素材峰值顶着 -4dB（瞬态重、RMS 偏低），
 	# 折算回来要比同门音效高 2dB，才和 ng_lid 一样「脆」
 	&"ng_glass": -17.0,
 	# 第一周目风筝四步（素材已在转换时对齐响度，按 paper / cloth 同档）
-	&"paint": -11.0, &"snip": -11.0, &"glue": -13.0, &"snap": -11.0}
+	&"paint": -11.0, &"snip": -11.0, &"glue": -13.0, &"snap": -11.0,
+	# 第三关监护仪那台机器自己的两记反馈（外部 CC0 素材，见 tools/convert_monitor_sfx.py）
+	# 拒绝音是「两下短哔」，主体只有 0.22 秒，比同门的 ng_snap 还要抬一档才听得见；
+	# 确认音亮在「仪器终于活了」那一下，是全关唯一一次正反馈，给到 -9。
+	# 注意播放点传的是显式 dB（interact_ng_rescue01 的 SFX_DB 低到 -20，套上去等于没声），
+	# 这里只是让这张表保持可信，别拿它当唯一真值。
+	&"ng_error": -11.0, &"ng_confirm": -9.0,
+	# 推车重推成功的奖励音：合成时已压掉高次谐波，本就柔，别再抬太响
+	&"ng_reward": -12.0}
 
 ## 玩家可调音量走三条总线：
 ##   Music   八音盒主旋律
@@ -738,6 +769,17 @@ func play_sfx(id: StringName, db: float = NAN) -> void:
 	p.play()
 
 
+## 停掉指定音效所有正在播的实例。判死回环进黑屏时用它收心跳 ——
+## 心跳本身做成 5.8 秒会自己停，但某轮曲尾偏短时不能让它漏进重来那一轮。
+func stop_sfx(id: StringName) -> void:
+	var stream: AudioStream = _bank.get(id)
+	if stream == null:
+		return
+	for p in _pool:
+		if p.stream == stream and p.playing:
+			p.stop()
+
+
 ## 菜单点击：极轻的一记八音盒单音，只走表层，绝不触碰现实层
 func play_menu_tap() -> void:
 	play_sfx(&"menu_note" if _bank.has(&"menu_note") else &"chime")
@@ -767,6 +809,14 @@ func restore_amb(dur: float = 0.8) -> void:
 
 func set_music_volume(db: float, dur: float = 1.0) -> void:
 	fade_player(_music, db, dur)
+
+
+## 关卡中途把主旋律**真正收掉**（渐弱到 -60 再 stop、播放位置归零）。
+## set_music_volume(-60) 只是把电平按下去，流还在原地无声地往前跑；
+## 抢救关每轮交互做完要的是「阶段之间一点音乐不留」——必须 stop。
+## 内部走 _stop_music()：连副声道里可能驮着的旧曲尾巴一起送走。
+func stop_music(fade: float = 1.2) -> void:
+	_stop_music(fade)
 
 
 ## 只把院子的蝉鸣收掉，八音盒留在原地（策划书 4:25–4:40 的「只留音乐盒」）

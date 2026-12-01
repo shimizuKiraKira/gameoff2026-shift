@@ -112,6 +112,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_index = _read_index()
 	_index_ng = _read_index_ng()
+	# 旧档补账要读两张表与 GameGlobal 的账本，放到帧末做，别拖慢启动
+	_backfill_watched_ledgers.call_deferred()
 	# Autoload 的 _ready 里 root 正在装配子节点，加子节点必须推迟一帧
 	_build_global_layers.call_deferred()
 	if DEBUG_START_LEVEL != "":
@@ -194,8 +196,17 @@ func _load_index(path: String) -> LevelIndex:
 	return load(path) as LevelIndex
 
 
-## 从 `start` 开始往后找第一个「还有没做完的交互」的关卡。
+## 从 `start` 开始往后找第一个「还有没做完的」关卡。
 ## 全做完就返回最后一关 —— 让它正常走结局，而不是凭空跳到一个不存在的地方。
+##
+## 「做完了」对两种关的判据不同：
+##   · 有交互的关 —— interact_order 里每一件都记在账上（completed / completed_ng）
+##   · 纯过场关（interact_order 为空）—— 看「看过」账本（GameGlobal.is_level_watched）
+##
+## 以前这里对过场关一律 `return d`，等于认定「表里第一段过场永远还有事可做」。
+## 于是二周目打完第三关退出、再点「继续游戏」时，续玩点落在办公室 / 护士站上：
+## 它们早看过了，却因为是空交互表被选中，重放一遍之后后面那一关（抢救）已经全做完 ——
+## 整关跳过，直接跳结局。一周目同一处是风筝飞走那段 CG（memory_07_kite_away）。
 func _first_pending_in(idx: LevelIndex, start: LevelData) -> LevelData:
 	if idx == null or start == null:
 		return start
@@ -206,11 +217,62 @@ func _first_pending_in(idx: LevelIndex, start: LevelData) -> LevelData:
 	for k in range(i, all.size()):
 		var d := all[k]
 		if d.interact_order.is_empty():
+			if GameGlobal.is_level_watched(d.level_key, _run_of(d)):
+				continue
 			return d
 		for id in d.interact_order:
-			if not GameGlobal.is_interact_done(id, d.run_kind):
+			if not GameGlobal.is_interact_done(id, _run_of(d)):
 				return d
 	return all[all.size() - 1]
+
+
+## 一份关卡数据属于第几周目。LevelData.run_kind 为 0 的是老数据（一周目那批），
+## 按当前这一局算 —— 和 is_interact_done(id, 0) 走 clampi 得到的 1 是同一个结果。
+func _run_of(d: LevelData, fallback: int = 0) -> int:
+	if d != null and d.run_kind > 0:
+		return clampi(d.run_kind, 1, 2)
+	return clampi(fallback if fallback > 0 else _current_run, 1, 2)
+
+
+## 旧档补账：v0.9 之前的存档没有「看过」账本，纯过场关到底放没放过无从得知。
+##
+## 补账只补**能证明确实看过**的：关卡是按表顺着装的，跳不过去 ——
+## 所以只要第 i 关之后第一段「有交互的关」里已经做过任意一件，
+## 玩家就一定已经穿过第 i 关这段过场，记上。
+## 拿不到这个证据（后面那一段一件都没做）就当没看过，
+## 让「继续游戏」照样从这一段开始放 —— 宁可重放，不能漏看。
+##
+## 没有这一步，修好之后的第一次「继续游戏」还是会从办公室 / 护士站重放一遍，
+## 看起来跟没修一样 —— 而玩家的档就是旧档。
+func _backfill_watched_ledgers() -> void:
+	for run_idx in [1, 2]:
+		var run := int(run_idx)
+		if _index_for(run) == null:
+			continue
+		if GameGlobal.has_watched_ledger(run):
+			continue
+		var all := _index_for(run).level_list()
+		GameGlobal.ensure_watched_ledger(run)
+		for i in range(all.size()):
+			var d := all[i]
+			if not d.interact_order.is_empty():
+				continue
+			if _passed_through(all, i, run):
+				GameGlobal.mark_level_watched(d.level_key, run)
+
+
+## 第 i 关之后第一段「有交互的关」里已经做过任意一件吗 —— 过场关补账的判据。
+## 后面没有交互关了（结局 CG）也返回 true：能走到表尾，说明前面都穿过去了。
+func _passed_through(all: Array[LevelData], i: int, run: int) -> bool:
+	for k in range(i + 1, all.size()):
+		var later := all[k]
+		if later.interact_order.is_empty():
+			continue
+		for id in later.interact_order:
+			if GameGlobal.is_interact_done(id, _run_of(later, run)):
+				return true
+		return false
+	return true
 
 
 ## 某个周目该用哪张表。二周目的表还没建出来时退回到一周目，
@@ -747,6 +809,10 @@ func _on_level_finished(entry: Node = null) -> void:
 	_busy = true
 
 	var finished_key: StringName = _current_data.level_key if _current_data != null else &""
+	# 纯过场关没有交互可记，进度只能落在关卡这一层：演完就记「看过」。
+	# 不记的话「继续游戏」会把它当成还没做、再从头上放一遍（见 _first_pending_in）。
+	if _current_data != null and _current_data.interact_order.is_empty():
+		GameGlobal.mark_level_watched(finished_key, _current_run)
 	level_finished.emit(finished_key)
 	_highlight.detach()
 
@@ -926,7 +992,7 @@ func set_menu_filter(desat: float) -> void:
 	var on := desat > 0.001
 	_filter.visible = on
 	if not on:
-		# 一态（以及「开始陪护」回落）必须是彻底的中性状态：不能只藏起来，
+		# 一态（以及「再次回忆」回落）必须是彻底的中性状态：不能只藏起来，
 		# 参数留在 shader 里，下一周目一开滤镜就会整页黑白。
 		return
 	_filter.set_param(&"desat", clampf(desat, 0.0, 1.0))

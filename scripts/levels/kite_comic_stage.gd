@@ -8,7 +8,7 @@ extends Node2D
 ##   图 2  左格底板（kc_panel，正式美术是一整幅草地背景，523×720 整幅贴满）从右侧
 ##         划进来，格子里是「举着风筝准备放」的拼合图：
 ##         风筝（交互4 的燕子风筝）+ 风筝线（交互3）+ 手 / 线轴（交互3）三件分开给，
-##         由本脚本按坐标拼起来；手背上会间歇闪一下滞留针（交互3），只闪三次
+##         由本脚本按坐标拼起来；手背上会闪一下滞留针（交互3），只闪一次
 ##   图 3  和右边那道白沟当成一整块，一路滑到左边缘就停；**停稳之后**才把天空换成
 ##         镜像过的半张天（half_sky / flip_h），云落到右半 —— 原图方向是反的。
 ##         换天必须等底板盖住左边：半张天的左半是空的，先淡会有一块白扫过天空。
@@ -174,8 +174,8 @@ const SKY_STRING_CORE_W := 2.4
 @export var sky_string_from: Vector2 = Vector2(515.0, 252.0)
 
 @export_group("Needle")
-## 手背滞留针：图 3 停稳之后只闪三次（间隔秒数），每次 needle_hold 秒
-@export var needle_times: PackedFloat32Array = PackedFloat32Array([0.9, 3.6, 6.4])
+## 手背滞留针：图 3 停稳之后**只闪一次**（用户口径），到点开闪、needle_hold 秒走完
+@export var needle_times: PackedFloat32Array = PackedFloat32Array([1.8])
 @export var needle_hold: float = 0.22
 
 @export_group("Sky Kites")
@@ -904,8 +904,10 @@ func _sway(s: Sprite2D, home: Vector2, phase: float) -> void:
 	s.modulate.a = _static_a
 
 
-## 手背那块滞留针：只闪三次（用户口径），每次不到四分之一秒。
+## 手背那块滞留针：图 3 停稳之后**只闪一次**（用户口径），一次不到四分之一秒。
 ## 它衬在举着风筝那只手的手背上 —— 提醒「这只手是在医院里的那只」。
+## 以前按 needle_times 排了三个时间点（0.9 / 3.6 / 6.4）反复闪，玩家反馈太吵：
+## 现在表里只有一个点，闪完就把计时器收掉（置 -1），后面不会再冒出来。
 func _apply_needle(delta: float) -> void:
 	if _needle == null:
 		return
@@ -920,6 +922,12 @@ func _apply_needle(delta: float) -> void:
 			a = sin(PI * local / needle_hold)
 			break
 	_needle.modulate.a = a * (1.0 - _art_swap)
+	# 最后一个点闪完就停表：不留一个一直往上加的计数，重进 / 读档由 _reset_look 重新起算
+	if needle_times.size() > 0:
+		var last: float = needle_times[needle_times.size() - 1]
+		if _needle_clock > last + needle_hold:
+			_needle_clock = -1.0
+			_needle.modulate.a = 0.0
 
 
 ## 三张词卡只在图 3 那一拍出现。用一层父节点收，不碰 Wind 自己的

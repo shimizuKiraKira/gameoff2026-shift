@@ -80,9 +80,18 @@ func _ready() -> void:
 	_expect(not bool(craft.call("_hit_test", local_item)), "台词还没收掉就能拿起材料")
 	await _shot("desk_01_os")
 
-	# ①b 清单 2.1：交互开始前新增父子四句，点四次才轮到原来的第一步 OS
-	for i in range(4):
+	# ①b 清单 2.1：交互开始前的父子开场；按 data.intro_lines 实际条数点完
+	#（2026-12-01：数据里已扩到 8 句，探针以前写死 4 次会卡在「父子四句没播完」）
+	var intro_data: InteractData = craft.get("data") as InteractData
+	var intro_count: int = intro_data.intro_lines.size() if intro_data != null else 4
+	for i in range(intro_count):
 		await _wait(0.35)
+		# 2026-12-01：父子共用同一只白框，靠字色分人 —— 糖糖原墨色、爸爸深棕
+		if i == 1:
+			_expect(not bool(panel.get("_brown_speaker")), "糖糖的开场台词不该走深棕字")
+		elif i == 3:
+			_expect(bool(panel.get("_brown_speaker")), "爸爸的开场台词没有走深棕字")
+			await _shot("desk_01b_papa")
 		panel.call("reveal_all")   # 第一下只补全，第二下才推进；这里替玩家补全
 		await _wait(0.26)          # DialogueGate 有 220ms 点击冷却
 		_click(Vector2(640, 300))
@@ -90,19 +99,12 @@ func _ready() -> void:
 	if not await _wait_until(func() -> bool: return bool(craft.get("_intro_finished")), TIMEOUT):
 		_fail_and_quit("2.1 父子四句没有播完")
 		return
-	if not await _wait_until(func() -> bool: return bool(craft.get("_gated")), TIMEOUT):
-		_fail_and_quit("父子四句之后没有接第一步 OS")
-		return
-	await _wait(0.45)   # 等 DialogueGate 的段间静默过去，否则这一下会被吞
-
-	# ② 点掉台词：气泡收干净，才把这一手交给玩家
-	#    这里故意不按 _dismiss 那样等 0.5 秒缓冲：玩家点掉就立刻拖错一件，
-	#    miss 台词会正面撞上上一句 dismiss() 的 0.42 秒淡出 ——
-	#    2026-11-08 的「底部提示框透明度过低、看不清词」就出在这个中间态。
-	_click(Vector2(640, 300))
-	if not await _wait_until(func() -> bool: return not bool(craft.get("_gated")), 6.0):
-		_fail_and_quit("第一句 OS 点不掉")
-		return
+	# 2026-12-01：第一步那句「今天学校教我们做风筝……」已删，
+	# mem06_craft.tres 的 step_lines[0] = null，_run_os(0) 直接放行 ——
+	# 父子四句播完之后不再有 OS，材料立刻可拖。
+	await _wait(0.45)
+	_expect(not bool(craft.get("_gated")), "第一步 OS 已删，门控却还锁着")
+	_expect(not bool(panel.call("is_showing")), "第一步 OS 已删，底部对话框却还有字")
 	var wrong := _wrong_index(craft)
 	print("[desk] 拖错 i=", wrong, " step=", craft.get("_step"),
 			" pos=", (items[wrong] as Sprite2D).global_position if wrong >= 0 else "n/a")

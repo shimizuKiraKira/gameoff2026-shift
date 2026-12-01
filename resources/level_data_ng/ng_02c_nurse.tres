@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/level_data.gd" id="1_lv"]
+[ext_resource type="Resource" path="res://resources/environments_ng/env_ng_office.tres" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/levels_ng/ng_level_02c_nurse.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_lv")
+level_key = &"ng_02c_nurse"
+title = "The Nurses' Station"
+scene = ExtResource("3_scene")
+interact_order = Array[StringName]([])
+environment = ExtResource("2_env")
+run_kind = 2
+frame_style = 7
+fade_out_black = true
+fade_in_black = true
+intro_ready_delay = 0.0
+
+; R2.8 的第二个场景：护士站缴费（策划表 99–106 行）。
+; 没有交互表 —— 拖卡是 Stage 自己实现的（CutsceneEntry），不进存档进度。
+; 环境沿用办公室那份：同一首 MissDream、同一档 -12dB，切关不换曲。

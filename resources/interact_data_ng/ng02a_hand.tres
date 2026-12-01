@@ -9,21 +9,18 @@ script = ExtResource("3_l")
 text = "You've had so many needles... and you've always been so scared of them..."
 hold = 3.4
 big = false
-delay_before = 0.9
 
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("3_l")
 text = "Does it hurt? You're so brave... you know that?"
 hold = 3.2
 big = false
-delay_before = 2.4
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("3_l")
 text = "So keep fighting, baby... please don't give up..."
 hold = 3.4
 big = false
-delay_before = 2.4
 
 [sub_resource type="Resource" id="S0"]
 script = ExtResource("2_s")

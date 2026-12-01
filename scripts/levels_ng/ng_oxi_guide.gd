@@ -1,14 +1,16 @@
 class_name NgOxiGuide
 extends Node2D
-## 二周目第一关 R1.6 血氧夹的引导：手指上一枚红色虚线圆 + 一颗红色圆点。
+## 二周目第一关 R1.6 血氧夹的引导：手指上一枚虚线圆 + 一颗圆点。
 ##
-## 为什么单独挂一层：全局 GlobalFilter 是 CanvasLayer 10，病房环境
-## `env_ng_ward.tres` 的 `desat = 1.0`（整关黑白）。世界层里画什么红都会被
-## 抽成灰圈 —— 本节点挂在 Overlay（CanvasLayer 12）里，正好压在滤镜之上，
-## 和台词气泡同一层。
+## 2026-12-01 起：本节点从 Overlay（CanvasLayer 12）挪进世界层
+## `Acts/Arm`，z_index=25 —— 夹在画稿手（z=0）之上、血氧夹本体
+## （Interacts/Oximeter，z=30）之下。这样血氧夹拖到指尖时能**遮住**
+## 提示圈；同时本层在 GlobalFilter（CanvasLayer 10，病房环境
+## `env_ng_ward.tres` 的 `desat = 1.0`）之下，两张红色素材会被自动
+## 抽成灰阶，整屏保持黑白。
 ##
-## 2026-11-08 起改用用户提供的两张手绘素材（`n_office_stage2/交互一/`）：
-## `red_circle.png` = 红色虚线圆，`red_light.png` = 白心红点；原来的代码画
+## 素材仍是用户提供的两张手绘图（`n_office_stage2/交互一/`）：
+## `red_circle.png` = 虚线圆，`red_light.png` = 白心圆点。原代码画的
 ## 光点和那一支短箭头都删了 —— 这一屏只剩「圈 + 点」两种提示元素。
 ##
 ## 圆心必须钉在指尖上：两张素材是同一块 166×175 的画布、内容同心
@@ -19,17 +21,18 @@ extends Node2D
 ##
 ## 显隐：解锁且未落位时才显示。夹子一落位就收掉提示，圈和点只是
 ## 「往哪儿拖」，再叠在夹好的手指上看不清落位。solved 要等收尾那句
-## 台词念完才置上，所以同时看 _step_i，别让红圈多留三秒。
-## 本节点排在 Bubble 之后：R1.6 那句台词气泡铺在 y≈214 以下，圈压得住它。
+## 台词念完才置上，所以同时看 _step_i，别让圈多留三秒。
+## 本节点 z=25 压在画稿之上、夹子之下：R1.6 那句台词气泡在 Overlay
+## （layer 12），仍然压得住它。
 
 ## 两张素材的内容锚点：以这个画布内坐标对齐指尖
 const ART_CENTER := Vector2(80.0, 88.0)
 ## 素材整体缩放。用户看过实机后要求「缩小一倍」——圈径 119→59.5，
-## 红点 34→17，比旧版代码圈（r35）略小一圈，落在指尖上不抢戏。
+## 圆点 34→17，比旧版代码圈（r35）略小一圈，落在指尖上不抢戏。
 const ART_SCALE := 0.5
 ## 圈/点的圆心相对 Finger 的偏移。`Targets/Finger` (807,209) 是**画稿夹子
 ## 的中心**（= 血氧夹落位判定点，动了会和底图上画好的夹子错位）；但缩小
-## 后红点太小，玩家看的是「点在不在指尖上」，而画稿的视觉指尖在锚点
+## 后圆点太小，玩家看的是「点在不在指尖上」，而画稿的视觉指尖在锚点
 ## 右下约 29px 处（网格图量得肉垫 ≈ (831,225)）。所以只挪提示，不挪锚。
 const RING_OFFSET := Vector2(24.0, 16.0)
 const RING_ALPHA := 0.90
@@ -37,20 +40,29 @@ const RING_ALPHA := 0.90
 const TEX_RING := preload("res://assets/art/n_office_stage2/交互一/red_circle.png")
 const TEX_DOT := preload("res://assets/art/n_office_stage2/交互一/red_light.png")
 
-@onready var _arm: Node2D = $"../../Acts/Arm"
-@onready var _finger: Node2D = $"../../Acts/Arm/Targets/Finger"
-@onready var _oxi: Node = $"../../Acts/Arm/Interacts/Oximeter"
+var _finger: Node2D
+var _oxi: Node
+
+
+## 惰性解析兄弟节点（都在父节点 Acts/Arm 之下）。不赶在 ready 一次解析，
+## 挂载首帧没拿到就下一帧再试，稳。
+func _ensure_refs() -> bool:
+	if _finger == null:
+		_finger = get_node_or_null("../Targets/Finger") as Node2D
+	if _oxi == null:
+		_oxi = get_node_or_null("../Interacts/Oximeter") as Node
+	return _finger != null and _oxi != null
 
 
 func _process(_delta: float) -> void:
+	if not _ensure_refs():
+		return
 	# 解锁 / 换幕 / 做完都是运行时才变的状态，逐帧重画最省心
 	queue_redraw()
 
 
 func _draw() -> void:
-	if _arm == null or _finger == null or _oxi == null:
-		return
-	if not _arm.visible:
+	if _finger == null or _oxi == null:
 		return
 	if not bool(_oxi.get("unlocked")) or bool(_oxi.get("solved")):
 		return
@@ -64,7 +76,7 @@ func _draw() -> void:
 	draw_texture_rect(TEX_RING, ring_rect, false,
 			Color(1.0, 1.0, 1.0, RING_ALPHA))
 
-	# 指尖上的红点：同一块画布、同心，只让透明度慢慢呼吸
+	# 指尖上的圆点：同一块画布、同心，只让透明度慢慢呼吸
 	var k := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.004)
 	draw_texture_rect(TEX_DOT, ring_rect, false,
 			Color(1.0, 1.0, 1.0, 0.72 + 0.28 * k))

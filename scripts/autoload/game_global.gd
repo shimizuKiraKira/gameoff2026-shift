@@ -34,6 +34,8 @@ const SLOT_VERSION := 1
 ##   "next_run": 1,            # 下次「入梦」进第几周目（1 → 2 → 1 → 2 ……）
 ##   "completed":    { "mem01_basket": true, ... },   # 一周目本轮的进度
 ##   "completed_ng": { "ng01_musicbox": true, ... },   # 二周目本轮的进度
+##   "watched":      { "memory_07_kite_away": true },  # 一周目看过的纯过场关
+##   "watched_ng":   { "ng_02b_office": true },        # 二周目看过的纯过场关
 ## }
 var _data: Dictionary = {}
 
@@ -83,12 +85,14 @@ func has_cleared_any() -> bool:
 	return has_cleared(1) or has_cleared(2)
 
 
-## 新游戏：只清「这次要玩的那一周目」的交互进度，另一段梦的账不动。
+## 新游戏：只清「这次要玩的那一周目」的进度（交互标记 + 过场「看过」账本），
+## 另一段梦的账不动。
 ## cleared_run_* 是永久标记，绝不在这里清除 ——
 ## 否则玩家点一次新游戏，另一段梦就永远回不去了。
 func begin_new_dream() -> void:
 	var run := planned_run()
 	_data[_completed_key(run)] = {}
+	_data[_watched_key(run)] = {}
 	save_game()
 	progress_changed.emit()
 
@@ -102,7 +106,7 @@ func finish_run(run: int = 1) -> void:
 	progress_changed.emit()
 
 
-## 「开始陪护」（三态入口）收尾用：自动进度整体拨回「从未玩过」。
+## 「再次回忆」（三态入口）收尾用：自动进度整体拨回「从未玩过」。
 ##
 ## 这是**唯一**允许抹掉 cleared_run_* 的运行时入口 —— 只有这里代表
 ## 「从头再陪一遍」：通关标记、两本周目账、next_run 全部归零，
@@ -145,6 +149,59 @@ func completed_count(run: int = 1) -> int:
 	return (_data.get(_completed_key(run), {}) as Dictionary).size()
 
 
+# ---------------------------------------------------------------- 过场关「看过」账本
+#
+# 纯过场关（LevelData.interact_order 为空：办公室 / 护士站 / 风筝飞走 / 结局 CG）
+# 身上没有 interact_id 可记，进度只能记在**关卡**这一层。
+#
+# 不记的后果不是「少记一笔」，而是「继续游戏」根本分不清这一段放过没放过：
+# 它只认交互账，于是把表里第一段过场当成「还有事可做」的关 ——
+# 二周目打完第三关退出再进，就从办公室 / 护士站重新放一遍，
+# 而这两段后面那一关（抢救）已经全做完，一放完就整关跳过，直接跳结局。
+# 判定见 LevelDirector._first_pending_in()，写入见 _on_level_finished()。
+#
+# 与 completed 一样按周目分两本：一周目看过的过场不该让二周目跳过同一段。
+
+func _watched_key(run: int) -> String:
+	return "watched" if clampi(run, 1, 2) == 1 else "watched_ng"
+
+
+func mark_level_watched(level_key: StringName, run: int = 1) -> void:
+	var id := String(level_key)
+	if id.is_empty():
+		return
+	var key := _watched_key(run)
+	var done: Dictionary = _data.get(key, {})
+	if done.get(id, false):
+		return
+	done[id] = true
+	_data[key] = done
+	save_game()
+	progress_changed.emit()
+
+
+func is_level_watched(level_key: StringName, run: int = 1) -> bool:
+	var done: Dictionary = _data.get(_watched_key(run), {})
+	return bool(done.get(String(level_key), false))
+
+
+## 这份存档里有没有这一周目的「看过」账本。
+## 只有旧档（写档时这两个键还不存在）才返回 false ——
+## LevelDirector 靠它决定要不要给旧档补账（_backfill_watched_ledgers）。
+func has_watched_ledger(run: int = 1) -> bool:
+	return _data.has(_watched_key(run))
+
+
+## 建一本空的「看过」账本（旧档补账用；已经有了就什么都不做）。
+## 补完即落盘，下次启动不必再补一遍。
+func ensure_watched_ledger(run: int = 1) -> void:
+	var key := _watched_key(run)
+	if _data.has(key):
+		return
+	_data[key] = {}
+	save_game()
+
+
 # ---------------------------------------------------------------- 存档 IO
 
 func load_save() -> void:
@@ -163,6 +220,12 @@ func load_save() -> void:
 		for key in _default_data().keys():
 			if d.has(key):
 				_data[key] = d[key]
+		# 旧档（写档时还没有这两个键）没有「看过」账本。把默认值里那两本空账撤掉，
+		# 让 has_watched_ledger() 如实回答 false —— 补账由 LevelDirector 做，
+		# 这里不能默默给一本空账，否则「这档到底记没记过」就永远分不清了。
+		for key in ["watched", "watched_ng"]:
+			if not d.has(key):
+				_data.erase(key)
 		_migrate_old_run_keys(d)
 	_data["version"] = SAVE_VERSION
 
@@ -237,6 +300,8 @@ func snapshot_core() -> Dictionary:
 		"next_run": clampi(int(_data.get("next_run", 1)), 1, 2),
 		"completed": (_data.get("completed", {}) as Dictionary).duplicate(true),
 		"completed_ng": (_data.get("completed_ng", {}) as Dictionary).duplicate(true),
+		"watched": (_data.get("watched", {}) as Dictionary).duplicate(true),
+		"watched_ng": (_data.get("watched_ng", {}) as Dictionary).duplicate(true),
 	}
 
 
@@ -252,6 +317,17 @@ func apply_snapshot(snapshot: Dictionary) -> void:
 	var completed_ng: Variant = snapshot.get("completed_ng", {})
 	if completed_ng is Dictionary:
 		_data["completed_ng"] = (completed_ng as Dictionary).duplicate(true)
+	# 过场关的「看过」账本跟着一起回写：读回一份更早的档，
+	# 那之后看过的过场就不该再被当成已经放过（否则续玩会跳过一整段剧情）。
+	# 旧存档位里没有这两个键（那时还没有这本账）—— 那就留着当前的，别拿空账盖掉。
+	if snapshot.has("watched"):
+		var watched: Variant = snapshot.get("watched", {})
+		if watched is Dictionary:
+			_data["watched"] = (watched as Dictionary).duplicate(true)
+	if snapshot.has("watched_ng"):
+		var watched_ng: Variant = snapshot.get("watched_ng", {})
+		if watched_ng is Dictionary:
+			_data["watched_ng"] = (watched_ng as Dictionary).duplicate(true)
 
 	_data["cleared_run_1"] = has_cleared(1) or bool(snapshot.get("cleared_run_1", false))
 	_data["cleared_run_2"] = has_cleared(2) or bool(snapshot.get("cleared_run_2", false))
@@ -360,4 +436,6 @@ func _default_data() -> Dictionary:
 		"next_run": 1,
 		"completed": {},
 		"completed_ng": {},
+		"watched": {},
+		"watched_ng": {},
 	}

@@ -33,6 +33,16 @@ const ART_BOX_TEX_PATH := "res://assets/art/ui_dialogue_box.png"
 const INK := Color(0.32, 0.28, 0.24, 0.90)
 const PAPER := Color(1.0, 0.995, 0.97, 0.96)
 
+## 说话人 → 字色（2026-12-01）：书桌关开场爸爸和糖糖共用同一只白框，
+## 光看框分不清谁在说 —— 爸爸的话改用**深棕字**，糖糖与旁白保持原墨色。
+## 框不分人：仍是同一张贴图 / 同一只手绘气泡，只在 _place_text() 里换字色。
+## 键 = DialogueLine.speaker（英语 key，与 .tres 里填的一致）。
+const BROWN_SPEAKERS: Array[StringName] = [&"Papa"]
+## 深棕 #543826：取自相框墨色与木色之间的一档，和 INK 有明显色差但不脏
+const BROWN_INK := Color(0.33, 0.22, 0.15, 1.0)
+## 白纸上的深棕字仍用一层纸色柔光托住笔画，和原墨字同一档
+const PAPER_GLOW := Color(1.0, 0.995, 0.96, 0.85)
+
 ## 说话人 → 立绘。没有登记的人只出气泡、不留空框。
 ## 奶奶的立绘（ui_nana_face.png）已按第一大关的美术替换要求删除，
 ## 所以这一格现在是空的 —— 外婆那三段收尾台词照常念，只是不再配有头像。
@@ -48,6 +58,9 @@ var art_box: bool = false
 var _portrait: Texture2D = null
 var _box_tex: Texture2D = null
 var _key: String = ""
+## 这一句是不是「深棕字名单」里的人在说（目前只有爸爸）。say() 每句重算，
+## _place_text() 按它换字色。
+var _brown_speaker: bool = false
 var _tw: Tween = null
 ## present() 之后就算「说完了」——底部这一版不做逐字，玩家不用点补全
 var _complete: bool = true
@@ -79,6 +92,7 @@ func say(text: String, speaker: String = "", dur: float = 0.24) -> void:
 	if text.strip_edges().is_empty():
 		return
 	_portrait = _portrait_for(speaker)
+	_brown_speaker = BROWN_SPEAKERS.has(StringName(speaker))
 	_key = text
 	_complete = true
 	visible = true
@@ -109,7 +123,8 @@ func _place_text() -> void:
 		return
 	# 贴图底框那套字色/柔光是开局调过的，切到别的关卡要还原，免得带到下一关
 	if not art_box:
-		text_label.add_theme_color_override("font_color", INK)
+		var ink: Color = BROWN_INK if _brown_speaker else INK
+		text_label.add_theme_color_override("font_color", ink)
 		text_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 		text_label.add_theme_constant_override("shadow_outline_size", 0)
 	if art_box:
@@ -119,10 +134,12 @@ func _place_text() -> void:
 		text_label.offset_right = ART_BOX_TEXT.end.x
 		text_label.offset_bottom = ART_BOX_TEXT.end.y
 		text_label.add_theme_font_size_override("font_size", 27)
+		# 同一只白框按人换字色：爸爸深棕 #543826，糖糖 / 旁白仍是原墨色。
 		# 纸面提到 97% 之后不再需要 3px 那么厚的纸色柔光（那会把笔画吃细），
-		# 2px 足够把字从手绘边线上托起来；墨色再压深一点。
-		text_label.add_theme_color_override("font_color", Color(0.17, 0.13, 0.10, 1.0))
-		text_label.add_theme_color_override("font_shadow_color", Color(1.0, 0.995, 0.96, 0.85))
+		# 2px 足够把字从手绘边线上托起来。
+		var art_ink: Color = BROWN_INK if _brown_speaker else Color(0.17, 0.13, 0.10, 1.0)
+		text_label.add_theme_color_override("font_color", art_ink)
+		text_label.add_theme_color_override("font_shadow_color", PAPER_GLOW)
 		text_label.add_theme_constant_override("shadow_offset_x", 0)
 		text_label.add_theme_constant_override("shadow_offset_y", 0)
 		text_label.add_theme_constant_override("shadow_outline_size", 2)
@@ -204,6 +221,7 @@ func _draw() -> void:
 		# 压在底下的切割垫蓝格会从框里透出来，格线正好穿在字上（看不清词）。
 		# 叠 3 遍 → 1-(0.314)^3 ≈ 97%，和现画气泡的 PAPER(0.96) 同一档，
 		# 手绘边线原样保留，只是纸面实了。
+		# 框不分人：爸爸和糖糖共用这一只白框，谁在说只看字色（见 _place_text）。
 		for i in 3:
 			draw_texture_rect(_box_tex, ART_BOX, false)
 		return

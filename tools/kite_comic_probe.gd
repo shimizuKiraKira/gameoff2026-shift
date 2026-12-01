@@ -25,7 +25,7 @@ const DIVIDER_OFFSET := 468.0
 ## 左竖笔相对底板左边界的偏移 = 纸白格左边界 5 − 笔心偏移 53（镜像右边那道的压边量）
 const LEFT_EDGE_OFFSET := -48.0
 ## 线轴轴心（Interact_Reel 的位置，也是美术那只红线轴的中心）
-const REEL_CENTER := Vector2(185, 570)
+const REEL_CENTER := Vector2(185, 580)
 
 var _shots: bool = false
 var _fail: int = 0
@@ -323,13 +323,11 @@ func _ready() -> void:
 	var bubble_layer: CanvasLayer = _entry.get_node_or_null("BubbleLayer") as CanvasLayer
 	_expect(bubble_layer != null and bubble_layer.layer > 6,
 			"对话气泡没压在分格白沟之上（会被中间分割覆盖）")
-	# 题干气泡与词卡都是逐帧淡入的，等它们站定再拍。
 	# 先把鼠标挪出卡片区，常态截图里三张卡才都是原色原大小
 	if _shots:
 		Input.warp_mouse(Vector2(640, 700))
-	await _wait(1.5)
-	await _shot("kite_03_choose")
-	# 滞留针：图 3 停稳之后手背上要闪（只闪几次，且必须真的闪起来过）
+	# 滞留针：图 3 停稳之后手背上只闪**一次**（用户口径），且必须真的闪起来过。
+	# 等待起点要早于那一下（needle_times 首点 1.8s），所以先盯着看，截完针再拍常态图。
 	if not await _wait_until(func() -> bool:
 			return float(_stage.call("needle_alpha")) > 0.4, 4.0):
 		_fail_and_quit("手背上的滞留针一次都没闪")
@@ -339,6 +337,14 @@ func _ready() -> void:
 			return float(_stage.call("needle_alpha")) < 0.05, 2.0):
 		_fail_and_quit("滞留针闪上去之后没收掉（会一直挂着）")
 		return
+	# 收掉之后再看一段：旧版第二下在 3.6s、第三下在 6.4s，这里再亮就是又闪回去了
+	if await _wait_until(func() -> bool:
+			return float(_stage.call("needle_alpha")) > 0.05, 2.6):
+		_fail_and_quit("滞留针收掉之后又亮了第二次（这里只该闪一次）")
+		return
+	# 题干气泡与词卡都是逐帧淡入的，等它们站定再拍常态图
+	await _wait(1.0)
+	await _shot("kite_03_choose")
 	# 悬停「蓝的」：只放大 + 卡面提亮，描边仍是灰的（不能冒出红框）
 	if _shots:
 		Input.warp_mouse(Vector2(1120, 548))

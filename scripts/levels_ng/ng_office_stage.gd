@@ -40,10 +40,13 @@ const BOX_TOPRIGHT := Rect2(672.0, 98.0, 440.0, 202.0)
 const BOX_RIGHT := Rect2(726.0, 214.0, 500.0, 224.0)
 ## R1.6 开场那句「您帮我扶着她的手哈。」专用的框：比 BOX_RIGHT 低 102px。
 ## 食指指尖在 (817,218)，BOX_RIGHT 的顶边 214 会把指尖、红圈下半和夹上去的
-## 血氧夹整段盖住（气泡内部 z_index=60，世界层和 OxiGuide 都压不过它）。
+## 血氧夹整段盖住（气泡内部 z_index=60，世界层（含 OxiGuide）都压不过它）。
 ## 只挪这一句，后面握手格等台词仍用 BOX_RIGHT。
 const BOX_OXI := Rect2(726.0, 316.0, 500.0, 200.0)
-const BOX_BED := Rect2(672.0, 92.0, 492.0, 228.0)
+## 被子格那句「别着凉了，盖好……」的框（用户 12-01 指定放到**底部被子**上）：
+## 从原来的右上 (y=92) 整体下移到 y=440 —— 灰被区域大约在 y 360–700，
+## 框 492×228 落在 440–668，底边离屏幕下沿留 52px，x 与宽度不变。
+const BOX_BED := Rect2(672.0, 440.0, 492.0, 228.0)
 ## 关底气泡列：黑框加宽到 1100（x 90..1190，水平居中），四条从 y=52 排到 688，
 ## 上下铺满画框内沿。放大不走贴图缩放 —— NgBubble 用 NinePatchRect 只拉中间的
 ## 纯黑，两端的涂抹边保持原样，拉到这么宽也不会变成规整的直条。
@@ -424,6 +427,23 @@ func _black_to(a: float, dur: float) -> void:
 #   3. 奶奶说「你不用害怕，奶奶在」
 #   4. 黑屏切进呼吸机 / 被子格
 # 旧版「点一下 → 换回举手图 + 袖臂从下缘升起」整段已按用户要求删掉。
+#
+# 12-01 用户节奏调整：换「手放下」这张底图的整段原本 0.45 停顿 + 0.3 淡出 +
+# 0.45 淡入 ≈ 1.2s，中间还有 0.75s 是「举手图已经淡掉、新图还没站住」的半空画面，
+# 观感很拖。现在底图**整幅硬切**进来（见 HAND_DOWN_HOLD 下方注释），
+# 站住之后**固定等 2 秒**再让奶奶那两层浮现。
+
+## 「夹子戴好」那一格只留一口气，够眼睛确认夹子夹上了就走
+const HAND_DOWN_HOLD := 0.15
+## 底图交接不再做淡出 / 淡入（用户 12-01 晚指定）：手放下这一层要**跟背景同一帧**
+## 进来，不许缓慢进入。原来的 0.08 淡出 + 0.20 淡入合起来 0.28 秒，这段里整张
+## 横幅（床面、条纹手臂、糖糖的手、垂下来的导线）都是半透明的，背后只剩 Bg
+## 那面墙和插座 —— 读起来就是「床先没了、手再慢慢显出来」。
+## 现在停顿到点后直接换 texture，换图只发生在这一帧，手和背景一起立住。
+
+## 底图完全站住之后等多久才让奶奶俯身的图层（衣袖 + 手）开始浮现。
+## 用户 12-01 指定 2 秒：原来是 0.7s，两拍贴在一起、奶奶像抢戏。
+const NANA_DELAY := 2.0
 
 ## 夹子落到指尖：本体藏掉，底图换成「同一只手 + 已经戴好夹子」的那张。
 ##
@@ -464,7 +484,7 @@ func _after_oximeter() -> void:
 	if _busy:
 		return
 	_busy = true
-	# 上一件（血氧夹 + 指头光点 + 气泡）当场收掉，别等横幅淡完才消失。
+	# 上一件（血氧夹 + 指头光点 + 气泡）当场收掉，别等换图那一下才消失。
 	# 夹子本体已经在上一步换成「画在手上」的底图了，这里只做兜底。
 	_set_beeping(false)
 	_arm_banner.texture = TEX_ARM_WITH_OXI
@@ -472,18 +492,18 @@ func _after_oximeter() -> void:
 	_oximeter.hide_now()
 	_tip.visible = false
 	_bubble.clear_now()
-	# 让「夹子戴好」这一格停一下再走：不然换图后立刻开始淡出，
-	# 玩家只会看到夹子闪一下。0.45s 够读完，不会拖慢转场。
-	await _wait(0.45)
-	var tw := create_tween()
-	tw.tween_property(_arm_banner, "modulate:a", 0.0, 0.3)
-	await tw.finished
+	# 让「夹子戴好」这一格停一下再走：不然换图后立刻切走，
+	# 玩家只会看到夹子闪一下。12-01 收到 0.15s —— 只要一眼能确认夹子夹上了。
+	await _wait(HAND_DOWN_HOLD)
+	# 整幅硬切（用户 12-01 晚）：手放下这一层跟背景同一帧进来，不做淡入。
+	# 停顿到点后直接换 texture —— 不先把自己淡到 0 再淡回来，中间没有
+	# 「只剩背景、手还没到」的空档。modulate 兜底写回 1.0，防止中途读档
+	# 或上一轮演出把 a 留在半透明上。
 	_arm_banner.texture = _hand_down_tex()
-	var tw2 := create_tween()
-	tw2.tween_property(_arm_banner, "modulate:a", 1.0, 0.45)
-	await tw2.finished
-	# 奶奶俯身：先衣袖后手，两张画稿先后浮现（间隔 0.35s，各淡 0.7s）
-	await _wait(0.7)
+	_arm_banner.modulate.a = 1.0
+	# 底图站住 → 空 2 秒（用户 12-01 指定）→ 奶奶俯身：先衣袖后手，
+	# 两张画稿先后浮现（间隔 0.35s，各淡 0.7s）
+	await _wait(NANA_DELAY)
 	_nana_cloth.visible = true
 	_nana_arm.visible = true
 	var app := create_tween()
@@ -500,7 +520,8 @@ func _hold_lines_then_slide() -> void:
 	if _ended:
 		return
 	_bubble.set_box(BOX_RIGHT)
-	_bubble.set_comic()
+	# 用户 12-01 指定：这句换成 IMG_2661 手绘方框（尾巴在左上，指向奶奶）
+	_bubble.set_gran()
 	_bubble.set_font_size(24)
 	var lines: Array = [_line(L_HOLD, "Grandma", 3.2)]
 	await LevelDirector.play_lines(lines)

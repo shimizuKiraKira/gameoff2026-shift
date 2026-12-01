@@ -19,7 +19,7 @@ const TEXT_FIELDS: Array[String] = [
 	"cry_text", "intro_text",
 	## 对话框名牌上的说话人（DialogueLine.speaker）
 	"speaker", "miss_speaker",
-	"title", "subtitle", "label", "label_second_run", "miss_text", "preview_hint",
+	"title", "subtitle", "label", "label_second_run", "label_third_run", "miss_text", "preview_hint",
 	"template_head", "template_tail",
 	## 二周目第三关起：卡片上那颗按钮的字（「妈妈在」「别让她受苦了」）
 	"action_label",

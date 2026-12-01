@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_d")
 interact_id = &"ng03v2_rescue_1"
-title = "The First Rescue"
+title = "Rescue"
 steps = Array[Resource]([])
 rescue_seconds = 13.14
 settle = 0.0

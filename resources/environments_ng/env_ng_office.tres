@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnvironmentState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/environment_state.gd" id="1_env"]
+
+[resource]
+script = ExtResource("1_env")
+blur = 0.0
+white = 0.0
+desat = 0.0
+vignette = 0.0
+grain = 0.02
+narration_ink = 1.0
+focus_duration = 0.0
+music_db = -15.0
+cicada_db = -60.0
+monitor_db = -60.0
+fade = 1.2
+music_path = "res://assets/audio/bgm_wane.wav"
+amb_path = ""
+amb_db = -60.0
+
+; 这一镜是「一整页漫画」：纸白 + 墨黑框，不许加暗角、不许冷白。
+; grain 0.02 跟全篇纸颗粒同档，让黑框和纸面不是死平的数字色块。
+; 音乐从这一镜起换成 Wane（二周目开头那首、一周目「宣布家属死亡」那一页的曲子）：
+; 病房关底医生把爸爸叫走、黑幕落下来，再亮起来时只剩这一首 —— 死讯是从这一场
+; 开始说的，所以主题曲也从这里换，不再沿用病房的 MissDream。
+; 电平 -15 是 Wane 的「常规档」：素材本身比其余曲子轻约 4 dB，-15 不再另压，
+; 听感落在 MissDream -12 dB 再低一档的位置，正好压在台词底下。
+; 办公室与护士站共用这一份环境 → 同一条流，apply_environment 见到同一个流会
+; 早退，于是从办公室一路连到护士站结束都不换曲、不从头播；第三关
+; env_ng_rescue_v2 的 music_db=-60 才把它收掉，改播抢救曲。
+; 换场在黑幕里完成：_use_music() 会把 MissDream 硬切掉、Wane 从第一个音起，
+; 再按 1.2s 淡进来 —— 所以不要给这一镜配「音乐淡入更慢」的期望，那一层在黑幕上。

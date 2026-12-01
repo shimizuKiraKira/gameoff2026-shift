@@ -15,7 +15,8 @@ extends Node2D
 ##           把糖罐拖到柜面上 → 两句（新对话框（无勾））
 ##   Final   R2.8  新边框：左爸爸扶床栏杆、右天空（云 + 最上层柜门）
 ##           爸爸三句（IMG_2736，左上）→ 护士两句（IMG_2736，上下左右颠倒）
-##           → 左手向右上抽走（边走边淡）→ 叹气 + 脚步声 → 关门 → 黑屏
+##           → 左手向右上抽走（边走边淡）→ 叹气 → 医生叫住他 → 脚步 → 关门 → 黑屏
+##           医生那句之后交给 ng_02b_office（医生办公室）接着演。
 ##
 ## 台词一个字都不写在这里：全部是 DialogueLine 的英文 key，
 ## 由 Loc 从 resources/localization/strings.json 取（中英各一列，
@@ -29,6 +30,9 @@ const L_R2_8_B := "Can you still hear Daddy talking to you..."
 const L_R2_8_C := "Daddy still wants to see you grow up..."
 const L_R2_8_N1 := "Sorry to cut in, but visiting hours are over..."
 const L_R2_8_N2 := "Let her rest a little longer."
+## 策划表 82 行：护士说完探视时间到了，医生在门口叫住爸爸。
+## 这一句之后画面才黑下去、进 ng_02b_office（医生办公室）。
+const L_R2_8_DOC := "Do you have a minute? There's something I need to talk to you about."
 
 # ---------------------------------------------------------------- 画格几何
 #
@@ -69,6 +73,9 @@ const BOX_DAD_FINAL := Rect2(60.0, 58.0, 452.0, 208.0)
 ## R2.8 护士：IMG_2736（409×188=2.18）旋转 180°，面积与旧有勾框（462×263）相当：
 ## 516/237 = 2.177，中心 (318, 210.5) 与旧框 (309, 205.5) 基本重合
 const BOX_NURSE_FINAL := Rect2(60.0, 92.0, 516.0, 237.0)
+## R2.8 医生（策划表 82 行）：同一个 IMG_2736，不翻转，摆在左格下半 ——
+## 爸爸的手已经收走，那块空出来了；比例 470/216 = 2.176 与原素材一致
+const BOX_DOC_FINAL := Rect2(60.0, 330.0, 470.0, 216.0)
 
 # ---------------------------------------------------------------- 时间
 const BLACK_IN := 0.34
@@ -101,6 +108,10 @@ const KITE_TAIL := 1.6
 @onready var _vent_text: Sprite2D = $"../Acts/Ward/LeftCell/Devices/Vent/Readings"
 @onready var _mon_text: Sprite2D = $"../Acts/Ward/LeftCell/Devices/Monitor/Readings"
 @onready var _nurse: Sprite2D = $"../Acts/Ward/LeftCell/Nurse"
+# 护士不按 ART_SCALE(650) 定高：贴图末几行 alpha 发虚 + 框条 y=683 那行半透明，
+# 底边正好停在 683 会露出一条浅缝（用户 12-01 截图）。改成顶锚微放大 0.925
+# （720→666），底边 33+666=699 伸进 y≥684 的实心框条里被盖住，顶部仍卡 y=33。
+# 别改回 0.9028；挪 position.y 也会把顶部拆出缝。
 @onready var _child_art: Sprite2D = $"../Acts/Ward/RightCell/ChildArt"
 
 # 天空格
@@ -110,6 +121,9 @@ const KITE_TAIL := 1.6
 
 # 柜子格
 @onready var _cab_sky_left: Node2D = $"../Acts/Cabinet/SkyLeft"
+## 手格滑向左侧的整段时间里，画面上这块"左格天空"不是 Sky 幕那一份，
+## 而是 SkyLeft 里另做的一份同版式复制（见 _slide_to_cabinet）。
+@onready var _cab_kite2: Node2D = $"../Acts/Cabinet/SkyLeft/Kite2"
 @onready var _slider: Node2D = $"../Acts/Cabinet/Slider"
 @onready var _hand_cell_bg: Sprite2D = $"../Acts/Cabinet/Slider/HandCell/Bg"
 @onready var _hand_cell_art: Sprite2D = $"../Acts/Cabinet/Slider/HandCell/Art"
@@ -145,19 +159,36 @@ const TEX_HAND_OPEN := preload("res://assets/art/n_office_stage2/交互四/IMG_2
 ## 柜子格：手格从右格滑到左格的距离（右格 x − 左格 x）
 const SLIDE_DX := CELL_RIGHT.position.x - CELL_LEFT.position.x
 
-# ---------------------------------------------------------------- 握手稿（IMG_2724）站位
+# ---------------------------------------------------------------- 握手稿（IMG_2738）站位
 #
-# 用户要求：两只手整体放大，爸爸手最左那条轮廓线紧贴画框，不能漏灰缝。
-# 握手稿 554×720，墨线 alpha 包围盒最左列 x=8（实测，不是透明边距）。
-# 统一放大到 1.10：右格会裁掉右侧一小段胳膊，左格则几乎铺满；
-# 上下各裁进框条 71px，稿子上沿/下沿的硬裁口也被框条盖住。
-# 左线向框条里塞 4px，避免抗锯齿留下一条灰边。
-const HAND_ART_SCALE := 1.1
-const HAND_ART_INK_X := 8.0
-const HAND_ART_TUCK := 4.0
-## 右格/左格共用同一个本地 x：右格 = 本值 + SLIDE_DX，正好都咬住各自左框。
-const HAND_ART_X := CELL_LEFT.position.x - HAND_ART_INK_X * HAND_ART_SCALE - HAND_ART_TUCK
-const HAND_ART_Y := CELL_LEFT.position.y + (CELL_LEFT.size.y - 720.0 * HAND_ART_SCALE) / 2.0
+# 2026-12-01 换稿：用户给了新的「爸爸扶着糖糖的手」特写，替掉原来的 IMG_2724。
+# 新稿 690×881，四条边都是**硬断口**（alpha 实测）：
+#   左缘 y513..732（手掌左下出画）、顶边 x469..689（手臂右上出画）、
+#   底边 x143..400（掌根出画）、右缘 y0..14（手臂右上出画）。
+# 所以摆位的目标不是"贴某一条线"，而是让这四条断口**全部落在框条底下**：
+# 洞口露出来的永远只有手，断口边缘不露头。
+#
+# 右格（IMG_2699）洞口实测 x=754..1248 / y=32..683（宽 495、高 652）：
+#   等比缩到高 654（上下各压进框条 1~2px）→ s = 654/881 = 0.74234，
+#   宽 512.2；左缘 753（压进中缝 719..753 墨条与 Seam 710..767 两层），
+#   右缘 1265.2 压进右框（x≥1249 不透明）16px。
+# 四条断口在右格里分别落在：左框内、顶框内、底框内、右框内 —— 全部被盖住。
+const HAND_ART_SCALE_R := 0.74234
+## 注意这是 HandCell 的**本地坐标**（Slider 平移 SLIDE_DX 后才落到右格）：
+## 屏幕 x=753 ⇔ 本地 753−712=41，和左格态同一个 x —— 两态手在格内都贴左沿，
+## 滑动时只有 y 和倍率在动，手不会横穿格子。
+const HAND_ART_POS_R := Vector2(41.0, 30.0)
+const HAND_ART_TEX_H := 881.0
+const HAND_ART_TEX_W := 690.0
+
+# 左格（柜子幕，手格滑过来）洞口 x=42..718（宽 676）。
+# 素材比左格窄：等比保右格高只到 512 宽，右侧会留 164px 白纸、手臂在 553
+# 处硬切一道竖口（穿帮）。因此左格改成等比放大到**横向铺满**：
+#   宽 678（左右各压 1px）→ s = 678/690 = 0.98261，高 865.7；
+#   下缘 684 压进底框，上缘 -181.68 被顶框裁掉（裁掉的只是手臂上段）。
+# 滑动过程中 scale 与 position 同曲线 tween，缩放不跳。
+const HAND_ART_SCALE_L := 0.98406
+const HAND_ART_POS_L := Vector2(41.0, 684.0 - HAND_ART_TEX_H * HAND_ART_SCALE_L)
 
 # ---------------------------------------------------------------- 关底手部素材
 #
@@ -175,12 +206,26 @@ const DAD_HAND_ANCHOR := Vector2(110.0, 400.0)
 const HAND_WITHDRAW_OFFSET := Vector2(78.0, -58.0)
 const HAND_WITHDRAW_TIME := 2.2
 
+## 关底手的「休息稿」与「起手稿」（2026-12-01 用户换稿）
+#
+# IMG_2733 是**指尖被硬切**的版本：那根左手的短指在贴图 y≈343..351 处一刀平切，
+# alpha 左沿到 x=26 就没了（就是「未画完」那根）。停手时这条平切正好压在床栏线
+# 上方（指底 351×1.14−44.1 = 356 ≈ 栏顶 353），读起来像是被床栏挡住。
+# 手一抬起来，这截平切就悬在半空 → 用户补了同一张的重画稿（IMG_2733_lift）：
+# 画布仍是 397×447，除这根手指外**逐像素一致**（差异只有 x20..53 / y337..403，
+# 指尖从 y351 补到 y403、左沿 26→20），所以不需要另算摆位。
+# 换稿时机＝起手那一帧（_hand_withdraw 的开头），位置/缩放一点不动，切换本身无位移。
+const TEX_HAND_REST := preload("res://assets/art/n_office_stage2/交互六/IMG_2733.PNG")
+const TEX_HAND_LIFT := preload("res://assets/art/n_office_stage2/交互六/IMG_2733_lift.PNG")
+
 var _started: bool = false
 var _ended: bool = false
 var _busy: bool = false
 var _t: float = 0.0
 var _kite_home: Vector2 = Vector2.ZERO
 var _kite2_home: Vector2 = Vector2.ZERO
+## 柜子幕那份左格风筝的原位（两份节点在场景里同位，仍各自记一份，避免以后改场景时漂）
+var _cab_kite2_home: Vector2 = Vector2.ZERO
 var _child_home_scale: Vector2 = Vector2.ONE
 var _hand_guard: Node2D = null
 ## 关底父亲的手在场景里的原位（抽走动画从这儿起）
@@ -192,6 +237,7 @@ func _ready() -> void:
 	_bubble.set_font_size(24)
 	_kite_home = _kite_root.position
 	_kite2_home = _kite2.position
+	_cab_kite2_home = _cab_kite2.position
 	_child_home_scale = _child_art.scale
 	# 开场第一帧之前就把线尖钉进燕尾；断线替身用同一组接点，交接时不会跳。
 	_seat_window_kite()
@@ -204,6 +250,8 @@ func _ready() -> void:
 	_nurse.visible = false
 	_hand_art2.visible = false
 	_dad_hand.visible = true
+	# 手一进场就是「休息稿」：重进这一关（存档摆景、重播关底）不会继承上一轮的起手稿
+	_dad_hand.texture = TEX_HAND_REST
 	_dad_hand_home = _dad_hand.position
 	_black.color.a = 1.0
 	_show_only(_window)
@@ -228,9 +276,15 @@ func _process(delta: float) -> void:
 				+ Vector2(sin(_t * 2.3) * 3.0, sin(_t * 3.1) * 4.0)
 		_kite_root.rotation = sin(_t * 1.7) * 0.02
 	# 天空格里那只：抖得轻一点（它已经是"挂在天上"的东西，不是在被放）
-	if _sky.visible or _cab.visible:
-		_kite2.position = _kite2_home \
-				+ Vector2(sin(_t * 1.9) * 2.4, sin(_t * 2.6) * 2.8)
+	if _sky.visible:
+		_bob_kite2(_kite2, _kite2_home)
+	# 手格滑向左格的这一整段，柜子幕的左格是 SkyLeft 里另做的一份同版式天空
+	# （不是 Sky 幕那份，见 _slide_to_cabinet）。只抖 Sky 那份的话，切幕第一帧
+	# 风筝就从"在动"变成"定格"（用户 12-01 反馈）。两份共用同一个 _t 相位，
+	# 交接零跳变；等手格背景把左格完全盖住、_slide_to_cabinet() 收掉 SkyLeft
+	# 之后才停 —— 运动只藏在背景底下，不会被看见"突然停"。
+	if _cab.visible and _cab_sky_left.visible:
+		_bob_kite2(_cab_kite2, _cab_kite2_home)
 	# 糖糖的胸口：呼吸机在给她送气，4‰ 的纵向起伏
 	if _ward.visible and _child_art != null:
 		_child_art.scale.y = _child_home_scale.y * (1.0 + sin(_t * 0.82) * 0.004)
@@ -267,8 +321,9 @@ func _place_for_save() -> void:
 		_show_only(_cab)
 		_slider.position.x = 0.0
 		_hand_cell_bg.scale = HAND_BG_SCALE_L
+		_hand_cell_bg.position = Vector2(hand_bg_x(HAND_BG_SCALE_L.x), CELL_LEFT.position.y)
 		_hand_cell_art.position = HAND_ART_POS_L
-		_hand_cell_art.scale = Vector2(HAND_ART_SCALE, HAND_ART_SCALE)
+		_hand_cell_art.scale = Vector2(HAND_ART_SCALE_L, HAND_ART_SCALE_L)
 		_cab_cell.modulate.a = 1.0
 		_cab_sky_left.visible = false
 		_bubble.set_style(TEX_BUBBLE_NONE)
@@ -312,7 +367,7 @@ func _play_intro() -> void:
 	await _play_window()
 	await _to_ward()
 	# 台词与器材都走完才把手交给玩家 —— 机器的点击要落在「器材已经摆好」的画面上
-	await LevelDirector.play_lines(_lines([[L_R2_2_A, 3.0, 1.2], [L_R2_2_B, 3.0, 2.4]]))
+	await LevelDirector.play_lines(_lines([[L_R2_2_A, 3.0, 0.0], [L_R2_2_B, 3.0, 0.0]]))
 	await _reveal_devices()
 	LevelDirector.release_intro_now()
 
@@ -459,39 +514,69 @@ func _hold_hand() -> void:
 #
 # 手格（HandCell）本来就按**左格坐标**摆着，Slider.position.x 推到 SLIDE_DX
 # 时它正好落在右格里 —— 这就是「滑动」的全部机关。
-# 右格比左格窄 182px，所以滑进去的同一段时间里把格内两样东西改成左格尺寸：
-#   底图 2719 是纯平的纸白，横向拉伸看不出来（tween 就行）；
-#   画稿 2724 不能拉伸，改成「在左格里居中」—— 宽 500 留在 675 的格里，两侧是纸白。
-const HAND_BG_SCALE_R := Vector2(493.0 / 546.0, 650.0 / 720.0)
-const HAND_BG_SCALE_L := Vector2(675.0 / 546.0, 650.0 / 720.0)
-## 两态共用同一站位：右手稿的左线在两格都贴框，不再居中留 87px 灰边。
-const HAND_ART_POS_R := Vector2(HAND_ART_X, HAND_ART_Y)
-const HAND_ART_POS_L := Vector2(HAND_ART_X, HAND_ART_Y)
+# 右格比左格窄 182px，所以滑进去的同一段时间里把底图横向拉伸到左格宽度
+# （2719 是手绘纸白，纯横向拉伸看不出来）；画稿 2724 不能拉伸，两态同站位。
+#
+# 底图左缘有一个坑：IMG_2719 是 546×720，x=0..12 整列全透明，x=13 alpha=76，
+# x=14 起才 255。旧摆法把「半透明的第一列 x=13」贴在洞口左缘 43，放大 1.275 后
+# x=43..47 是一条由黑到白的渐变；滑动结束撤掉左格天空那一帧就闪出黑边（用户截图）。
+# 改成把「第一列全不透明 x=14」压进边框的半透明列 x=42（边框 x=0..41 全不透明）：
+#   像素 x=14 → localX + 14·S = 42  →  localX = 42 − 14·S
+#   右缘 localX + 546·S = 42 + 532·S，横向再放宽一点埋进中缝不透明带 719..753：
+#     左格：42 + 532·1.32 = 744.2（比旧 722.6 多埋 21.6px 进墨条）
+#     右格：712 + 42 + 532·0.94 = 1254.1（右框 x=1249 起不透明）
+# localX 仍是 S 的仿射函数，position/scale 同曲线 tween，滑动途中覆盖严格同步。
+const HAND_TEX_ALPHA_FULL := 14.0
+const HAND_BG_SCALE_R := Vector2(0.94, 650.0 / 720.0)
+const HAND_BG_SCALE_L := Vector2(1.32, 650.0 / 720.0)
+
+
+## 底图本地 x：让贴图里第一列全不透明的像素压在边框半透明列 x=42（S 见上面的推导）
+static func hand_bg_x(sx: float) -> float:
+	return CELL_LEFT.position.x - 1.0 - HAND_TEX_ALPHA_FULL * sx
 
 
 func _slide_to_cabinet() -> void:
 	if _busy:
 		return
 	_busy = true
+	# 切幕前先把柜子幕那份左格风筝摆到天空幕最后一帧的位置：下一帧起
+	# _process 按同一相位接着抖，接缝处不会跳一格（两份同版式，原位也相同）。
+	_cab_kite2.position = _kite2.position
 	_show_only(_cab)
 	# 起始态 = 天空格最后一帧：左格还是那片天、手格停在右格位置上
 	_slider.position.x = SLIDE_DX
+	# CabCell 在场景里已经**不含**右格天空底图：底图拆成 Cabinet/RightBg 常驻
+	# 不透明，CabCell 只装桌子/八音盒/糖罐。所以这里的 alpha 只淡物件，
+	# 不会把右格背景一起淡成黑（旧版手格滑开时露出的黑带/残影就是这个）。
 	_cab_cell.modulate.a = 0.0
 	_cab_sky_left.visible = true
 	_hand_cell_bg.scale = HAND_BG_SCALE_R
+	_hand_cell_bg.position = Vector2(hand_bg_x(HAND_BG_SCALE_R.x), CELL_LEFT.position.y)
 	_hand_cell_art.position = HAND_ART_POS_R
-	_hand_cell_art.scale = Vector2(ART_SCALE, ART_SCALE)
+	# 右格态用的就是场景里 HandArtHeld 的同一组值（缩放差别见 HAND_ART_SCALE_R 注释）
+	_hand_cell_art.scale = Vector2(HAND_ART_SCALE_R, HAND_ART_SCALE_R)
 	await _wait(0.15)
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(_slider, "position:x", 0.0, 1.25) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_hand_cell_bg, "scale", HAND_BG_SCALE_L, 1.25) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(_hand_cell_bg, "position",
+			Vector2(hand_bg_x(HAND_BG_SCALE_L.x), CELL_LEFT.position.y), 1.25) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_hand_cell_art, "position", HAND_ART_POS_L, 1.25) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	# 右格渐变变柜子（提示词「然后右侧变成【柜子】的格子（渐变变化）」）
-	tw.tween_property(_cab_cell, "modulate:a", 1.0, 1.15) \
-			.set_trans(Tween.TRANS_SINE).set_delay(0.35)
+	# 手稿同时从「右格定高」放到「左格铺满宽」，与底图拉伸同步，缩放不跳帧
+	tw.tween_property(_hand_cell_art, "scale",
+			Vector2(HAND_ART_SCALE_L, HAND_ART_SCALE_L), 1.25) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	# 右格渐变变柜子（提示词「然后右侧变成【柜子】的格子（渐变变化）」）。
+	# 但柜子必须在手格**还完全盖着右格**时就淡完：旧节奏 0.35s 延迟 + 1.15s
+	# 淡入，手格一滑开就露出「半透明桌子压在纸白上」的残影（用户 12-01 反馈）。
+	# 0.18s 内淡完 —— 桌子第一次被揭开时已经是实稿，渐变只发生在手格底下。
+	tw.tween_property(_cab_cell, "modulate:a", 1.0, 0.18) \
+			.set_trans(Tween.TRANS_SINE)
 	await tw.finished
 	_cab_sky_left.visible = false
 	_bubble.set_style(TEX_BUBBLE_NONE, false, false, Vector2(44.0, 28.0))
@@ -516,19 +601,26 @@ func _coda(instant: bool) -> void:
 	_bubble.set_box(BOX_DAD_FINAL)
 	_bubble.set_font_size(23)
 	await LevelDirector.play_lines(_lines([
-		[L_R2_8_A, 3.0, 0.5], [L_R2_8_B, 3.2, 2.4], [L_R2_8_C, 3.2, 2.4]]))
+		[L_R2_8_A, 3.0, 0.0], [L_R2_8_B, 3.2, 0.0], [L_R2_8_C, 3.2, 0.0]]))
 	# 护士提醒探视时间：有勾气泡上下左右颠倒
 	await _wait(0.7)
 	_bubble.set_style(TEX_BUBBLE_CHECK, false, true, Vector2(44.0, 28.0))
 	_bubble.set_box(BOX_NURSE_FINAL)
 	_bubble.set_font_size(24)
 	await LevelDirector.play_lines(_lines([
-		[L_R2_8_N1, 3.4, 0.4], [L_R2_8_N2, 3.0, 2.4]]))
+		[L_R2_8_N1, 3.4, 0.0], [L_R2_8_N2, 3.0, 0.0]]))
 	# 左侧父亲的手：向右上抽走，边走边淡（不是原地淡出）
 	await _hand_withdraw()
 	# 手走干净之后才叹气（提示词 R2.8「叹气」）
 	AudioDirector.play_sfx(&"ng_sigh", -14.0)
 	await _wait(0.9)
+	# 策划表 82 行：医生在门口叫住爸爸 —— 「家长现在有时间吗，有点事要和您说一下。」
+	# 手已经收走，左格下半空着，这句就摆在那儿（同一张 IMG_2736，不翻转）。
+	_bubble.set_style(TEX_BUBBLE_CHECK, false, false, Vector2(44.0, 28.0))
+	_bubble.set_box(BOX_DOC_FINAL)
+	_bubble.set_font_size(24)
+	await LevelDirector.play_lines(_lines([[L_R2_8_DOC, 3.6, 0.0]]))
+	await _wait(0.5)
 	AudioDirector.play_sfx(&"ng_steps", -18.0)
 	await _wait(0.7)
 	AudioDirector.play_sfx(&"ng_door", -20.0)
@@ -545,9 +637,14 @@ func _coda(instant: bool) -> void:
 # 提示词 R2.8 原来是「左手慢慢切走」，实际要的是「爸爸把手从床栏上收回去」：
 # 原地淡出会看着像素材被擦掉，所以位移与淡出同时跑 —— 手向右上抬起、边走边消，
 # 消干净之后才起叹气声（叹气是手离开后的反应，不是淡出的伴奏）。
+# 抬起的一瞬间把贴图换成补全稿（见 TEX_HAND_LIFT）：停手时那截平切指尖藏在床栏上，
+# 一抬就会悬空，所以换稿必须发生在位移的第 0 帧，而不是中途。
 func _hand_withdraw() -> void:
 	if _dad_hand == null:
 		return
+	# 起手这一帧换成「指尖补全」的重画稿：画布同尺寸、内容位置全等，
+	# 位置/缩放/alpha 都不动，切换本身没有位移也没有缩放（不是交叉淡化）。
+	_dad_hand.texture = TEX_HAND_LIFT
 	_dad_hand.modulate.a = 1.0
 	_dad_hand.position = _dad_hand_home
 	var tw := create_tween()
@@ -562,6 +659,12 @@ func _hand_withdraw() -> void:
 
 
 # ---------------------------------------------------------------- 工具
+## 天空左格那只风筝的呼吸式抖动。Sky 幕与 Cabinet/SkyLeft 是两份同版式节点，
+## 共用 _t 相位才会在切幕时位置连续；各自传自己的原位，互不共享可变状态。
+func _bob_kite2(node: Node2D, home: Vector2) -> void:
+	node.position = home + Vector2(sin(_t * 1.9) * 2.4, sin(_t * 2.6) * 2.8)
+
+
 func _wait(sec: float) -> void:
 	await get_tree().create_timer(sec, false).timeout
 

@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://rcx7f33lr5yt"]
 
-[ext_resource type="Script" path="res://scripts/cg/ng_ending_entry.gd" id="1_entry"]
+[ext_resource type="Script" uid="uid://c6yvjybewalsq" path="res://scripts/cg/ng_ending_entry.gd" id="1_entry"]
 [ext_resource type="PackedScene" path="res://scenes/ending/NgEndingCG.tscn" id="2_cg"]
 
-[node name="NgEndingEntry" type="Node2D"]
+[node name="NgEndingEntry" type="Node2D" unique_id=1111285619]
 script = ExtResource("1_entry")
 
-[node name="CG" parent="." instance=ExtResource("2_cg")]
+[node name="CG" parent="." unique_id=1052990945 instance=ExtResource("2_cg")]

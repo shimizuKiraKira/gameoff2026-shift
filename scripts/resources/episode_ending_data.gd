@@ -11,8 +11,6 @@ extends Resource
 @export_group("Text")
 ## 医生说的那句话（现在落在画面正中）
 @export_multiline var subtitle: String = ""
-## 可以点走之后，最下面那行很轻的提示
-@export_multiline var prompt: String = ""
 
 @export_group("Timing")
 ## 黑屏完全静默多久（策划书：至少 3 秒）

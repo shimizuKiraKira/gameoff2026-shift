@@ -1,9 +1,9 @@
 extends Node
-## 三态「开始陪护」收尾流程回归（开发用，不参与正式流程）：
+## 三态「再次回忆」收尾流程回归（开发用，不参与正式流程）：
 ##   godot --path . --resolution 1280x720 res://tools/menu_third_probe.tscn
 ##
 ## 验的是整条链：
-##   1. 三态主界面第一条念「开始陪护」、背景是 run3；
+##   1. 三态主界面第一条念「再次回忆」、背景是 run3；
 ##   2. 点下去 → 白化层盖满（模糊 + 泛白真跑完）；
 ##   3. 白退下去后：进度拨回「从未玩过」（cleared 全没了、next_run=1）、
 ##      MenuState 回一态、背景/文案/去色滤镜全部换回一周目那页；
@@ -45,7 +45,7 @@ func _ready() -> void:
 
 	_expect("三态 · 态", MenuState.stage(), MenuState.THIRD)
 	_expect("三态 · 背景", _bg_rel(), "run3/bg.png")
-	_expect("三态 · 开始键", _first_label(), "开始陪护")
+	_expect("三态 · 开始键", _first_label(), "再次回忆")
 	_expect("三态 · 解锁", _menu.get("_locked"), false)
 
 	# 三态没有「上一次的梦」可续：这两条必须点不动，也看得出来点不动
@@ -53,7 +53,7 @@ func _ready() -> void:
 	_expect("三态 · 继续游戏置灰", _item(1).get("_unavailable"), true)
 	_expect("三态 · 继续游戏字变暗", _label_alpha(_item(1)) < 0.5, true)
 	_expect("三态 · 读取游戏拒点", _item(2).get("_enabled"), false)
-	_expect("三态 · 开始陪护仍可点", _item(0).get("_enabled"), true)
+	_expect("三态 · 再次回忆仍可点", _item(0).get("_enabled"), true)
 	await _shot("menu_third_idle")
 
 	# 直接派发 activated、直接调 _enter_dream：两条绕路也都不许入梦
@@ -118,7 +118,7 @@ func _ready() -> void:
 	print("")
 	print("================ 结果 ================")
 	if _fail == 0:
-		print("开始陪护流程全部通过。")
+		print("三态收尾流程全部通过。")
 	else:
 		print("失败 ", _fail, " 条")
 	get_tree().quit(0 if _fail == 0 else 1)

@@ -2,7 +2,7 @@ extends Node
 ## 临时校验：不跑整条流程，直接把结局页实例化出来，在几个关键秒数截图。
 ##   Godot --path . res://tools/ending_probe.tscn
 ## 图落在 user://ending_probe/（控制台会打印绝对路径）。
-## 拍的是「纯黑 + 正中白字」这一版结局：黑 → 哭声 → 白字浮出 → 「点一下」出来。
+## 拍的是「纯黑 + 正中白字」这一版结局：黑 → 哭声 → 白字浮出 → 可以点走（页面上无提示语）。
 ##
 ## 渲染进一只 1280×720 的 SubViewport：窗口表面在离屏 / 受限环境下不一定取得到，
 ## 自己开一张渲染目标就与窗口是否前置无关。
@@ -32,7 +32,7 @@ func _ready() -> void:
 	await _at(5.2, "02_sob")
 	await _at(7.5, "03_fade")
 	await _at(9.6, "04_card")
-	await _at(13.2, "05_prompt")
+	await _at(13.2, "05_clickable")
 	# 再换英文拍一张：同一只框里，长句要能一行放得下
 	Loc.set_language("en")
 	await _at(14.2, "06_en")
@@ -51,11 +51,10 @@ func _at(sec: float, name: String) -> void:
 	RenderingServer.force_draw(false)
 	await get_tree().process_frame
 	var sub: Label = _ending.get_node("Subtitle")
-	var pr: Label = _ending.get_node("Prompt")
 	print("[ending] ", name, " t=", "%.1f" % (float(Time.get_ticks_msec() - _t0) / 1000.0),
 			" frame=", Engine.get_process_frames(),
 			" focus=", DisplayServer.window_is_focused(),
-			" prompt_a=", "%.2f" % pr.modulate.a,
+			" can_leave=", _ending.get("_can_leave"),
 			" text=", sub.text)
 	var img := _vp.get_texture().get_image()
 	print("[ending] ", name, " img=", img.get_size(), " px(640,690)=", img.get_pixel(640, 690))

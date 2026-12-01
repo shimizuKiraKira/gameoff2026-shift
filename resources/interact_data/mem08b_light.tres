@@ -6,7 +6,6 @@
 script = ExtResource("1_data")
 interact_id = &"mem08b_light"
 title = "The Ceiling Lamp"
-prompt = "(tap the lamp)"
 sfx_open = &""
 sfx_success = &"switch"
 sfx_miss = &"switch"

@@ -5,14 +5,18 @@ extends Node
 ## 走真的关卡 + 真的鼠标事件，不直接改音量：
 ##   一周目结局页 Wane → 点回二态菜单（同一条流连续）→ 点「开始陪护」进第一关
 ##   → 发条拧好之前一直全静、也不继承主界面音乐 → 第 4 下拧满才起 MissDream
-##   → 第二关接同一条流连续播（-12 dB、不换曲、不从头）→ 第三关收掉它换抢救曲。
+##   → 第二关接同一条流连续播（-12 dB、不换曲、不从头）→ 医生办公室起换成 Wane
+##   →（-15 dB）→ 护士站同一份环境接着放不换曲 → 第三关收掉它换抢救曲。
 ## -12 dB 与一周目「放风筝」env_kite_sky 同档（见 ⑥ 的等响断言）：
 ## bgm_missdream.wav 已按 SweetTime 的 RMS 归一，同 dB 即同响度。
 ## ①–⑤ 验的是 interact_ng_musicbox.gd 那个真实调用点，不是直接调 play_music()；
-## ⑥⑦ 按环境资源验跨关路由（第二关舞台脚本完全不碰音乐，全靠配置接上）。
+## ⑥⑦⑧ 按环境资源验跨关路由（第二关起的舞台脚本完全不碰音乐，全靠配置接上）。
 
 const LEVEL_KEY := &"ng_01_hands"
 const NG_THEME_DB := -12.0
+## 医生办公室 / 护士站那一场的曲子电平：Wane 素材本身比常规曲轻约 4 dB，
+## -15 是它的「常规档」（与菜单、一周目结局页同档）。
+const OFFICE_DB := -15.0
 const TOL := 0.8
 
 var _entry: Node = null
@@ -128,17 +132,47 @@ func _ready() -> void:
 			absf(AudioDirector.music_db() - NG_THEME_DB) <= TOL and _music.playing,
 			"实测 %.1f dB / playing=%s" % [AudioDirector.music_db(), _music.playing])
 
-	# ⑦ 第三关（env_ng_rescue_v2）：MissDream 收干净，改由抢救曲接管
+	# ⑦ 第二关 → 医生办公室（env_ng_office）：换成 Wane、从第一个音起。
+	#    病房关底医生把爸爸叫走、黑幕落下来，再亮起来就是另一首 —— 换流在黑幕里
+	#    完成（_use_music 硬切），亮起来时由 env.fade=1.2s 淡进来。
+	var env_office := load("res://resources/environments_ng/env_ng_office.tres") as EnvironmentState
+	_check("env_ng_office 指 Wane", env_office != null and env_office.music_path.ends_with("bgm_wane.wav"),
+			env_office.music_path if env_office != null else "环境资源缺失")
+	AudioDirector.apply_environment(env_office)
+	_check("办公室换成 Wane（不沿用病房的 MissDream）", _music.stream == _wane,
+			"实测 stream=%s" % ("Wane" if _music.stream == _wane else "别的"))
+	_check("Wane 从第一个音起（不是接在病房那条流的位置上）",
+			_music.get_playback_position() < 0.4,
+			"实测 %.2fs" % _music.get_playback_position())
+	await _settle(1.8)
+	_check("Wane 淡入到 ≈ -15 dB 且仍在播",
+			absf(AudioDirector.music_db() - OFFICE_DB) <= TOL and _music.playing,
+			"实测 %.1f dB / playing=%s" % [AudioDirector.music_db(), _music.playing])
+
+	# ⑧ 护士站（同一份 env_ng_office）：同一条流接着放，不换曲、不从头
+	var pos_office := _music.get_playback_position()
+	AudioDirector.apply_environment(env_office)
+	await _settle(1.4)
+	_check("护士站仍是同一条 Wane（同一份环境，早退不重播）",
+			_music.stream == _wane and _music.playing
+			and _music.get_playback_position() > pos_office + 0.5,
+			"播放位置 %.2f → %.2f" % [pos_office, _music.get_playback_position()])
+	_check("护士站电平仍在 -15 dB 档",
+			absf(AudioDirector.music_db() - OFFICE_DB) <= TOL,
+			"实测 %.1f dB" % AudioDirector.music_db())
+
+	# ⑨ 第三关（env_ng_rescue_v2）：Wane 收干净，改由抢救曲接管
 	var env_rescue := load("res://resources/environments_ng/env_ng_rescue_v2.tres") as EnvironmentState
 	AudioDirector.apply_environment(env_rescue)
 	await _settle(1.5)
-	_check("第三关不再播 MissDream",
+	_check("第三关不再播 Wane",
 			AudioDirector.music_db() <= -55.0 and not _music.playing,
 			"实测 %.1f dB / playing=%s" % [AudioDirector.music_db(), _music.playing])
 	AudioDirector.replay_music("res://assets/audio/bgm_rescue_stage1.wav", -3.0, 0.25)
 	await _settle(0.4)
 	_check("第三关换成抢救曲",
-			_music.stream != _ng_theme and _music.playing and AudioDirector.music_db() > -55.0,
+			_music.stream != _ng_theme and _music.stream != _wane
+			and _music.playing and AudioDirector.music_db() > -55.0,
 			"实测 %.1f dB" % AudioDirector.music_db())
 	_finish()
 

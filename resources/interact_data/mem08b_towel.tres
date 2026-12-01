@@ -6,7 +6,7 @@
 script = ExtResource("1_data")
 interact_id = &"mem08b_towel"
 title = "The Towel"
-prompt = "(drag the towel onto your forehead)"
+prompt = ""
 sfx_open = &""
 sfx_success = &"cloth"
 sfx_miss = &"cloth"
@@ -16,3 +16,5 @@ settle = 7.4
 ; LevelDirector.release_settle_now()，不靠这个秒数；7.4 只作兜底
 ; （3.3 演出 ≈6.7 s，读档 / 演出没喊时也要能把药这件交出去）。
 ; 注意：本文件属性区里不能插注释行，Godot 会把后面的属性一起吞掉。
+; 2026-12-01：底部提示语「（把毛巾拖到自己额头上）」按用户要求删除，
+; prompt 置空（strings.json 里的孤儿词条已同步删掉）。

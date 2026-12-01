@@ -58,7 +58,11 @@ const FATHER_BUBBLE := Rect2(864.0, 224.0, 313.0, 134.0)
 const MOTHER_BUBBLE := Rect2(148.0, 421.0, 786.0, 270.0)
 const MOTHER_TARGET := Rect2(184.0, 494.0, 716.0, 112.0)
 
-const DOCTOR_TEXT_RECT := Rect2(878.0, 54.0, 307.0, 126.0)
+## 医生的中文台词框：中心 y=109 对准的是气泡**本体**的中心（描边 25..191），
+## 不是 DOCTOR_BUBBLE 矩形（18..214，底部把尾巴也算进去了）。
+## 只有两行的 01c / 04 以前贴在上沿，改垂直居中后按这个中心落位，
+## 上下留白 67/49 → 58/59，看着才真正居中。
+const DOCTOR_TEXT_RECT := Rect2(878.0, 46.0, 307.0, 126.0)
 const FATHER_TEXT_RECT := Rect2(892.0, 259.0, 257.0, 80.0)
 const MOTHER_TEXT_RECT := Rect2(203.0, 509.0, 676.0, 92.0)
 ## 道别字幕：旧版 472px 单行右对齐会把中文后半句顶出画面；左移后按两行排版。
@@ -154,6 +158,8 @@ var _cg_sitting_alpha := 0.0
 var _cg_leaning_alpha := 0.0
 var _cg_family_alpha := 0.0
 var _black_alpha := 0.0
+var _white_flash_rect: ColorRect
+var _black_rect: ColorRect
 var _ending_card: Label
 
 
@@ -208,6 +214,7 @@ func _process(delta: float) -> void:
 
 func _build_labels() -> void:
 	_doctor_label = _make_dialogue_label(_dialogue_text_rect(DOCTOR_TEXT_RECT, DOCTOR_TEXT_RECT_EN), 21)
+	_apply_doctor_text_alignment()
 	_father_label = _make_dialogue_label(_dialogue_text_rect(FATHER_TEXT_RECT, FATHER_TEXT_RECT_EN), 20)
 	_mother_label = _make_dialogue_label(MOTHER_TEXT_RECT, 23)
 	_mother_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -234,6 +241,7 @@ func _build_labels() -> void:
 	add_child(_farewell_label)
 
 	_build_drag_phrase()
+	_build_fx_overlay()
 	_build_ending_card()
 
 
@@ -266,9 +274,22 @@ func _farewell_text_rect() -> Rect2:
 	return _dialogue_text_rect(FAREWELL_TEXT_RECT, FAREWELL_TEXT_RECT_EN)
 
 
+## 中文医生台词在气泡里整块垂直居中：01c / 04 这类两行的句子不再贴着气泡上沿
+## （旧版顶部对齐，2 行的块心比气泡心高约 30px）。行数 2/3 变的是一拍一拍淡入
+## 淡出，每块各自居中，视觉基准线反而比顶部对齐更稳。
+## 英文保持顶部对齐：DOCTOR_TEXT_RECT_EN 是行数更多的英文手调过的上偏位置，
+## 改成居中会把整块顶到气泡上弧线外面。
+func _apply_doctor_text_alignment() -> void:
+	if not is_instance_valid(_doctor_label):
+		return
+	_doctor_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER \
+			if Loc.language() == "zh" else VERTICAL_ALIGNMENT_TOP
+
+
 func _apply_dialogue_text_layout() -> void:
 	if not is_instance_valid(_doctor_label):
 		return
+	_apply_doctor_text_alignment()
 	var doctor_rect := _dialogue_text_rect(DOCTOR_TEXT_RECT, DOCTOR_TEXT_RECT_EN)
 	_doctor_label.position = doctor_rect.position
 	_doctor_label.size = doctor_rect.size
@@ -322,6 +343,31 @@ func _build_ending_card() -> void:
 	_ending_card.visible = false
 	_ending_card.modulate.a = 0.0
 	add_child(_ending_card)
+
+
+## 白闪 / 压黑必须画在**字幕之上**。
+##
+## 旧版把这两层放在 _draw() 里：Godot 先画父节点的 _draw，再画所有子节点，
+## 而气泡里的台词、道别字幕都是挂在父节点下的 Label —— 于是白闪扫过来时
+## 背景、床帘、气泡全被白光吞掉，台词却清清楚楚浮在上面，直到白闪顶点
+## _hide_dialogue_scene() 才一起消失（用户截图里的残字就是这个瞬间）。
+## 改成真正的 ColorRect：入树顺序排在全部台词之后、白字卡之前，
+## 白闪 / 黑场自然盖住字幕与气泡；「感谢游玩」等白字卡仍画在黑场之上。
+## mouse_filter 必须 IGNORE：最后一下「点击继续」不能点在这层幕布上。
+func _build_fx_overlay() -> void:
+	_white_flash_rect = ColorRect.new()
+	_white_flash_rect.position = Vector2.ZERO
+	_white_flash_rect.size = DESIGN_SIZE
+	_white_flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_white_flash_rect.color = Color(1.0, 1.0, 1.0, 0.0)
+	add_child(_white_flash_rect)
+
+	_black_rect = ColorRect.new()
+	_black_rect.position = Vector2.ZERO
+	_black_rect.size = DESIGN_SIZE
+	_black_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_black_rect.color = Color(0.0, 0.0, 0.0, 0.0)
+	add_child(_black_rect)
 
 
 func _begin_first_lines() -> void:
@@ -569,6 +615,17 @@ func _begin_white_transition() -> void:
 		return
 	_phase = Phase.WHITE_FLASH
 	_transitioning = true
+	# 气泡与台词跟白光同一拍退场：白幕布已经保证盖得住子节点，这里再把两层
+	# 透明度收到 0（同一时长 / 同一曲线），让「字幕 · 对话框 · 背景」真正同时消失，
+	# 而不是白的先走、黑字最后没。
+	var dialogue_fade := create_tween().set_parallel(true)
+	dialogue_fade.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	dialogue_fade.tween_method(_set_doctor_alpha, _doctor_alpha, 0.0, 0.68)
+	dialogue_fade.tween_method(_set_father_alpha, _father_alpha, 0.0, 0.68)
+	dialogue_fade.tween_method(_set_mother_alpha, _mother_alpha, 0.0, 0.68)
+	dialogue_fade.tween_method(_set_doctor_text_alpha, _doctor_text_alpha, 0.0, 0.68)
+	dialogue_fade.tween_method(_set_father_text_alpha, _father_text_alpha, 0.0, 0.68)
+	dialogue_fade.tween_method(_set_mother_text_alpha, _mother_text_alpha, 0.0, 0.68)
 	var flash := create_tween()
 	flash.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	flash.tween_method(_set_white_flash_alpha, 0.0, 1.0, 0.68)
@@ -676,7 +733,7 @@ func _fade_to_ending_cards() -> void:
 ## 黑场落定后的第一张卡：医疗声明（玩家要求排在制作名单之前）。
 func _show_disclaimer_card() -> void:
 	_phase = Phase.DISCLAIMER
-	_black_alpha = 1.0
+	_set_black_alpha(1.0)
 	_farewell_label.visible = false
 	_ending_card.visible = true
 	_ending_card.modulate.a = 0.0
@@ -838,6 +895,8 @@ func _set_mother_target_glow(value: float) -> void:
 
 func _set_white_flash_alpha(value: float) -> void:
 	_white_flash_alpha = clampf(value, 0.0, 1.0)
+	if is_instance_valid(_white_flash_rect):
+		_white_flash_rect.color.a = _white_flash_alpha
 	queue_redraw()
 
 
@@ -863,6 +922,8 @@ func _set_cg_family_alpha(value: float) -> void:
 
 func _set_black_alpha(value: float) -> void:
 	_black_alpha = clampf(value, 0.0, 1.0)
+	if is_instance_valid(_black_rect):
+		_black_rect.color.a = _black_alpha
 	queue_redraw()
 
 
@@ -929,10 +990,8 @@ func _draw() -> void:
 	else:
 		_draw_dialogue_scene()
 	_draw_grain()
-	if _white_flash_alpha > 0.001:
-		draw_rect(Rect2(Vector2.ZERO, DESIGN_SIZE), Color(1.0, 1.0, 1.0, _white_flash_alpha), true)
-	if _black_alpha > 0.001:
-		draw_rect(Rect2(Vector2.ZERO, DESIGN_SIZE), Color(0.0, 0.0, 0.0, _black_alpha), true)
+	# 白闪 / 黑场不在这里画：_draw 在子节点之下，盖不住 Label 台词。
+	# 两层幕布是真正的 ColorRect 子节点（见 _build_fx_overlay）。
 
 
 func _draw_dialogue_scene() -> void:

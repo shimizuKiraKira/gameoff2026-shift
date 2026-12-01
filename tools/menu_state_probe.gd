@@ -5,7 +5,7 @@ extends Node
 ## 验的是四件事：
 ##   1. MenuState.stage() 在五次 finish_run 之后是不是 1 → 2 → 3 → 2 → 3
 ##   2. 每个态换的背景图对不对（一 / 二 / 三）
-##   3. 第一个条目（入梦）的字对不对（一 = 开始回忆；二 / 三 = 开始陪护）
+##   3. 第一个条目（入梦）的字对不对（一 = 开始回忆；二 = 开始陪护；三 = 再次回忆）
 ##   4. 整页去色只开在二周目那两页：一周目页上是彩色的，通关过也不许变黑白
 ##   5. 二 / 三态整页浅底：标题与菜单项一起压成墨黑，一态保持原色
 ##
@@ -51,13 +51,13 @@ func _ready() -> void:
 	await _check("一周目通关", 2, "run2/bg.png", "开始陪护", true)
 
 	GameGlobal.finish_run(2)
-	await _check("二周目通关", 3, "run3/bg.png", "开始陪护", true)
+	await _check("二周目通关", 3, "run3/bg.png", "再次回忆", true)
 
 	GameGlobal.finish_run(1)
 	await _check("再次通关一周目", 2, "run2/bg.png", "开始陪护", false)
 
 	GameGlobal.finish_run(2)
-	await _check("再次通关二周目", 3, "run3/bg.png", "开始陪护", false)
+	await _check("再次通关二周目", 3, "run3/bg.png", "再次回忆", false)
 
 	# 模拟「关掉游戏再打开」：从磁盘重读，态不能退回去
 	GameGlobal.load_save()
@@ -67,7 +67,7 @@ func _ready() -> void:
 	Loc.set_language("en")
 	_menu.call("on_menu_shown")
 	await get_tree().process_frame
-	_expect("英文开始键", _first_label(), "Stay with Her")
+	_expect("英文开始键", _first_label(), "Reminisce Again")
 
 	GameGlobal.restore_wiped_backup()
 

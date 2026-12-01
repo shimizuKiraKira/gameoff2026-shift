@@ -12,6 +12,8 @@ extends Node2D
 ##   3.55–4.65  清晰 → 稍微模糊
 ##   4.65 起     在「稍微清晰 / 稍微模糊」之间来回（这就是眼泪一直在眼里）
 ##   5.45        哭够 5 秒：气泡换回规整框，说爸爸第一句，手从头帘后面垂下来
+##               （糖贴在掌心，跟手共用一条位移和透明度 —— 一起出现、一起递过来，
+##               不是「手先到、糖后冒」）
 ##   +2.4/+4.8   爸爸第二句、第三句；第三句出现的那一刻糖才可以点
 ##   点糖        糖化掉 → 爸爸第四句 → 糖糖「嗯……约好了……」→ 交回 LevelDirector 切关
 ##
@@ -262,14 +264,20 @@ func _tick_body(delta: float) -> void:
 		_dad_gone = clampf(_dad_gone + delta / maxf(dad_out_seconds, 0.01), 0.0, 1.0)
 	var k: float = Vfx.smooth01(_dad)
 	var offset: Vector2 = dad_rise * (1.0 - k) + dad_leave * _dad_gone
+	# 手和糖是同一件东西：同一条位移、同一条透明度，从进场第一帧就一起淡入。
+	# 糖若自己一条曲线（以前是按 k > 0.28 硬切、且整颗不透明），就会「手先到、糖后冒」，
+	# 像掌心凭空长出一颗糖；这里让它贴在掌心、跟着手一起被递到糖糖眼前。
+	var hand_a: float = k * (1.0 - 0.82 * _dad_gone)
 	if _dad_hand != null:
 		_dad_hand.position = _dad_home + offset
 		# 正式美术是一整幅 1280×720 的手层：收回去时淡得比旧占位图更狠一点，
 		# 否则停在 38% 会像一张半透明的贴纸浮在画面上
-		_dad_hand.modulate.a = k * (1.0 - 0.82 * _dad_gone)
-	if _candy != null:
-		_candy.position = _candy_home + dad_rise * (1.0 - k)
-		_candy.visible = k > 0.28 and not _taken
+		_dad_hand.modulate.a = hand_a
+	if _candy != null and not _taken:
+		_candy.position = _candy_home + offset
+		_candy.modulate.a = hand_a
+		# 第一帧 _dad 还是 0，别在开场那一下把糖闪出来
+		_candy.visible = _dad > 0.0
 
 
 func _tick_box(delta: float) -> void:

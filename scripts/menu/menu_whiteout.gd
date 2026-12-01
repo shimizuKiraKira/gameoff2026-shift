@@ -1,10 +1,10 @@
 class_name MenuWhiteout
 extends ColorRect
-## 主界面「开始陪护」的模糊泛白过渡层。
+## 主界面「再次回忆」（三态）的模糊泛白过渡层。
 ##
 ## 一整块挂菜单最上层的 ColorRect：平时整层不可见（采样 screen_texture
 ## 的节点只要可见就付一次 backbuffer 拷贝，见 menu_whiteout.gdshader），
-## 点了「开始陪护」才显出来，把整页先糊掉、再推成白，白透之后由
+## 点了「再次回忆」才显出来，把整页先糊掉、再推成白，白透之后由
 ## MainMenu 在白里换状态，然后原路退掉 —— 露出来的就是一周目封面。
 ##
 ## 泛白必须走自己这块幕布而不是 GlobalTransition：那条只有一层纯色，

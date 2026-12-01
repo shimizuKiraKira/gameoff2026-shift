@@ -115,6 +115,10 @@
 		"en": "Stay with Her",
 		"zh": "开始陪护"
 	},
+	"Reminisce Again": {
+		"en": "Reminisce Again",
+		"zh": "再次回忆"
+	},
 	"Settings": {
 		"en": "Settings",
 		"zh": "设置"
@@ -203,17 +207,13 @@
 		"en": "The Music Box",
 		"zh": "八音盒"
 	},
-	"Five Notes": {
-		"en": "Five Notes",
-		"zh": "五个音"
+	"Pentatonic Scale": {
+		"en": "Pentatonic Scale",
+		"zh": "五声音阶"
 	},
 	"The Desk": {
 		"en": "The Desk",
 		"zh": "书桌"
-	},
-	"(School taught us how to make a kite today. I want to make one too.)": {
-		"en": "(School taught us how to make a kite today. I want to make one too.)",
-		"zh": "（今天学校教我们做风筝。我也想做一个。）"
 	},
 	"(The bones are thin and light. Now the paper.)": {
 		"en": "(The bones are thin and light. Now the paper.)",
@@ -263,13 +263,9 @@
 		"en": "That's not the right one, sweetie. No rush.",
 		"zh": "用的不是这个哦，别着急。"
 	},
-	"“You can't make a kite out of homework, silly.”": {
-		"en": "“You can't make a kite out of homework, silly.”",
-		"zh": "“作业本可做不成风筝，傻孩子。”"
-	},
-	"“Not the textbook. Papa would tell me off.”": {
-		"en": "“Not the textbook. Papa would tell me off.”",
-		"zh": "“别拿课本。爸爸会骂我的。”"
+	"Books aren't for making kites!": {
+		"en": "Books aren't for making kites!",
+		"zh": "可不能拿书做风筝哟。"
 	},
 	"(Papa leans over to look. “Take your time.”)": {
 		"en": "(Papa leans over to look. “Take your time.”)",
@@ -495,10 +491,6 @@
 		"en": "The Towel",
 		"zh": "凉毛巾"
 	},
-	"(drag the towel onto your forehead)": {
-		"en": "(drag the towel onto your forehead)",
-		"zh": "（把毛巾拖到自己额头上）"
-	},
 	"“It's cool.”": {
 		"en": "“It's cool.”",
 		"zh": "“凉凉的……”"
@@ -638,10 +630,6 @@
 	"“I'm very sorry for your loss.”": {
 		"en": "“I'm very sorry for your loss.”",
 		"zh": "“家属，节哀吧。”"
-	},
-	"(click to go back)": {
-		"en": "(click to go back)",
-		"zh": "（点一下回到开始）"
 	},
 	"The Ward": {
 		"en": "The Ward",
@@ -997,7 +985,7 @@
 	},
 	"Only kids who don't cry get some.": {
 		"en": "Only kids who don't cry get some.",
-		"zh": "只有不哭的小朋友可以吃哦。"
+		"zh": "只有不哭的小朋友可以吃呀。"
 	},
 	"Later, Daddy'll make lots and lots of pretty kites with you!": {
 		"en": "Later, Daddy'll make lots and lots of pretty kites with you!",
@@ -1005,7 +993,7 @@
 	},
 	"Mm... really...？": {
 		"en": "Mm... really...？",
-		"zh": "嗯……约好了……"
+		"zh": "那……约好了……"
 	},
 	"Next time, I'm making a flower-shaped one!": {
 		"en": "Next time, I'm making a flower-shaped one!",
@@ -1107,6 +1095,10 @@
 		"en": "“Baby, sleep now.”",
 		"zh": "“宝宝啊，睡吧。”"
 	},
+	"“Mama still can't bear to let you go.”": {
+		"en": "“Mama still can't bear to let you go.”",
+		"zh": "“妈妈还是舍不得你呀。”"
+	},
 	"All right. Medicine's done. Now get some good sleep.": {
 		"en": "All right. Medicine's done. Now get some good sleep.",
 		"zh": "好啦，吃完药就好好睡一觉吧。"
@@ -1147,10 +1139,6 @@
 		"en": "(tap the cap off the bottle)",
 		"zh": "（点一下瓶盖）"
 	},
-	"(put the pill in my palm)": {
-		"en": "(put the pill in my palm)",
-		"zh": "（把药片放到掌心）"
-	},
 	"(turn the key)": {
 		"en": "(turn the key)",
 		"zh": "（点发条上弦）"
@@ -1162,14 +1150,6 @@
 	"(pull the lamp switch down)": {
 		"en": "(pull the lamp switch down)",
 		"zh": "（向下拉动台灯开关）"
-	},
-	"(tap the lamp)": {
-		"en": "(tap the lamp)",
-		"zh": "（点一下天花板上的灯）"
-	},
-	"(drag the word into the blank)": {
-		"en": "(drag the word into the blank)",
-		"zh": "（把词拖进空里）"
 	},
 	"Medicine and Candy": {
 		"en": "Medicine and Candy",
@@ -1363,9 +1343,9 @@
 		"en": "Thank you for playing",
 		"zh": "感谢游玩"
 	},
-	"The First Rescue": {
-		"en": "The First Rescue",
-		"zh": "第一次抢救"
+	"Rescue": {
+		"en": "Rescue",
+		"zh": "抢救"
 	},
 	"The Last Decision": {
 		"en": "The Last Decision",
@@ -1403,25 +1383,221 @@
 		"en": "Mommy's staying with you. Please... just hang on...",
 		"zh": "妈妈陪着你呢，一定要挺住啊。"
 	},
-	"ng_rescue.dialog.4": {
-		"en": "Her oxygen's really low!",
-		"zh": "血氧很低！"
-	},
-	"ng_rescue.dialog.5": {
-		"en": "No heartbeat!",
-		"zh": "没心跳了！"
-	},
-	"ng_rescue.dialog.6": {
+	"ng_rescue.info.1": {
 		"en": "Push a dose of epinephrine!",
 		"zh": "推一支肾上腺素！"
 	},
-	"ng_rescue.dialog.7": {
-		"en": "Stay with me, kiddo!",
-		"zh": "孩子挺住啊！"
+	"ng_rescue.info.2": {
+		"en": "Hang in there, kiddo!",
+		"zh": "孩子挺住！"
 	},
-	"ng_rescue.dialog.8": {
-		"en": "She's barely responding...",
-		"zh": "反应太微弱了……"
+	"ng_rescue.info.3": {
+		"en": "Any improvement?",
+		"zh": "有好转吗？"
+	},
+	"ng_rescue.shout.cart.1": {
+		"en": "Coming through!",
+		"zh": "让一下！"
+	},
+	"ng_rescue.shout.cart.2": {
+		"en": "Epinephrine's here!",
+		"zh": "肾上腺素在这！"
+	},
+	"ng_rescue.shout.cart.3": {
+		"en": "Where's the extension tubing?",
+		"zh": "延长管在哪！"
+	},
+	"ng_rescue.shout.cart.4": {
+		"en": "Pass me some gauze.",
+		"zh": "纱布递我一下"
+	},
+	"ng_rescue.shout.cart.5": {
+		"en": "The IV's not flowing. We need to restart it.",
+		"zh": "留置针不通了，要重打。"
+	},
+	"ng_rescue.shout.amp.1": {
+		"en": "Get another ampoule of dexamethasone ready!",
+		"zh": "地塞米松再备一支！"
+	},
+	"ng_rescue.shout.amp.2": {
+		"en": "BP's too low—we need a pressor!",
+		"zh": "血压太低了，需要升压！"
+	},
+	"ng_rescue.shout.amp.3": {
+		"en": "Heart rate's off—get atropine ready.",
+		"zh": "心率不对，准备阿托品"
+	},
+	"ng_rescue.shout.amp.4": {
+		"en": "Get two bags of normal saline.",
+		"zh": "去拿两袋生理盐水"
+	},
+	"ng_rescue.shout.amp.5": {
+		"en": "One ampoule of norepinephrine—get it on the pump.",
+		"zh": "去甲肾上腺素一支，泵上"
+	},
+	"ng_rescue.shout.syr.1": {
+		"en": "Get the air bubbles out!",
+		"zh": "排气泡！"
+	},
+	"ng_rescue.shout.syr.2": {
+		"en": "Switch to a smaller needle.",
+		"zh": "换小一号的针头"
+	},
+	"ng_rescue.shout.syr.3": {
+		"en": "Mix a different drug.",
+		"zh": "重新配一种药"
+	},
+	"ng_rescue.shout.syr.4": {
+		"en": "Push the epinephrine now.",
+		"zh": "现在推肾上腺素"
+	},
+	"ng_rescue.shout.syr.5": {
+		"en": "Push another one!",
+		"zh": "再推一支！"
+	},
+	"ng_rescue.shout.drip.1": {
+		"en": "What's alarming?",
+		"zh": "什么报警了？"
+	},
+	"ng_rescue.shout.drip.2": {
+		"en": "What are the numbers?",
+		"zh": "示数怎么样了"
+	},
+	"ng_rescue.shout.drip.3": {
+		"en": "Any improvement?",
+		"zh": "有好转么？"
+	},
+	"ng_rescue.shout.drip.4": {
+		"en": "Give me the O2 sat.",
+		"zh": "报一下血氧"
+	},
+	"ng_rescue.shout.drip.5": {
+		"en": "How's the airway?",
+		"zh": "气道情况怎么样？"
+	},
+	"ng_rescue.shout.write.1": {
+		"en": "Remember to dilute it.",
+		"zh": "记得稀释"
+	},
+	"ng_rescue.shout.write.2": {
+		"en": "Double-check the drug name.",
+		"zh": "你再核对一下药名"
+	},
+	"ng_rescue.shout.write.3": {
+		"en": "That's the wrong concentration, isn't it?",
+		"zh": "这个浓度不对？"
+	},
+	"ng_rescue.shout.write.4": {
+		"en": "Label it!",
+		"zh": "贴标签！"
+	},
+	"ng_rescue.shout.write.5": {
+		"en": "Switch to a different drug!",
+		"zh": "换另外一种药！"
+	},
+	"ng_rescue.shout.16": {
+		"en": "It's not working—O2 sat's only in the sixties!",
+		"zh": "不行，血氧只有60多了！"
+	},
+	"ng_rescue.shout.17": {
+		"en": "Heart rate's too slow...",
+		"zh": "心动太慢了……"
+	},
+	"ng_rescue.shout.18": {
+		"en": "The brain swelling isn't easing...",
+		"zh": "还是脑水肿……"
+	},
+	"ng_rescue.shout.19": {
+		"en": "...we can't get a peripheral IV in.",
+		"zh": "……外周静脉针打不下去了"
+	},
+	"ng_rescue.shout.20": {
+		"en": "One, two, three... switch compressors!",
+		"zh": "1、2、3……换人按压！"
+	},
+	"ng_rescue.shout.21": {
+		"en": "Bring the defibrillator over!",
+		"zh": "除颤仪推过来！"
+	},
+	"ng_rescue.shout.22": {
+		"en": "Have the family step out.",
+		"zh": "让家属回避一下"
+	},
+	"ng_rescue.shout.23": {
+		"en": "Check the infusion pump tubing.",
+		"zh": "输液泵管路看一下"
+	},
+	"ng_rescue.shout.24": {
+		"en": "Is the blood gas back yet?",
+		"zh": "血气报告出了吗？"
+	},
+	"ng_rescue.shout.25": {
+		"en": "Intracranial pressure's too high...",
+		"zh": "颅内压太大了……"
+	},
+	"ng_rescue.shout.26": {
+		"en": "What's the ECMO status?",
+		"zh": "ECMO情况怎么样？"
+	},
+	"ng_rescue.shout.27": {
+		"en": "It's multiple organ failure now...",
+		"zh": "已经多器官衰竭了……"
+	},
+	"ng_rescue.shout.28": {
+		"en": "...EEG activity's very poor.",
+		"zh": "……脑电活动很差了。"
+	},
+	"ng_rescue.shout.29": {
+		"en": "Pupils are unequal and poorly reactive to light.",
+		"zh": "瞳孔不等大，对光反射很差。"
+	},
+	"ng_rescue.shout.30": {
+		"en": "Note the time.",
+		"zh": "记一下现在的时间。"
+	},
+	"ng_rescue.shout.31": {
+		"en": "Bring the family in...",
+		"zh": "把家属喊进来吧……"
+	},
+	"ng_rescue.shout.32": {
+		"en": "Still no response...",
+		"zh": "还是没有恢复……"
+	},
+	"ng_rescue.shout.33": {
+		"en": "Do we keep going?",
+		"zh": "还要继续么？"
+	},
+	"ng_rescue.shout.34": {
+		"en": "She's seizing again.",
+		"zh": "抽搐又开始了。"
+	},
+	"ng_rescue.shout.35": {
+		"en": "Get the attending here.",
+		"zh": "叫主任过来。"
+	},
+	"ng_rescue.monitor.error": {
+		"en": "No, not that button!",
+		"zh": "不对，不是这个按钮！"
+	},
+	"ng_rescue.monitor.error2": {
+		"en": "That cable doesn't go here! The readings are wrong!",
+		"zh": "这根线不是接到这里的！数据错了！"
+	},
+	"ng_rescue.cart.error": {
+		"en": "Careful—don't tip it over!",
+		"zh": "小心点，别倒了！"
+	},
+	"ng_rescue.syringe.error": {
+		"en": "The air bubble's still there! Don't inject!",
+		"zh": "气泡没排出去！别打！"
+	},
+	"ng_rescue.bottle.error": {
+		"en": "Careful—don't cut yourself!",
+		"zh": "小心，别割破自己了！"
+	},
+	"ng_rescue.drip.error": {
+		"en": "The rate's wrong!",
+		"zh": "速率不对！"
 	},
 	"ng_end.line.01b_doctor": {
 		"en": "She's very weak now. Another round of resuscitation may only make her suffer more without really helping her.",
@@ -1430,5 +1606,109 @@
 	"ng_end.line.01c_doctor": {
 		"en": "Her body can't take much more, and at this point, continuing treatment may no longer be in her best interest.",
 		"zh": "身体已经经不住这么折腾了，继续治疗有可能不是在帮她。"
+	},
+	"The Doctor's Office": {
+		"en": "The Doctor's Office",
+		"zh": "医生办公室"
+	},
+	"Do you have a minute? There's something I need to talk to you about.": {
+		"en": "Do you have a minute? There's something I need to talk to you about.",
+		"zh": "家长现在有时间吗，有点事要和您说一下。"
+	},
+	"Please, have a seat.": {
+		"en": "Please, have a seat.",
+		"zh": "您先坐。"
+	},
+	"The test results are back, and I thought I should talk to you about them privately.": {
+		"en": "The test results are back, and I thought I should talk to you about them privately.",
+		"zh": "检查报告出来了，我认为应该单独和您说一下。"
+	},
+	"...": {
+		"en": "...",
+		"zh": "……"
+	},
+	"It's... not good, is it?": {
+		"en": "It's... not good, is it?",
+		"zh": "是不是……不太好。"
+	},
+	"All I can say is... it's more serious than we expected.": {
+		"en": "All I can say is... it's more serious than we expected.",
+		"zh": "我只能说……比我们预想的更重一些。"
+	},
+	"Tangtang has been diagnosed with acute necrotizing encephalopathy—ANE. It comes on very quickly, mainly affects the brain, and can cause severe brain swelling and damage.": {
+		"en": "Tangtang has been diagnosed with acute necrotizing encephalopathy—ANE. It comes on very quickly, mainly affects the brain, and can cause severe brain swelling and damage.",
+		"zh": "糖糖确诊的是急性坏死性脑病，简称 ANE。这个病起病很急，主要影响大脑，可能造成比较严重的脑水肿和脑损伤。"
+	},
+	"So... can it be treated?": {
+		"en": "So... can it be treated?",
+		"zh": "那……还能治吗？"
+	},
+	"As for a cure... there isn't one right now that can reliably reverse brain damage that's already happened.": {
+		"en": "As for a cure... there isn't one right now that can reliably reverse brain damage that's already happened.",
+		"zh": "根治的话……目前还没有一种治疗方法，能保证把已经发生的脑损伤逆转。"
+	},
+	"But we'll keep working to control the pressure in her brain, support her breathing and circulation, and watch closely for any changes in how she responds.": {
+		"en": "But we'll keep working to control the pressure in her brain, support her breathing and circulation, and watch closely for any changes in how she responds.",
+		"zh": "但我们会继续帮她控制颅内压、维持呼吸和循环，也会密切观察她接下来的反应。"
+	},
+	"She's still fighting, and we'll do everything we can to treat her.": {
+		"en": "She's still fighting, and we'll do everything we can to treat her.",
+		"zh": "毕竟孩子也还没有放弃，我们会尽全力救治她的。"
+	},
+	"Still... she isn't out of danger yet. We'll let you know right away if anything changes.": {
+		"en": "Still... she isn't out of danger yet. We'll let you know right away if anything changes.",
+		"zh": "不过……她现在还没有渡过危险期。接下来有什么变化，我们会及时告诉您。"
+	},
+	"...I know this is hard to hear. Take a seat for a moment. If anything isn't clear, I'll go over it again.": {
+		"en": "...I know this is hard to hear. Take a seat for a moment. If anything isn't clear, I'll go over it again.",
+		"zh": "……我知道这个消息很难接受，先坐会儿吧，有什么没听明白的，我再跟您解释。"
+	},
+	"I understand...": {
+		"en": "I understand...",
+		"zh": "明白了……"
+	},
+	"Your hospital bill may change as treatment continues. Please check with the nurses' station.": {
+		"en": "Your hospital bill may change as treatment continues. Please check with the nurses' station.",
+		"zh": "后续的住院费用可能还会有变动，您先去护士站确认一下吧。"
+	},
+	"Okay... thank you, Doctor.": {
+		"en": "Okay... thank you, Doctor.",
+		"zh": "好的……谢谢你大夫。"
+	},
+	"The Nurses' Station": {
+		"en": "The Nurses' Station",
+		"zh": "护士站"
+	},
+	"WHY...": {
+		"en": "WHY...",
+		"zh": "为什么……"
+	},
+	"My sweet girl... why?": {
+		"en": "My sweet girl... why?",
+		"zh": "我的乖宝……为什么"
+	},
+	"Daddy earned all that money... and you never even got to spend it...": {
+		"en": "Daddy earned all that money... and you never even got to spend it...",
+		"zh": "爸爸挣钱你还没花到呢……"
+	},
+	"Honey... I'm sorry...": {
+		"en": "Honey... I'm sorry...",
+		"zh": "老婆……对不起……"
+	},
+	"How did it come to this...": {
+		"en": "How did it come to this...",
+		"zh": "为什么会变成这样……"
+	},
+	"Can you still wake up?": {
+		"en": "Can you still wake up?",
+		"zh": "你还能醒过来吗？"
+	},
+	"I just want to see you smile at me one more time...": {
+		"en": "I just want to see you smile at me one more time...",
+		"zh": "真想让你再对我笑一笑啊……"
+	},
+	"The payment has gone through. Please take your receipt.": {
+		"en": "The payment has gone through. Please take your receipt.",
+		"zh": "交完了，给您回执。"
 	}
 }

@@ -10,6 +10,62 @@ text = "(Bones, paper, colour, scissors, glue — a swallow is taking shape.)"
 hold = 3.6
 delay_before = 0.2
 
+[sub_resource type="Resource" id="Line_intro_1"]
+script = ExtResource("2_line")
+text = "Daddy, one of the kids at school said he went to the park to fly a kite last week..."
+hold = 3.2
+delay_before = 0.2
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Line_intro_15"]
+script = ExtResource("2_line")
+text = "I wanna go fly a kite too!"
+hold = 2.4
+delay_before = 0.2
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Line_intro_16"]
+script = ExtResource("2_line")
+text = "Sure. Wanna make it even cooler?"
+hold = 2.4
+delay_before = 0.2
+speaker = "Papa"
+
+[sub_resource type="Resource" id="Line_intro_17"]
+script = ExtResource("2_line")
+text = "How about we make one ourselves?"
+hold = 2.6
+delay_before = 0.2
+speaker = "Papa"
+
+[sub_resource type="Resource" id="Line_intro_2"]
+script = ExtResource("2_line")
+text = "...First we make the frame and lay it on the paper. Then we draw a picture, cut out the shape, and glue it onto the frame..."
+hold = 3.4
+delay_before = 0.2
+speaker = "Papa"
+
+[sub_resource type="Resource" id="Line_intro_19"]
+script = ExtResource("2_line")
+text = "One step at a time, Tangtang. Daddy's right here to help."
+hold = 2.8
+delay_before = 0.2
+speaker = "Papa"
+
+[sub_resource type="Resource" id="Line_intro_3"]
+script = ExtResource("2_line")
+text = "I wanna fly the kite I made with Daddy!"
+hold = 2.6
+delay_before = 0.2
+speaker = "Tangtang"
+
+[sub_resource type="Resource" id="Line_intro_4"]
+script = ExtResource("2_line")
+text = "That's what Daddy was thinking too. Come on, let's go!"
+hold = 2.4
+delay_before = 0.2
+speaker = "Papa"
+
 [sub_resource type="Resource" id="Opt_bamboo"]
 script = ExtResource("3_opt")
 option_id = &"bamboo"
@@ -25,6 +81,7 @@ option_id = &"paper"
 art_id = &"s2_paper_sheet"
 scale_k = 0.6162
 miss_text = "That's not the right one, sweetie. No rush."
+miss_speaker = "Papa"
 sfx_step = &"paper"
 produced_art = &"s2_kite_skinned"
 
@@ -34,6 +91,7 @@ option_id = &"paint"
 art_id = &"s2_paint"
 scale_k = 0.8023
 miss_text = "That's not the right one, sweetie. No rush."
+miss_speaker = "Papa"
 sfx_step = &"paint"
 produced_art = &"s2_kite_painted"
 
@@ -43,6 +101,7 @@ option_id = &"scissors"
 art_id = &"s2_scissors"
 scale_k = 0.782
 miss_text = "That's not the right one, sweetie. No rush."
+miss_speaker = "Papa"
 sfx_step = &"snip"
 produced_art = &"s2_kite_trimmed"
 
@@ -52,6 +111,7 @@ option_id = &"glue"
 art_id = &"s2_glue"
 scale_k = 0.6625
 miss_text = "That's not the right one, sweetie. No rush."
+miss_speaker = "Papa"
 sfx_step = &"glue"
 produced_art = &"s2_kite_glued"
 
@@ -60,76 +120,16 @@ script = ExtResource("3_opt")
 option_id = &"notebook"
 art_id = &"s2_old_book_a"
 scale_k = 1.035
-miss_text = "“You can't make a kite out of homework, silly.”"
+miss_text = "Books aren't for making kites!"
+miss_speaker = "Papa"
 
 [sub_resource type="Resource" id="Opt_textbook"]
 script = ExtResource("3_opt")
 option_id = &"textbook"
 art_id = &"s2_old_book_b"
 scale_k = 0.96
-miss_text = "“Not the textbook. Papa would tell me off.”"
-
-[sub_resource type="Resource" id="Line_intro_1"]
-script = ExtResource("2_line")
-text = "Daddy, one of the kids at school said he went to the park to fly a kite last week..."
-speaker = "Tangtang"
-hold = 3.2
-delay_before = 0.2
-
-[sub_resource type="Resource" id="Line_intro_15"]
-script = ExtResource("2_line")
-text = "I wanna go fly a kite too!"
-speaker = "Tangtang"
-hold = 2.4
-delay_before = 0.2
-
-[sub_resource type="Resource" id="Line_intro_16"]
-script = ExtResource("2_line")
-text = "Sure. Wanna make it even cooler?"
-speaker = "Papa"
-hold = 2.4
-delay_before = 0.2
-
-[sub_resource type="Resource" id="Line_intro_17"]
-script = ExtResource("2_line")
-text = "How about we make one ourselves?"
-speaker = "Papa"
-hold = 2.6
-delay_before = 0.2
-
-[sub_resource type="Resource" id="Line_intro_2"]
-script = ExtResource("2_line")
-text = "...First we make the frame and lay it on the paper. Then we draw a picture, cut out the shape, and glue it onto the frame..."
-speaker = "Papa"
-hold = 3.4
-delay_before = 0.2
-
-[sub_resource type="Resource" id="Line_intro_19"]
-script = ExtResource("2_line")
-text = "One step at a time, Tangtang. Daddy's right here to help."
-speaker = "Papa"
-hold = 2.8
-delay_before = 0.2
-
-[sub_resource type="Resource" id="Line_intro_3"]
-script = ExtResource("2_line")
-text = "I wanna fly the kite I made with Daddy!"
-speaker = "Tangtang"
-hold = 2.6
-delay_before = 0.2
-
-[sub_resource type="Resource" id="Line_intro_4"]
-script = ExtResource("2_line")
-text = "That's what Daddy was thinking too. Come on, let's go!"
-speaker = "Papa"
-hold = 2.4
-delay_before = 0.2
-
-[sub_resource type="Resource" id="Line_step0"]
-script = ExtResource("2_line")
-text = "(School taught us how to make a kite today. I want to make one too.)"
-hold = 2.8
-delay_before = 0.4
+miss_text = "Books aren't for making kites!"
+miss_speaker = "Papa"
 
 [sub_resource type="Resource" id="Line_step1"]
 script = ExtResource("2_line")
@@ -160,8 +160,8 @@ script = ExtResource("1_data")
 interact_id = &"mem06_craft"
 title = "The Kite"
 options = Array[Resource]([SubResource("Opt_bamboo"), SubResource("Opt_paper"), SubResource("Opt_paint"), SubResource("Opt_scissors"), SubResource("Opt_glue"), SubResource("Opt_notebook"), SubResource("Opt_textbook")])
+step_lines = Array[Resource]([null, SubResource("Line_step1"), SubResource("Line_step2"), SubResource("Line_step3"), SubResource("Line_step4")])
 intro_lines = Array[Resource]([SubResource("Line_intro_1"), SubResource("Line_intro_15"), SubResource("Line_intro_16"), SubResource("Line_intro_17"), SubResource("Line_intro_2"), SubResource("Line_intro_19"), SubResource("Line_intro_3"), SubResource("Line_intro_4")])
-step_lines = Array[Resource]([SubResource("Line_step0"), SubResource("Line_step1"), SubResource("Line_step2"), SubResource("Line_step3"), SubResource("Line_step4")])
 completion_lines = Array[Resource]([SubResource("Line_ok")])
 nudge_text = "(Papa leans over to look. “Take your time.”)"
 nudge_after_misses = 0

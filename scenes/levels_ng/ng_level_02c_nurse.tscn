@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels_ng/ng_nurse_stage.gd" id="1_stage"]
+[ext_resource type="Texture2D" path="res://assets/art/ng_nurse_station/IMG_2980.JPG" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ng_nurse_station/IMG_2983.PNG" id="3_wallet"]
+[ext_resource type="Texture2D" path="res://assets/art/ng_nurse_station/IMG_2987.PNG" id="4_card"]
+[ext_resource type="Texture2D" path="res://assets/art/ng_nurse_station/IMG_2986.PNG" id="5_receipt"]
+[ext_resource type="Script" path="res://scripts/levels_ng/ng2_bubble.gd" id="6_bubble"]
+
+[node name="NgLevel02cNurse" type="Node2D"]
+script = ExtResource("1_stage")
+
+[node name="Back" type="ColorRect" parent="."]
+z_index = -100
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Page" type="Node2D" parent="."]
+
+[node name="Bg" type="Sprite2D" parent="Page"]
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="Props" type="Node2D" parent="Page"]
+
+[node name="Wallet" type="Sprite2D" parent="Page/Props"]
+z_index = 10
+texture = ExtResource("3_wallet")
+centered = false
+
+[node name="Card" type="Sprite2D" parent="Page/Props"]
+z_index = 11
+texture = ExtResource("4_card")
+centered = false
+
+[node name="Receipt" type="Sprite2D" parent="Page/Props"]
+z_index = 20
+texture = ExtResource("5_receipt")
+centered = false
+
+[node name="Guide" type="Node2D" parent="Page"]
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 12
+
+[node name="Bubble" type="Node2D" parent="Overlay"]
+script = ExtResource("6_bubble")
+
+[node name="FloatRoot" type="Node2D" parent="Overlay"]
+
+[node name="BlackoutLayer" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="Black" type="ColorRect" parent="BlackoutLayer"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

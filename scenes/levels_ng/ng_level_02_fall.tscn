@@ -32,7 +32,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage2/交互四/IMG_2723.PNG" id="40_sky_l"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage2/交互四/IMG_2719.PNG" id="41_sky_r"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage2/交互四/IMG_2718.PNG" id="42_hand"]
-[ext_resource type="Texture2D" path="res://assets/art/n_office_stage2/交互四/IMG_2724.PNG" id="43_hand_held"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage2/交互六/IMG_2738.PNG" id="43_hand_held"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage2/交互四/IMG_2720.PNG" id="44_cloud_mid"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage2/交互四/IMG_2721.PNG" id="45_cloud_top"]
 
@@ -52,6 +52,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2652.PNG" id="73_mb_face"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2653.PNG" id="74_mb_bar"]
 [ext_resource type="Texture2D" path="res://assets/art/fx_glow_soft.png" id="75_glow"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage2/边框墨条/ink_bar_mid.png" id="80_bar_mid"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage2/边框墨条/ink_bar_wide.png" id="81_bar_wide"]
 
 [node name="NgLevel02Fall" type="Node2D"]
 script = ExtResource("1_entry")
@@ -112,7 +114,7 @@ centered = false
 
 [node name="Mask" type="Sprite2D" parent="Acts/Window"]
 z_as_relative = false
-z_index = 100
+z_index = 200
 texture = ExtResource("10_mask")
 centered = false
 
@@ -167,7 +169,7 @@ centered = false
 [node name="Nurse" type="Sprite2D" parent="Acts/Ward/LeftCell"]
 visible = false
 position = Vector2(130, 33)
-scale = Vector2(0.9028, 0.9028)
+scale = Vector2(0.925, 0.925)
 texture = ExtResource("34_nurse")
 centered = false
 
@@ -210,9 +212,21 @@ position = Vector2(350, 330)
 
 [node name="Frame" type="Sprite2D" parent="Acts/Ward"]
 z_as_relative = false
-z_index = 100
+z_index = 200
 texture = ExtResource("20_frame2")
 centered = false
+
+[node name="Seam" type="TextureRect" parent="Acts/Ward"]
+z_as_relative = false
+z_index = 210
+offset_left = 710.0
+offset_top = 33.0
+offset_right = 767.0
+offset_bottom = 683.0
+mouse_filter = 2
+texture = ExtResource("80_bar_mid")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="Sky" type="Node2D" parent="Acts"]
 visible = false
@@ -267,8 +281,10 @@ centered = false
 
 [node name="HandArtHeld" type="Sprite2D" parent="Acts/Sky/RightCell"]
 visible = false
-position = Vector2(742.2, -38)
-scale = Vector2(1.1, 1.1)
+z_as_relative = false
+z_index = 0
+position = Vector2(753, 30)
+scale = Vector2(0.74234, 0.74234)
 texture = ExtResource("43_hand_held")
 centered = false
 
@@ -290,9 +306,21 @@ position = Vector2(1050, 300)
 
 [node name="Frame" type="Sprite2D" parent="Acts/Sky"]
 z_as_relative = false
-z_index = 100
+z_index = 200
 texture = ExtResource("20_frame2")
 centered = false
+
+[node name="Seam" type="TextureRect" parent="Acts/Sky"]
+z_as_relative = false
+z_index = 210
+offset_left = 710.0
+offset_top = 33.0
+offset_right = 767.0
+offset_bottom = 683.0
+mouse_filter = 2
+texture = ExtResource("80_bar_mid")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="Cabinet" type="Node2D" parent="Acts"]
 visible = false
@@ -331,14 +359,14 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("44_cloud_mid")
 centered = false
 
-[node name="CabCell" type="Node2D" parent="Acts/Cabinet"]
-modulate = Color(1, 1, 1, 0)
-
-[node name="Bg" type="Sprite2D" parent="Acts/Cabinet/CabCell"]
+[node name="RightBg" type="Sprite2D" parent="Acts/Cabinet"]
 position = Vector2(755, 33)
 scale = Vector2(0.9029, 0.9028)
 texture = ExtResource("41_sky_r")
 centered = false
+
+[node name="CabCell" type="Node2D" parent="Acts/Cabinet"]
+modulate = Color(1, 1, 1, 0)
 
 [node name="CabinetArt" type="Sprite2D" parent="Acts/Cabinet/CabCell"]
 position = Vector2(761.6, 285)
@@ -420,22 +448,36 @@ texture = ExtResource("50_jar")
 [node name="HandCell" type="Node2D" parent="Acts/Cabinet/Slider"]
 
 [node name="Bg" type="Sprite2D" parent="Acts/Cabinet/Slider/HandCell"]
-position = Vector2(43, 33)
-scale = Vector2(0.9029, 0.9028)
+position = Vector2(28.84, 33)
+scale = Vector2(0.94, 0.9028)
 texture = ExtResource("41_sky_r")
 centered = false
 
 [node name="Art" type="Sprite2D" parent="Acts/Cabinet/Slider/HandCell"]
-position = Vector2(30.2, -38)
-scale = Vector2(1.1, 1.1)
+z_as_relative = false
+z_index = 0
+position = Vector2(41, -182.96)
+scale = Vector2(0.98406, 0.98406)
 texture = ExtResource("43_hand_held")
 centered = false
 
 [node name="Frame" type="Sprite2D" parent="Acts/Cabinet"]
 z_as_relative = false
-z_index = 100
+z_index = 200
 texture = ExtResource("20_frame2")
 centered = false
+
+[node name="Seam" type="TextureRect" parent="Acts/Cabinet"]
+z_as_relative = false
+z_index = 210
+offset_left = 710.0
+offset_top = 33.0
+offset_right = 767.0
+offset_bottom = 683.0
+mouse_filter = 2
+texture = ExtResource("80_bar_mid")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="Final" type="Node2D" parent="Acts"]
 visible = false
@@ -449,8 +491,8 @@ centered = false
 [node name="LeftCell" type="Node2D" parent="Acts/Final"]
 
 [node name="DadHand" type="Sprite2D" parent="Acts/Final/LeftCell"]
-position = Vector2(382.3, 32)
-scale = Vector2(0.97, 0.97)
+position = Vector2(310.4, -44.1)
+scale = Vector2(1.166, 1.14)
 texture = ExtResource("66_fl_hand")
 centered = false
 
@@ -480,9 +522,21 @@ centered = false
 
 [node name="Frame" type="Sprite2D" parent="Acts/Final"]
 z_as_relative = false
-z_index = 100
+z_index = 200
 texture = ExtResource("60_frame3")
 centered = false
+
+[node name="Seam" type="TextureRect" parent="Acts/Final"]
+z_as_relative = false
+z_index = 210
+offset_left = 783.0
+offset_top = 34.0
+offset_right = 877.0
+offset_bottom = 681.0
+mouse_filter = 2
+texture = ExtResource("81_bar_wide")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="Overlay" type="CanvasLayer" parent="."]
 layer = 12

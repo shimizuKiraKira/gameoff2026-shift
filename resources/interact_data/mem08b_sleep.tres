@@ -6,7 +6,7 @@
 script = ExtResource("1_data")
 interact_id = &"mem08b_sleep"
 title = "Baby, ____"
-prompt = "(drag the word into the blank)"
+prompt = ""
 template_head = "“Baby, "
 template_tail = ".”"
 sfx_open = &""

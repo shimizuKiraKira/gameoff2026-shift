@@ -100,12 +100,12 @@ position = Vector2(860, 10)
 centered = false
 
 [node name="FrameSplit" type="Sprite2D" parent="Stage"]
-z_index = 8
+visible = false
+z_index = 15
 centered = false
 
 [node name="FrameTall" type="Sprite2D" parent="Stage"]
-visible = false
-z_index = 8
+z_index = 15
 centered = false
 
 [node name="TableLine" type="Sprite2D" parent="Stage"]
@@ -212,7 +212,7 @@ scale = Vector2(0.9, 0.9)
 font_size = 24
 
 [node name="Bubble35" parent="Stage/Bubbles" instance=ExtResource("5_bubble")]
-position = Vector2(944, 158)
+position = Vector2(993, 158)
 scale = Vector2(0.77, 0.77)
 font_size = 44
 

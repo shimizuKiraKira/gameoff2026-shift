@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_lv")
 level_key = &"ng_03_rescue"
-title = "The First Rescue"
+title = "Rescue"
 scene = ExtResource("4_scene")
 interact_order = Array[StringName]([&"ng03v2_rescue_1"])
 closing_lines = Array[Resource]([])

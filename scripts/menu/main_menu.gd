@@ -12,8 +12,9 @@ extends Control
 ##
 ## 背景与「开始」键文案按周目三态切换（见 MenuState）：
 ##   一       → 开始回忆
-##   二 / 三  → 开始陪护
-## 三态点「开始陪护」不直接进梦：整页模糊泛白，白里把自动进度拨回
+##   二       → 开始陪护
+##   三       → 再次回忆（两段梦都走完了，再点就是从头重看一遍）
+## 三态点「再次回忆」不直接进梦：整页模糊泛白，白里把自动进度拨回
 ## 「从未玩过」，露出来的就是一周目那一页（_begin_accompany）。
 ## 三态也是唯一「不许再入梦」的一页：继续游戏 / 读取游戏置灰拒点，
 ## 否则会落回一周目尾部、通关时又被 finish_run(1) 推进二周目。
@@ -147,7 +148,7 @@ func _build() -> void:
 		# next_run 拨回了 1，点「继续游戏」会落到一周目尾部；那一关打完
 		# finish_run(1) 又把 next_run 翻回 2，玩家会被直接推进二周目。
 		# 手动读档回一周目是同一条回头路，一并封死。三态唯一的入梦入口
-		# 是「开始陪护」——它在白幕里 reset_progression()，回一态从头起。
+		# 是「再次回忆」——它在白幕里 reset_progression()，回一态从头起。
 		if stage == MenuState.THIRD and (entry.action == &"continue" \
 				or entry.action == &"load_game"):
 			item.set_unavailable(true)
@@ -232,7 +233,7 @@ func _on_item_activated(entry: MenuEntry, item: MenuItem) -> void:
 
 	match entry.action:
 		&"new_game":
-			# 三态的「开始陪护」不是入梦：先在白里把进度拨回「从未玩过」，
+			# 三态的「再次回忆」不是入梦：先在白里把进度拨回「从未玩过」，
 			# 让玩家从一周目那一页重新走起（体验与首次游玩一致）。
 			if MenuState.stage() == MenuState.THIRD:
 				_begin_accompany()
@@ -275,7 +276,7 @@ func _enter_dream(fresh: bool) -> void:
 				it.release()
 
 
-## 三态「开始陪护」：整页先糊掉、再泛白；白透到顶的那一会儿在白里
+## 三态「再次回忆」：整页先糊掉、再泛白；白透到顶的那一会儿在白里
 ## 把自动进度拨回「从未玩过」（GameGlobal.reset_progression），并按一态
 ## 把背景、字色、去色滤镜与菜单音乐全部换掉 —— 白退下去时露出来的就是
 ## 一周目那一页，此后点「开始回忆」入梦，体验与首次游玩完全一致。

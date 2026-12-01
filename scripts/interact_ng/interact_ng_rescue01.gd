@@ -6,7 +6,9 @@ extends BaseInteract
 ##   第二轮（5 件，10 秒）：前 3 件同上，注射完成后同时弹出【输液】+【记录】，
 ##          两件都做完才算过（顺序自由）
 ##   第三轮（6 件，10 秒）：前 5 件同上，记录做完再弹【监护仪】；
-##          推车 / 药瓶 / 注射完成时各弹一张黑底白字台词框（只有第三轮有）；
+##          前五件每做完一件散落 3 张台词弹窗（文案 = 该组 5 句候选随机抽 3，共 15 张）；
+##          推车组例外：车过半先落前 2 张，推完再落最后 1 张（用户 2026-12-01）；
+##          第 6 件监护仪做完**不再加弹窗**，直接进 20 张洪水铺满全屏（用户 2026-12-01）；
 ##          六件做完弹窗**不消失**（后续抢救要接着盖上去）
 ##
 ## 各件交互（用户确认过的素材与做法）：
@@ -45,8 +47,17 @@ const SFX_DB := -20.0
 ## 掰瓶那一记单独高 4dB：素材是瞬态很重的碎玻璃，按 RMS 听着比同级轻，
 ## 提上来才「脆」；仍然远低于 -3dB 的音乐，不会盖过抢救曲。
 const GLASS_DB := -16.0
-## 推车阻力：指针位移 × 这个系数才是物件位移（< 1 = 推着费劲）
-const DRAG_EASE_CART := 0.8
+## 推车阻力之一：指针位移 × 这个系数 = 车的**目标**位置（< 1 = 手要替车多走一截）
+const DRAG_EASE_CART := 0.55
+## 推车阻力之二（真正让「速度」慢下来的那一条）：
+## 车不跟指针即时跳，而是以这个速度（px/秒）向目标位置顶过去。
+## 只压 DRAG_EASE_CART 是不够的 —— 那只是把鼠标行程拉长，
+## 手一快，车照样一帧跳到位，观感还是「一推就滑走」。
+## 行程 150.6px ÷ 88 ≈ 1.7 秒，无论怎么甩鼠标都要推这么久。
+const CART_SPEED := 88.0
+## 第三轮台词分段的触发点：车本体走过一半行程时先落这组台词的前 2 张，
+## 推完再落最后 1 张（用户 2026-12-01）
+const CART_SHOUT_AT := 0.5
 const SPRING_BACK := 0.3
 
 ## 注射器沿轴滑动的实测参数（量自 2755/2756 两张素材与用户给的开始/结束参考图）：
@@ -108,7 +119,30 @@ const PEN_BOX_R := 46.0
 @export var monitor_off_tex: Texture2D    ## 没点亮：ng03_monitor_off（只有旋钮）
 @export var monitor_on_tex: Texture2D     ## 点亮：ng03_monitor_on（同一张图 + 三个点）
 @export var knob_path: NodePath           ## 旋钮热区（Marker2D，落在整图里那颗旋钮的圆心）
-@export var dialog_root_path: NodePath    ## 台词框容器（D1..D3）
+@export var shouts_path: NodePath        ## 台词弹窗层（第三轮 15+20 张，只演台词不吃鼠标）
+## 第三轮监护仪的「操作被拒」黑框：盖在旋钮上，右上角一个叉，叉掉才能再点
+@export var monitor_error_path: NodePath
+@export var monitor_error_text_path: NodePath
+@export var monitor_cross_path: NodePath  ## 叉的圆心（Marker2D），命中半径 ERR_CROSS_HIT
+## 第二轮推车的「操作被拒」黑框：车第一次推到位时在车的位置弹出，
+## 车失控弹回原点；叉掉之后重新推一次才算收这一件（2026-12-01 用户需求）
+@export var cart_error_path: NodePath
+@export var cart_error_text_path: NodePath
+@export var cart_cross_path: NodePath
+## 针管的「操作被拒」黑框：第一轮右针 / 第三轮左针，推到一半弹框 + 针管弹回，
+## 叉掉之后重新推一次才算收（2026-12-01 用户需求）
+@export var syringe_error_path: NodePath
+@export var syringe_error_text_path: NodePath
+@export var syr_cross_path: NodePath
+
+## 安瓿瓶的「操作被拒」黑框（第二轮左瓶：第一次掰不开）
+@export var bottle_error_path: NodePath
+@export var bottle_error_text_path: NodePath
+@export var bottle_cross_path: NodePath
+## 滴管滚轮夹的「操作被拒」黑框（第三轮：拉到一半弹回）
+@export var drip_error_path: NodePath
+@export var drip_error_text_path: NodePath
+@export var drip_cross_path: NodePath
 
 var _popups: Array[Node2D] = []
 var _cart: Node2D = null
@@ -137,7 +171,8 @@ var _mon_screen: Sprite2D = null
 ## 引导单独一层：交互节点自己的 _draw 会被白纸弹窗（z 10..15）盖住
 var _guide_layer: Node2D = null
 var _knob: Node2D = null
-var _dialogs: Array[Node2D] = []
+## 第三轮的台词弹窗层（ng_shout_layer.gd）：只演台词，不吃鼠标、不参与判定
+var _shouts: Node = null
 
 var _round: int = 1
 var _phase: int = Phase.IDLE
@@ -146,6 +181,8 @@ var _drag_target: int = 0        ## 0=无 1=推车 2/6/7=三根注射器 3=滚�
 
 var _cart_home: Vector2 = Vector2.ZERO
 var _cart_target_x: float = 0.0
+## 指针累积出来的车「目标位置」：车本体在后面以 CART_SPEED 追它（这才是阻力）
+var _cart_goal: float = 0.0
 var _last_mouse: Vector2 = Vector2.ZERO
 
 var _syr_home: Vector2 = Vector2.ZERO
@@ -164,6 +201,9 @@ var _syr_t3: float = 0.0
 var _syr_done: bool = false
 var _syr_done2: bool = false
 var _syr_done3: bool = false
+## 每支针本轮的「推注声已经响过」：活塞真的动了才响一次，
+## 中途松手回来接着推不重复响（否则一次拖拽会叠出两三声嘶声）。
+var _push_played: Array[bool] = [false, false, false]
 
 var _drip_home: Vector2 = Vector2.ZERO
 var _drip_t: float = 0.0
@@ -175,12 +215,65 @@ var _pen_a: bool = false
 var _pen_b: bool = false
 
 var _mon_done: bool = false
+## 第三轮监护仪要点几次才算「亮」（前两次各弹一次「操作被拒」黑框）
+const MONITOR_CLICKS_NEEDED := 3
+## 黑框右上角那个叉的命中半径：圆心在场景的 MonitorError/Cross。
+## 叉是用美术给的整图（ng03_error_popup.png，白叉本体 32×31，center 见场景），
+## 不是自己拼的，所以这里只负责量出一个能稳定点中它的圆，半径 20 → 40×40。
+const ERR_CROSS_HIT := 20.0
+var _mon_clicks: int = 0
+var _mon_err: Node2D = null
+var _mon_text: Label = null
+var _mon_cross: Node2D = null
+var _mon_err_tw: Tween = null
+## 第二轮推车的错误框（与监护仪那块同一张美术整图）
+var _cart_err: Node2D = null
+var _cart_text: Label = null
+var _cart_cross: Node2D = null
+var _cart_err_tw: Tween = null
+## 推车陷阱只在第二轮触发一次；_reset_round 归位
+const CART_TRAP_ROUND := 2
+var _cart_trapped: bool = false
+## 第三轮推车的台词分段：过半那两张只落一次（弹回重推不重复落）
+var _cart_half_shouted: bool = false
+## 针管陷阱：轮次 -> 会「推到一半就弹回」的那根针（0=左 / 2=右；1=中针已删）
+## 第一轮：右下角弹窗里右侧那根；第三轮：左针。
+const SYRINGE_TRAP_UNIT: Dictionary = {1: 2, 3: 0}
+const SYRINGE_TRAP_AT := 0.5       ## 推注进度到一半时发作
+const SYRINGE_REBOUND := 0.26      ## 针管弹回原位的动画时长（秒）
+var _syr_trapped: bool = false
+var _syr_err: Node2D = null
+var _syr_text: Label = null
+var _syr_cross: Node2D = null
+var _syr_err_tw: Tween = null
+var _syr_rebound_tw: Tween = null
+## 安瓿瓶陷阱：第二轮左瓶第一次点不开
+const BOTTLE_TRAP_ROUND := 2
+var _bottle_trapped: bool = false
+var _bot_err: Node2D = null
+var _bot_text: Label = null
+var _bot_cross: Node2D = null
+var _bot_err_tw: Tween = null
+## 滴管陷阱：第三轮滚轮夹拉到一半弹回
+const DRIP_TRAP_ROUND := 3
+const DRIP_TRAP_AT := 0.5          ## 拉动进度到一半时发作
+const DRIP_REBOUND := 0.26         ## 滚轮夹弹回壶脖的动画时长（秒）
+var _drip_trapped: bool = false
+var _drip_err: Node2D = null
+var _drip_text: Label = null
+var _drip_cross: Node2D = null
+var _drip_err_tw: Tween = null
+var _drip_rebound_tw: Tween = null
 var _a_done: bool = false
 var _b_done: bool = false
 
 var _spring: Tween = null
 var _deny: float = 0.0
 var _faded: bool = false
+## 本轮已判死：音乐走到最响那一记（Stage 的 ROUND_END）时还没做完，
+## Stage 立刻调 lock_input() 冻结操作 —— 屏幕原样留着，但之后点/拖一律不响应，
+## 玩家只能等失败回环把这一轮重开（重开时 _reset_round 会自动放开）。
+var _locked: bool = false
 
 func _on_ready() -> void:
 	_popups = [
@@ -216,16 +309,41 @@ func _on_ready() -> void:
 	_box_b = get_node_or_null(box_b_path) as Node2D
 	_mon_screen = get_node_or_null(monitor_screen_path) as Sprite2D
 	_knob = get_node_or_null(knob_path) as Node2D
-	var droot := get_node_or_null(dialog_root_path)
+	_mon_err = get_node_or_null(monitor_error_path) as Node2D
+	_mon_text = get_node_or_null(monitor_error_text_path) as Label
+	_mon_cross = get_node_or_null(monitor_cross_path) as Node2D
+	_cart_err = get_node_or_null(cart_error_path) as Node2D
+	_cart_text = get_node_or_null(cart_error_text_path) as Label
+	_cart_cross = get_node_or_null(cart_cross_path) as Node2D
+	_syr_err = get_node_or_null(syringe_error_path) as Node2D
+	_syr_text = get_node_or_null(syringe_error_text_path) as Label
+	_syr_cross = get_node_or_null(syr_cross_path) as Node2D
+	_bot_err = get_node_or_null(bottle_error_path) as Node2D
+	_bot_text = get_node_or_null(bottle_error_text_path) as Label
+	_bot_cross = get_node_or_null(bottle_cross_path) as Node2D
+	_drip_err = get_node_or_null(drip_error_path) as Node2D
+	_drip_text = get_node_or_null(drip_error_text_path) as Label
+	_drip_cross = get_node_or_null(drip_cross_path) as Node2D
+	if _mon_text != null:
+		_mon_text.text = Loc.t("ng_rescue.monitor.error")
+	if _cart_text != null:
+		_cart_text.text = Loc.t("ng_rescue.cart.error")
+	if _syr_text != null:
+		_syr_text.text = Loc.t("ng_rescue.syringe.error")
+	if _bot_text != null:
+		_bot_text.text = Loc.t("ng_rescue.bottle.error")
+	if _drip_text != null:
+		_drip_text.text = Loc.t("ng_rescue.drip.error")
+	if not Loc.language_changed.is_connected(_on_language_changed):
+		Loc.language_changed.connect(_on_language_changed)
+	var droot := get_node_or_null(shouts_path)
 	if droot != null:
-		for c in droot.get_children():
-			if c is Node2D:
-				_dialogs.append(c as Node2D)
+		_shouts = droot
 	for p in _popups:
 		if p != null:
 			p.visible = false
-	for d in _dialogs:
-		d.visible = false
+	if _shouts != null:
+		_shouts.call("reset")
 	if _cap_a != null:
 		_cap_a.visible = false
 	if _cap_b != null:
@@ -312,11 +430,34 @@ func is_cleared() -> bool:
 	return _phase == Phase.CLEARED
 
 
+## 操作锁：锁上之后基类的 _unhandled_input / 子类的拖拽收尾全部走空，
+## 画面（弹窗、台词框、滤镜）一件都不动 —— 用户要求「屏幕不消失，只是不能再操作」。
+func is_live() -> bool:
+	return not _locked and super.is_live()
+
+
+## Stage：重拍那一记已经落地而本轮没做完 → 本轮结束，玩家不许再动手。
+## 正在拖的手当场放开（推车回位），引导箭头也停（免得还指着让你点）。
+func lock_input() -> void:
+	if _locked:
+		return
+	_locked = true
+	cancel_gesture()
+	hovered = false
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	queue_redraw()
+
+
+func is_input_locked() -> bool:
+	return _locked
+
+
 func current_round() -> int:
 	return _round
 
 
 func _reset_round() -> void:
+	_locked = false
 	_dragging = false
 	_drag_target = 0
 	_deny = 0.0
@@ -325,11 +466,28 @@ func _reset_round() -> void:
 		if p != null:
 			p.visible = false
 			p.modulate.a = 1.0
-	for d in _dialogs:
-		d.visible = false
-		d.modulate.a = 1.0
+	if _shouts != null:
+		_shouts.call("reset")
+	_mon_clicks = 0
+	hide_monitor_error(true)
+	_cart_trapped = false
+	_cart_half_shouted = false
+	hide_cart_error(true)
+	_syr_trapped = false
+	hide_syringe_error(true)
+	if _syr_rebound_tw != null and _syr_rebound_tw.is_valid():
+		_syr_rebound_tw.kill()
+		_syr_rebound_tw = null
+	_bottle_trapped = false
+	hide_bottle_error(true)
+	_drip_trapped = false
+	hide_drip_error(true)
+	if _drip_rebound_tw != null and _drip_rebound_tw.is_valid():
+		_drip_rebound_tw.kill()
+		_drip_rebound_tw = null
 	if _cart != null:
 		_cart.position = _cart_home
+	_cart_goal = _cart_home.x
 	if _syringe != null:
 		_syringe.modulate.a = 1.0
 	_syr_t = 0.0
@@ -375,6 +533,7 @@ func _reset_round() -> void:
 	# 命中/引导/过关判定都跳过它，避免残留 invisible 节点抢点击。
 	_syr_done2 = true
 	_syr_done3 = false
+	_push_played = [false, false, false]
 	_drip_done = false
 	_pen_done = false
 	_pen_a = false
@@ -399,6 +558,7 @@ func _next_phase() -> void:
 			_show_popup(1)
 		Phase.BOTTLES:
 			_phase = Phase.SYRINGE
+			_info(1)                 # 两个安瓿瓶掰完、推针管之前：推一支肾上腺素！
 			_show_popup(2)
 		Phase.SYRINGE:
 			if _round >= 2:
@@ -406,8 +566,6 @@ func _next_phase() -> void:
 				_phase = Phase.DRIP
 				_show_popup(3)
 				_show_popup(4)
-				if _round >= 3:
-					_show_dialog(0)      # 没心跳了
 			else:
 				_phase = Phase.CLEARED
 				rescue_cleared.emit()
@@ -415,9 +573,13 @@ func _next_phase() -> void:
 			# 输液 + 记录都做完（顺序自由）
 			if _drip_done and _pen_done:
 				if _round >= 3:
+					# 第三轮还有第 6 件【监护仪】。它做完**不落台词弹窗**：
+					# 那 15 张正好是前五件各 3 张，第 6 件之后直接进 20 张洪水（用户 2026-12-01）。
 					_phase = Phase.MONITOR
 					_show_popup(5)
 				else:
+					if _round == 2:
+						_info(3)             # 五件全做完：右下角「有好转吗？」
 					_phase = Phase.CLEARED
 					rescue_cleared.emit()
 		Phase.MONITOR:
@@ -436,20 +598,29 @@ func dismiss_popups() -> void:
 	for p in _popups:
 		if p != null and p.visible:
 			_fade_out(p, 0.35)
-	for d in _dialogs:
-		if d.visible:
-			_fade_out(d, 0.35)
+	if _shouts != null:
+		_shouts.call("fade_out", 0.35)
+	# 「操作被拒」那块板子也跟着收：它是叠在最上面的一层，留着会一路带到白场
+	hide_monitor_error(true)
+	hide_cart_error(true)
+	hide_syringe_error(true)
+	hide_bottle_error(true)
+	hide_drip_error(true)
 
 
-## 收尾（R3.4）：连台词框一起淡掉
+## 收尾（R3.4）：连台词弹窗一起淡掉
 func hide_all_popups(dur: float = 0.9) -> void:
 	_faded = true
 	for p in _popups:
 		if p != null and p.visible:
 			_fade_out(p, dur)
-	for d in _dialogs:
-		if d.visible:
-			_fade_out(d, dur)
+	if _shouts != null:
+		_shouts.call("fade_out", dur)
+	hide_monitor_error(true)
+	hide_cart_error(true)
+	hide_syringe_error(true)
+	hide_bottle_error(true)
+	hide_drip_error(true)
 
 
 func _fade_in(n: CanvasItem, dur: float) -> void:
@@ -465,34 +636,44 @@ func _fade_out(n: CanvasItem, dur: float) -> void:
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 
 
-## 第三轮：推车 / 药瓶 / 注射 完成时各弹一张黑底白字台词框
-func _show_dialog(i: int) -> void:
-	if i < 0 or i >= _dialogs.size():
+## 第三轮：五件里每做完一件，就在这一件的三个落点上散落 3 张台词弹窗
+## （group 1 推车 / 2 药瓶 / 3 注射 / 4 输液 / 5 记录）。
+## 文案从该组 5 句候选里随机抽 3 句（层自己抽）；count < 3 时先落前几张，
+## 剩下那张等 _shout_rest() 再落 —— 推车：过半先落 2 张，推完落最后 1 张。
+## 台词性弹窗只演台词：不吃鼠标、不改流程，压在谁身上都不影响点得到。
+func _shout(group: int, count: int = 3) -> void:
+	if _round < 3 or _shouts == null:
 		return
-	var d := _dialogs[i]
-	if d.visible:
-		return
-	d.visible = true
-	d.modulate.a = 0.0
-	d.scale = Vector2(0.92, 0.92)
-	var tw := create_tween().set_parallel(true)
-	tw.tween_property(d, "modulate:a", 1.0, 0.22)
-	tw.tween_property(d, "scale", Vector2.ONE, 0.26) \
-			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_shouts.call("burst", group, count)
 
 
-## R3.4：不断弹出新的文字弹窗（都是「孩子挺住」），盖掉旧的
-func pop_extra_dialog(index: int) -> void:
-	if index < 3 or index >= _dialogs.size():
+## 分段落卡的收尾：落该组抽中的最后一张（推车推完时调）
+func _shout_rest(group: int) -> void:
+	if _round < 3 or _shouts == null:
 		return
-	# ICU 的紧迫氛围：立即出现，不做缓出动画（用户明确要求）
-	var d := _dialogs[index]
-	var label := d.get_node_or_null("Text") as Label
-	if label != null and index <= 8:
-		label.text = Loc.t("ng_rescue.dialog.%d" % index)
-	d.visible = true
-	d.modulate.a = 1.0
-	AudioDirector.play_sfx(&"ng_stamp", -23.0)
+	_shouts.call("burst_rest", group)
+
+
+## 第二轮：三句「信息弹窗」，各落一张、约 2 秒后自己淡出（用户 2026-12-01）。
+##   ① 两个安瓿瓶掰完 → 右上「推一支肾上腺素！」
+##   ② 两个对号画完   → 左上「孩子挺住！」
+##   ③ 五件全做完     → 右下「有好转吗？」
+## 复用第三轮 Shouts 层与 IMG_2779 卡，但只认 _round == 2：
+## 第三轮仍是 15+20=35 张，第一轮一张都不出。
+func _info(no: int) -> void:
+	if _round != 2 or _shouts == null:
+		return
+	print("[ng03info] 第二轮信息弹窗 %d" % no)
+	_shouts.call("show_info", no)
+
+
+## R3.4：15 张之后、踩着重拍砸满全屏的 20 张。
+## 返回总时长（含落完后的静住），Stage 用它排音乐渐弱与黑屏那一帧。
+func flood_shouts() -> float:
+	if _shouts == null:
+		return 0.0
+	var v: Variant = _shouts.call("flood")
+	return float(v) if v != null else 0.0
 
 
 # ---------------------------------------------------------------- 输入
@@ -500,23 +681,60 @@ func pop_extra_dialog(index: int) -> void:
 func _hit_test(p: Vector2) -> bool:
 	match _phase:
 		Phase.CART:
+			# 第二轮的黑框开着：只认叉（车已弹回原点，点车也没用）
+			if cart_error_visible():
+				return _cross_hit(p)
 			return _cart != null and not _cart_done_reached() \
 					and p.distance_to(_cart.global_position) <= 120.0
 		Phase.BOTTLES:
+			# 第二轮的黑框开着（左瓶第一次掰不开）：只认叉
+			if bottle_error_visible():
+				return _cross_hit(p)
 			return _bottle_hit(p) != null
 		Phase.SYRINGE:
+			# 针管的黑框开着：只认叉（针管已弹回原位，点它也推不动）
+			if syringe_error_visible():
+				return _cross_hit(p)
 			return _syringe_hit(p) >= 0
 		Phase.DRIP:
+			# 第三轮的黑框开着（滚轮夹拉一半弹回）：只认叉，笔也不认
+			if drip_error_visible():
+				return _cross_hit(p)
 			if not _drip_done and _clamp != null \
 					and p.distance_to(_clamp.global_position) <= 70.0:
 				return true
 			return not _pen_done and _pen != null \
 					and p.distance_to(_pen.global_position) <= 95.0
 		Phase.MONITOR:
+			# 黑框在的时候，整块屏幕只认那个叉 —— 旋钮被它整个盖住，
+			# 点哪里都没用，必须先叉掉才回到「可以再点一次」的状态。
+			if monitor_error_visible():
+				return _cross_hit(p)
 			# 只有左侧旋钮那一块算数（用户要求：先判定按钮区域，点它才亮）
 			return not _mon_done and _knob != null \
 					and p.distance_to(_knob.global_position) <= 46.0
 	return false
+
+
+## 黑框右上角那个叉：圆心在 MonitorError / CartError / SyringeError /
+## BottleError / DripError 各自的 Cross 上，谁家的黑框开着就认谁家的叉
+func _cross_hit(p: Vector2) -> bool:
+	var c: Node2D = null
+	if monitor_error_visible():
+		c = _mon_cross
+	elif cart_error_visible():
+		c = _cart_cross
+	elif syringe_error_visible():
+		c = _syr_cross
+	elif bottle_error_visible():
+		c = _bot_cross
+	elif drip_error_visible():
+		c = _drip_cross
+	return c != null and p.distance_to(c.global_position) <= ERR_CROSS_HIT
+
+
+func monitor_error_visible() -> bool:
+	return _mon_err != null and _mon_err.visible
 
 
 ## 找到点中的针：0/1/2 = 左/中/右，-1 = 没点中。
@@ -556,18 +774,44 @@ func _bottle_hit(p: Vector2) -> Node2D:
 func _on_press(p: Vector2) -> void:
 	match _phase:
 		Phase.CART:
+			# 黑框开着：只有叉有用（叉掉之后才能重新起手推车）
+			if cart_error_visible():
+				if _cross_hit(p):
+					hide_cart_error()
+				return
 			if _cart != null:
 				_start_drag(1, p)
 		Phase.BOTTLES:
+			# 黑框开着：只有叉有用（左瓶还没掰开，点它也没反应）
+			if bottle_error_visible():
+				if _cross_hit(p):
+					hide_bottle_error()
+				return
 			var b := _bottle_hit(p)
 			if b != null:
+				# 第二轮陷阱：左瓶第一次点不开，错误框压在瓶上；
+				# 叉掉之后再点一次才正常掰开（本轮只发作一次）。
+				if _round == BOTTLE_TRAP_ROUND and not _bottle_trapped \
+						and b == _bottle_a:
+					_trigger_bottle_trap()
+					return
 				_open_bottle(b)
 		Phase.SYRINGE:
+			# 黑框开着：只有叉有用（叉掉之后才能重新起手推针管）
+			if syringe_error_visible():
+				if _cross_hit(p):
+					hide_syringe_error()
+				return
 			var unit := _syringe_hit(p)
 			if unit >= 0:
 				var target := 2 if unit == 0 else (6 if unit == 1 else 7)
 				_start_drag(target, p)
 		Phase.DRIP:
+			# 黑框开着：只有叉有用（滚轮夹已弹回壶脖，笔也不认）
+			if drip_error_visible():
+				if _cross_hit(p):
+					hide_drip_error()
+				return
 			if not _drip_done and _clamp != null \
 					and p.distance_to(_clamp.global_position) <= 70.0:
 				_start_drag(3, p)
@@ -575,9 +819,21 @@ func _on_press(p: Vector2) -> void:
 					and p.distance_to(_pen.global_position) <= 95.0:
 				_start_drag(4, p)
 		Phase.MONITOR:
-			if not _mon_done and _knob != null \
-					and p.distance_to(_knob.global_position) <= 46.0:
+			# 黑框开着：只有叉有用
+			if monitor_error_visible():
+				if _cross_hit(p):
+					hide_monitor_error()
+				return
+			if _mon_done or _knob == null \
+					or p.distance_to(_knob.global_position) > 46.0:
+				return
+			# 用户要求：这台机器要点三次才算「活」——前两次各弹一次被拒，
+			# 且黑框正好压在旋钮上，不叉掉就点不到下一次。
+			_mon_clicks += 1
+			if _mon_clicks >= MONITOR_CLICKS_NEEDED:
 				_finish_monitor()
+			else:
+				show_monitor_error()
 
 
 func _start_drag(target: int, p: Vector2) -> void:
@@ -588,9 +844,36 @@ func _start_drag(target: int, p: Vector2) -> void:
 	_play(&"ng_pick")
 
 
-## 手势在 _input 层收尾（拖拽中途松手不能漏）
+## 手势在 _input 层收尾（拖拽中途松手不能漏）。
+## 黑框右上角那个叉也放在这里：它压在整个画面的最上层，
+## 走 _unhandled_input 会被前面那层先吃掉（实测叉点不动），
+## 所以在这一层直接判定 + 吃掉事件。
 func _input(event: InputEvent) -> void:
-	if not _dragging or not is_live():
+	if not is_live():
+		return
+	if event is InputEventMouseButton \
+			and ((_phase == Phase.MONITOR and monitor_error_visible())
+				or (_phase == Phase.CART and cart_error_visible())
+				or (_phase == Phase.SYRINGE and syringe_error_visible())
+				or (_phase == Phase.BOTTLES and bottle_error_visible())
+				or (_phase == Phase.DRIP and drip_error_visible())):
+		var mbx := event as InputEventMouseButton
+		if mbx.button_index == MOUSE_BUTTON_LEFT and mbx.pressed \
+				and _cross_hit(to_local(mbx.position)):
+			match _phase:
+				Phase.MONITOR:
+					hide_monitor_error()
+				Phase.CART:
+					hide_cart_error()
+				Phase.SYRINGE:
+					hide_syringe_error()
+				Phase.BOTTLES:
+					hide_bottle_error()
+				Phase.DRIP:
+					hide_drip_error()
+			get_viewport().set_input_as_handled()
+			return
+	if not _dragging:
 		return
 	if event is InputEventMouseMotion:
 		_on_drag(to_local((event as InputEventMouseMotion).position))
@@ -615,7 +898,9 @@ func _on_drag(p: Vector2) -> void:
 	_last_mouse = p
 	match _drag_target:
 		1:
-			_cart.position.x = clampf(_cart.position.x + d.x * DRAG_EASE_CART,
+			# 只推「目标位置」，车本体在 _on_process 里以 CART_SPEED 顶过去：
+			# 手再快也只有这么多速度，这就是推车那份重量。
+			_cart_goal = clampf(_cart_goal + d.x * DRAG_EASE_CART,
 					_cart_home.x, _cart_target_x)
 		2, 6, 7:
 			# 2→第一根、6→第二根、7→第三根（沿用 6 保持旧探针/存档兼容）
@@ -627,13 +912,30 @@ func _on_drag(p: Vector2) -> void:
 				_syr_t2 = clampf(_syr_t2 + step, 0.0, 1.0)
 			else:
 				_syr_t3 = clampf(_syr_t3 + step, 0.0, 1.0)
+			# 推注声（真实录音，见 tools/convert_syringe_sfx.py）：
+			# 活塞一动就起，0.44 秒的嘶声正好收在「嗒」那一帧。
+			if not _push_played[unit] and _syringe_t(unit) > 0.02:
+				_push_played[unit] = true
+				_play(&"ng_push")
 			_place_syringe(unit)
+			# 第一轮右针 / 第三轮左针：推到一半就弹错误框，针管自己弹回原位；
+			# 叉掉框重新推一次才算收（本轮只发作一次）。
+			if not _syr_trapped and _round_has_syr_trap(unit) \
+					and _syringe_t(unit) >= SYRINGE_TRAP_AT:
+				_trigger_syringe_trap(unit)
+				return
 			if _syringe_seated(unit):
 				_finish_syringe(unit)
 		3:
 			var step2: float = d.dot(DRIP_AXIS) / DRIP_TRAVEL
 			_drip_t = clampf(_drip_t + step2 * DRAG_EASE_DRIP, 0.0, 1.0)
 			_place_clamp()
+			# 第三轮陷阱：滚轮夹拉到一半就弹错误框，夹子自己滑回壶脖；
+			# 叉掉框从头拉到底才算收（本轮只发作一次）。
+			if not _drip_trapped and _round == DRIP_TRAP_ROUND \
+					and _drip_t >= DRIP_TRAP_AT:
+				_trigger_drip_trap()
+				return
 		4:
 			var lim := Vector2(190.0, 150.0)
 			_pen.position = Vector2(
@@ -649,13 +951,12 @@ func _on_release(_p: Vector2) -> void:
 	_dragging = false
 	match _drag_target:
 		1:
-			if _cart_done_reached():
-				_play(&"ng_cart")
-				if _round >= 3:
-					_show_dialog(0)      # 没心跳了
-				_next_phase()
+			# 已经顶到尽头：松不松手都算过，车自己滑完最后几像素（_on_process 收尾）。
+			if _cart_goal_reached():
+				pass
 			else:
 				_deny = 1.0
+				_cart_goal = _cart_home.x
 				_spring_back(_cart, _cart_home)
 		2, 6, 7:
 			var unit := 0 if _drag_target == 2 else (1 if _drag_target == 6 else 2)
@@ -673,6 +974,20 @@ func _on_release(_p: Vector2) -> void:
 
 func _cart_done_reached() -> bool:
 	return _cart != null and _cart.position.x >= _cart_target_x - 2.0
+
+
+## 车本体走过的行程占比（0..1）。按车本体位置算：玩家看到车过半才算过半，
+## 跟指针/目标位置无关（goal 可能已经顶到头而车还在爬）。
+func _cart_progress() -> float:
+	if _cart == null or _cart_target_x <= _cart_home.x:
+		return 0.0
+	return clampf((_cart.position.x - _cart_home.x) / (_cart_target_x - _cart_home.x),
+			0.0, 1.0)
+
+
+## 手已经把车「推」到尽头了没有（看目标位置，不看车本体到没到）
+func _cart_goal_reached() -> bool:
+	return _cart_goal >= _cart_target_x - 2.0
 
 
 func _syringe_node(unit: int) -> Node2D:
@@ -809,7 +1124,7 @@ func _finish_syringe(unit: int) -> void:
 		queue_redraw()
 		return
 	if _round >= 3:
-		_show_dialog(2)              # 再推一支！
+		_shout(3)                    # 针管吸药组台词 3 张
 	_next_phase()
 
 
@@ -827,6 +1142,8 @@ func _finish_drip() -> void:
 	_drip_t = 1.0
 	_place_clamp()
 	_play(&"ng_drip")
+	if _round >= 3:
+		_shout(4)                    # 打点滴组台词 3 张
 	_next_phase()
 
 
@@ -852,6 +1169,10 @@ func _try_pen_drop() -> void:
 		return
 	if _pen_a and _pen_b:
 		_pen_done = true
+		if _round >= 3:
+			_shout(5)                # 写字组台词 3 张
+		elif _round == 2:
+			_info(2)                 # 两个对号都画完：孩子挺住！
 		_next_phase()
 
 
@@ -892,12 +1213,132 @@ func _finish_monitor() -> void:
 	if _mon_done:
 		return
 	_mon_done = true
-	_play(&"ng_beep", -18.0)
+	hide_monitor_error(true)
+	# 机器自己亮起来的那一声 + 一记「成了」的确认音。
+	# 两记错开 0.12 秒，不抢同一帧（同时响会糊成一记闷响）。
+	# 电平必须写死在这里：本函数默认值 SFX_DB=-20 是给「翻纸、拉拉链」那类
+	# 贴身小动作的，反馈音套 -20 会被呼吸机环境声整个压掉（实测听不见）。
+	# 另外这里是 &"beep" 不是 &"ng_beep" —— 后者在 SFX_NAMES 里有登记、
+	# 但 assets/audio 下从来没有 sfx_ng_beep.wav，play_sfx 会静默跳过。
+	_play(&"beep", -16.0)
+	var tw := create_tween()
+	tw.tween_callback(func() -> void: _play(&"ng_confirm", -9.0)).set_delay(0.12)
 	# 点亮：整图换底（off → on），一次 swap、零重影、零位移。
 	# 两张图除了那三个点以外逐像素相同，所以不存在「拼件错位」的可能。
 	if _mon_screen != null and monitor_on_tex != null:
 		_mon_screen.texture = monitor_on_tex
 	_next_phase()
+
+
+# ---------------------------------------------------------------- 监护仪的「操作被拒」
+
+## 弹黑框：一记拒绝音 + 一块正好压在旋钮上的板子。
+## 板子右上角那个叉是唯一出口 —— 不叉掉，旋钮就一直被盖着点不到。
+func show_monitor_error() -> void:
+	if _mon_err == null:
+		return
+	# 两次失败各一句台词：第一次「不是这个按钮」，第二次「线接错了」
+	if _mon_text != null:
+		_mon_text.text = Loc.t(
+				"ng_rescue.monitor.error2" if _mon_clicks >= 2
+				else "ng_rescue.monitor.error")
+	_play(&"ng_error", -11.0)
+	_mon_err.visible = true
+	_mon_err.modulate.a = 0.0
+	_mon_err.scale = Vector2(0.90, 0.90)
+	if _mon_err_tw != null and _mon_err_tw.is_valid():
+		_mon_err_tw.kill()
+	_mon_err_tw = create_tween().set_parallel(true)
+	_mon_err_tw.tween_property(_mon_err, "modulate:a", 1.0, 0.14)
+	_mon_err_tw.tween_property(_mon_err, "scale", Vector2.ONE, 0.18) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## 叉掉（或关卡自己收尾）：immediate = 不播动画、当帧消失
+func hide_monitor_error(immediate: bool = false) -> void:
+	if _mon_err == null:
+		return
+	if _mon_err_tw != null and _mon_err_tw.is_valid():
+		_mon_err_tw.kill()
+		_mon_err_tw = null
+	if immediate or not _mon_err.visible:
+		_mon_err.visible = false
+		_mon_err.modulate.a = 1.0
+		_mon_err.scale = Vector2.ONE
+		return
+	_mon_err_tw = create_tween()
+	_mon_err_tw.tween_property(_mon_err, "modulate:a", 0.0, 0.12)
+	_mon_err_tw.tween_callback(func() -> void:
+		if _mon_err != null:
+			_mon_err.visible = false
+			_mon_err.modulate.a = 1.0
+			_mon_err.scale = Vector2.ONE)
+
+
+## 叉是美术素材自带的（ng03_error_popup.png 右上角那枚白叉），不再自己画。
+
+
+# ---------------------------------------------------------------- 推车的「操作被拒」（第二轮）
+
+func cart_error_visible() -> bool:
+	return _cart_err != null and _cart_err.visible
+
+
+## 弹黑框：压在车此刻的位置上（车正顶着机器），一记拒绝音。
+## 叉不掉之前，整个推车环节只认右上角那枚叉。
+func show_cart_error() -> void:
+	if _cart_err == null:
+		return
+	if _cart != null:
+		_cart_err.global_position = _cart.global_position
+	_play(&"ng_error", -11.0)
+	_cart_err.visible = true
+	_cart_err.modulate.a = 0.0
+	_cart_err.scale = Vector2(0.90, 0.90)
+	if _cart_err_tw != null and _cart_err_tw.is_valid():
+		_cart_err_tw.kill()
+	_cart_err_tw = create_tween().set_parallel(true)
+	_cart_err_tw.tween_property(_cart_err, "modulate:a", 1.0, 0.14)
+	_cart_err_tw.tween_property(_cart_err, "scale", Vector2.ONE, 0.18) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## 叉掉（或关卡自己收尾）：immediate = 不播动画、当帧消失
+func hide_cart_error(immediate: bool = false) -> void:
+	if _cart_err == null:
+		return
+	if _cart_err_tw != null and _cart_err_tw.is_valid():
+		_cart_err_tw.kill()
+		_cart_err_tw = null
+	if immediate or not _cart_err.visible:
+		_cart_err.visible = false
+		_cart_err.modulate.a = 1.0
+		_cart_err.scale = Vector2.ONE
+		return
+	_cart_err_tw = create_tween()
+	_cart_err_tw.tween_property(_cart_err, "modulate:a", 0.0, 0.12)
+	_cart_err_tw.tween_callback(func() -> void:
+		if _cart_err != null:
+			_cart_err.visible = false
+			_cart_err.modulate.a = 1.0
+			_cart_err.scale = Vector2.ONE)
+
+
+func _on_language_changed(code: String) -> void:
+	super._on_language_changed(code)
+	if _mon_text != null:
+		# 监护仪两次失败各一句：以已点的次数为准（弹窗活着时切换语言也要对）
+		_mon_text.text = Loc.t(
+				"ng_rescue.monitor.error2" if _mon_clicks >= 2
+				else "ng_rescue.monitor.error")
+	if _cart_text != null:
+		_cart_text.text = Loc.t("ng_rescue.cart.error")
+	if _syr_text != null:
+		_syr_text.text = Loc.t("ng_rescue.syringe.error")
+	if _bot_text != null:
+		_bot_text.text = Loc.t("ng_rescue.bottle.error")
+	if _drip_text != null:
+		_drip_text.text = Loc.t("ng_rescue.drip.error")
 
 
 func _open_bottle(b: Node2D) -> void:
@@ -916,7 +1357,7 @@ func _open_bottle(b: Node2D) -> void:
 		_b_done = true
 	if _a_done and _b_done:
 		if _round >= 3:
-			_show_dialog(1)          # 孩子挺住！
+			_shout(2)                # 打开安瓿组台词 3 张
 		_next_phase()
 
 
@@ -980,20 +1421,246 @@ func _on_process(delta: float) -> void:
 		_guide_layer.queue_redraw()
 	if _deny > 0.0:
 		_deny = maxf(0.0, _deny - delta * 0.85)
-	if _dragging and _drag_target == 1 and _cart_done_reached():
+	# 推车：车本体按 CART_SPEED 追目标位置（拖的时候追，松手没顶到头才回弹，回弹时 goal 已归位）
+	if _phase == Phase.CART and _cart != null and _cart.position.x < _cart_goal:
+		_cart.position.x = minf(_cart.position.x + CART_SPEED * delta, _cart_goal)
+	# 第三轮台词分段：车本体过半先落这组台词的前 2 张（弹回重推不重复落；
+	# 最后 1 张等推完在下面的完成块里落）。
+	if not _locked and _round >= 3 and not _cart_half_shouted \
+			and _cart_progress() >= CART_SHOUT_AT:
+		_cart_half_shouted = true
+		_shout(1, 2)
+	# 顶到尽头并且真的滑到位了，才收这一件。
+	# _locked 之后不再推进：锁上是「本轮已经判死」，不许再弹下一张弹窗。
+	if not _locked and _phase == Phase.CART and _cart_goal_reached() and _cart_done_reached():
+		# 第二轮的陷阱：车第一次推到位（红框那个位置）不收——
+		# 错误框在车的位置弹出，车「失控」弹回原点；叉掉框重新推一次才算过。
+		if _round == CART_TRAP_ROUND and not _cart_trapped:
+			_trigger_cart_trap()
+			return
 		_dragging = false
 		_drag_target = 0
 		_play(&"ng_cart")
+		# 第二轮陷阱后重推成功：错开推车到位声，补一记柔和的奖励音
+		# （合成双音 G4->C5，见 tools/convert_cart_reward.py；真值电平在这，别信表）
+		if _cart_trapped:
+			var reward := create_tween()
+			reward.tween_callback(func() -> void:
+				_play(&"ng_reward", -12.0)).set_delay(0.18)
 		if _round >= 3:
-			_show_dialog(0)
+			_shout_rest(1)           # 推车组台词的最后 1 张（前 2 张在过半时已落）
 		_next_phase()
+
+
+## 第二轮推车陷阱：框压在车此刻的位置上（车正顶着机器），车自己弹回起点。
+## 弹窗没叉掉之前，整个推车环节只认那个叉。
+func _trigger_cart_trap() -> void:
+	_cart_trapped = true
+	_dragging = false
+	_drag_target = 0
+	_cart_goal = _cart_home.x
+	_spring_back(_cart, _cart_home)
+	show_cart_error()
+
+
+# ---------------------------------------------------------------- 安瓿瓶的「操作被拒」（第二轮左瓶）
+
+func bottle_error_visible() -> bool:
+	return _bot_err != null and _bot_err.visible
+
+
+## 左瓶第一次点不开：错误框压在瓶上，一记拒绝音。
+## 叉掉之前整个掰瓶环节只认右上角那枚叉。
+func _trigger_bottle_trap() -> void:
+	_bottle_trapped = true
+	show_bottle_error()
+
+
+func show_bottle_error() -> void:
+	if _bot_err == null:
+		return
+	if _bottle_a != null:
+		_bot_err.global_position = _bottle_a.global_position
+	_play(&"ng_error", -11.0)
+	_bot_err.visible = true
+	_bot_err.modulate.a = 0.0
+	_bot_err.scale = Vector2(0.90, 0.90)
+	if _bot_err_tw != null and _bot_err_tw.is_valid():
+		_bot_err_tw.kill()
+	_bot_err_tw = create_tween().set_parallel(true)
+	_bot_err_tw.tween_property(_bot_err, "modulate:a", 1.0, 0.14)
+	_bot_err_tw.tween_property(_bot_err, "scale", Vector2.ONE, 0.18) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## 叉掉（或关卡自己收尾）：immediate = 不播动画、当帧消失
+func hide_bottle_error(immediate: bool = false) -> void:
+	if _bot_err == null:
+		return
+	if _bot_err_tw != null and _bot_err_tw.is_valid():
+		_bot_err_tw.kill()
+		_bot_err_tw = null
+	if immediate or not _bot_err.visible:
+		_bot_err.visible = false
+		_bot_err.modulate.a = 1.0
+		_bot_err.scale = Vector2.ONE
+		return
+	_bot_err_tw = create_tween()
+	_bot_err_tw.tween_property(_bot_err, "modulate:a", 0.0, 0.12)
+	_bot_err_tw.tween_callback(func() -> void:
+		if _bot_err != null:
+			_bot_err.visible = false
+			_bot_err.modulate.a = 1.0
+			_bot_err.scale = Vector2.ONE)
+
+
+# ---------------------------------------------------------------- 滴管滚轮夹的「操作被拒」（第三轮）
+
+func drip_error_visible() -> bool:
+	return _drip_err != null and _drip_err.visible
+
+
+## 拉到一半：错误框压在滚轮夹此刻的位置上，夹子自己滑回壶脖。
+## 框没叉掉之前 DRIP 阶段只认那个叉（笔也点不了）。
+func _trigger_drip_trap() -> void:
+	_drip_trapped = true
+	_dragging = false
+	_drag_target = 0
+	show_drip_error()
+	if _drip_rebound_tw != null and _drip_rebound_tw.is_valid():
+		_drip_rebound_tw.kill()
+	var from: float = _drip_t
+	_drip_rebound_tw = create_tween()
+	_drip_rebound_tw.tween_method(func(v: float) -> void:
+		_drip_t = clampf(v, 0.0, 1.0)
+		_place_clamp(), from, 0.0, DRIP_REBOUND) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func show_drip_error() -> void:
+	if _drip_err == null:
+		return
+	if _clamp != null:
+		_drip_err.global_position = _clamp.global_position
+	_play(&"ng_error", -11.0)
+	_drip_err.visible = true
+	_drip_err.modulate.a = 0.0
+	_drip_err.scale = Vector2(0.90, 0.90)
+	if _drip_err_tw != null and _drip_err_tw.is_valid():
+		_drip_err_tw.kill()
+	_drip_err_tw = create_tween().set_parallel(true)
+	_drip_err_tw.tween_property(_drip_err, "modulate:a", 1.0, 0.14)
+	_drip_err_tw.tween_property(_drip_err, "scale", Vector2.ONE, 0.18) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## 叉掉（或关卡自己收尾）：immediate = 不播动画、当帧消失
+func hide_drip_error(immediate: bool = false) -> void:
+	if _drip_err == null:
+		return
+	if _drip_err_tw != null and _drip_err_tw.is_valid():
+		_drip_err_tw.kill()
+		_drip_err_tw = null
+	if immediate or not _drip_err.visible:
+		_drip_err.visible = false
+		_drip_err.modulate.a = 1.0
+		_drip_err.scale = Vector2.ONE
+		return
+	_drip_err_tw = create_tween()
+	_drip_err_tw.tween_property(_drip_err, "modulate:a", 0.0, 0.12)
+	_drip_err_tw.tween_callback(func() -> void:
+		if _drip_err != null:
+			_drip_err.visible = false
+			_drip_err.modulate.a = 1.0
+			_drip_err.scale = Vector2.ONE)
+
+
+# ---------------------------------------------------------------- 针管的「操作被拒」（R1 右针 / R3 左针）
+
+func syringe_error_visible() -> bool:
+	return _syr_err != null and _syr_err.visible
+
+
+func _round_has_syr_trap(unit: int) -> bool:
+	return SYRINGE_TRAP_UNIT.has(_round) \
+			and int(SYRINGE_TRAP_UNIT[_round]) == unit
+
+
+func _set_syringe_t(unit: int, v: float) -> void:
+	match unit:
+		1:
+			_syr_t2 = v
+		2:
+			_syr_t3 = v
+		_:
+			_syr_t = v
+	_place_syringe(unit)
+
+
+## 推到一半：弹框压在针管中段 + 一记拒绝音，筒身/活塞杆/柄一起 tween 回原位。
+## 框没叉掉之前 SYRINGE 阶段只认那个叉。
+func _trigger_syringe_trap(unit: int) -> void:
+	_syr_trapped = true
+	_dragging = false
+	_drag_target = 0
+	_push_played[unit] = false       # 重新推时推注声要能再响一次
+	if _syr_rebound_tw != null and _syr_rebound_tw.is_valid():
+		_syr_rebound_tw.kill()
+	var from: float = _syringe_t(unit)
+	_syr_rebound_tw = create_tween()
+	_syr_rebound_tw.tween_method(func(v: float) -> void:
+		_set_syringe_t(unit, clampf(v, 0.0, 1.0)), from, 0.0, SYRINGE_REBOUND) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	show_syringe_error(unit)
+
+
+## 弹框：压在这根针管的中段（筒身与活塞杆之间），叉掉才能继续
+func show_syringe_error(unit: int) -> void:
+	if _syr_err == null:
+		return
+	var body := _syringe_node(unit)
+	var plunger := _syringe_plunger_node(unit)
+	if body != null and plunger != null:
+		_syr_err.global_position = (body.global_position + plunger.global_position) * 0.5
+	_play(&"ng_error", -11.0)
+	_syr_err.visible = true
+	_syr_err.modulate.a = 0.0
+	_syr_err.scale = Vector2(0.90, 0.90)
+	if _syr_err_tw != null and _syr_err_tw.is_valid():
+		_syr_err_tw.kill()
+	_syr_err_tw = create_tween().set_parallel(true)
+	_syr_err_tw.tween_property(_syr_err, "modulate:a", 1.0, 0.14)
+	_syr_err_tw.tween_property(_syr_err, "scale", Vector2.ONE, 0.18) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## 叉掉（或关卡自己收尾）：immediate = 不播动画、当帧消失
+func hide_syringe_error(immediate: bool = false) -> void:
+	if _syr_err == null:
+		return
+	if _syr_err_tw != null and _syr_err_tw.is_valid():
+		_syr_err_tw.kill()
+		_syr_err_tw = null
+	if immediate or not _syr_err.visible:
+		_syr_err.visible = false
+		_syr_err.modulate.a = 1.0
+		_syr_err.scale = Vector2.ONE
+		return
+	_syr_err_tw = create_tween()
+	_syr_err_tw.tween_property(_syr_err, "modulate:a", 0.0, 0.12)
+	_syr_err_tw.tween_callback(func() -> void:
+		if _syr_err != null:
+			_syr_err.visible = false
+			_syr_err.modulate.a = 1.0
+			_syr_err.scale = Vector2.ONE)
 
 
 # ---------------------------------------------------------------- 绘制（引导）
 
 func _draw_guide(ci: CanvasItem) -> void:
 	# 硬闸门：第二、三轮不画任何交互提示。下面各 Phase 的绘制只服务于第一轮。
-	if not unlocked or _round != 1 or _phase == Phase.IDLE or _phase == Phase.CLEARED:
+	# 锁上之后也不画：本轮已经判死，再指着让玩家点就是骗他。
+	if _locked or not unlocked or _round != 1 or _phase == Phase.IDLE or _phase == Phase.CLEARED:
 		return
 	var k := 0.5 + 0.5 * sin(t * 3.0)
 	match _phase:
@@ -1048,7 +1715,9 @@ func cancel_gesture() -> void:
 	_dragging = false
 	# 注射器 / 滚轮夹 / 笔 松手或失焦都停在原处（物理规律），只有推车回位
 	if _drag_target == 1:
-		_spring_back(_cart, _cart_home)
+		if not _cart_goal_reached():
+			_cart_goal = _cart_home.x
+			_spring_back(_cart, _cart_home)
 	_drag_target = 0
 
 

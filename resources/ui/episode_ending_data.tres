@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="EpisodeEndingData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="EpisodeEndingData" format=3 uid="uid://c543nk7y0jj67"]
 
-[ext_resource type="Script" path="res://scripts/resources/episode_ending_data.gd" id="1_end"]
+[ext_resource type="Script" uid="uid://cf3w2my1xemxa" path="res://scripts/resources/episode_ending_data.gd" id="1_end"]
 
 [resource]
 script = ExtResource("1_end")
 subtitle = "“I'm very sorry for your loss.”"
-prompt = "(click to go back)"
-black_hold = 5.0
 sob_lead = 0.6
 subtitle_delay = 0.9
 reveal_time = 2.4

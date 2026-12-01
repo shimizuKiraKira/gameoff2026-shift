@@ -4,7 +4,8 @@ extends Node
 ##
 ## 它只验三件容易被后来的改动碰坏的事：
 ##   1. 眼泪的模糊真的按「满 → 清晰 → 稍模糊 → 来回」走（逐帧读全局滤镜的值）
-##   2. 哭满 5 秒之后框才平静、爸爸的手才进来、糖才可点
+##   2. 哭满 5 秒之后框才平静、爸爸的手才进来、糖才可点；
+##      手和糖共用同一条入场位移与透明度（不许手先到、糖后冒）
 ##   3. 点掉糖 → 糖消失 → 台词念完 → 白光切到风筝飞走那一镜
 ##
 ## 关键帧写进 docs/shots/cry_*.png / kite_away_*.png。
@@ -80,8 +81,39 @@ func _ready() -> void:
 	await _capture("cry_03_soft")
 	_expect(blur_soft > 0.7 and blur_soft < 1.9, "第四秒应该是「稍微模糊」", blur_soft)
 
-	# ④ 哭满 5 秒 → 平静
-	await _at(6.10)
+	# ④ 哭满 5 秒 → 平静；手和糖同时从刘海后面出来
+	#    先逐帧看完整个进场（5.35 → 6.95），糖不许比手晚、也不许不同一条透明度
+	await _at(5.35)
+	var candy_node := _entry.get_node_or_null("Body/Candy") as Node2D
+	var dad_hand := _entry.get_node_or_null("Body/DadHand") as Sprite2D
+	_expect(candy_node != null and dad_hand != null, "糖和爸爸的手应该都在", 0.0)
+	var candy_late: float = 0.0
+	var alpha_gap: float = 0.0
+	var offset_gap: float = 0.0
+	var first_alpha: float = -1.0
+	var shot_in: bool = false
+	while float(_stage.call("clock")) < 6.95:
+		if not shot_in and float(_stage.call("clock")) >= 5.95:
+			shot_in = true
+			await _capture("cry_045_candy_in")
+		var ha: float = dad_hand.modulate.a
+		var ca: float = candy_node.modulate.a
+		if ha > 0.02 and not candy_node.visible:
+			candy_late = maxf(candy_late, ha)
+		if candy_node.visible:
+			if first_alpha < 0.0:
+				first_alpha = ha
+			alpha_gap = maxf(alpha_gap, absf(ca - ha))
+			var hand_off: Vector2 = dad_hand.position - Vector2(640, 360)
+			var candy_off: Vector2 = candy_node.position - Vector2(627, 238)
+			offset_gap = maxf(offset_gap, hand_off.distance_to(candy_off))
+		await get_tree().process_frame
+	_expect(candy_late < 0.02, "手一出来糖就得在场，不能手先到、糖后冒", candy_late)
+	_expect(alpha_gap < 0.03, "糖和手应该共用同一条透明度", alpha_gap)
+	_expect(offset_gap < 0.5, "糖应该一直贴在掌心，跟手同一个位移", offset_gap)
+	print("[cry] hand+candy first alpha=", snappedf(first_alpha, 0.01),
+			" alpha_gap=", snappedf(alpha_gap, 0.001),
+			" offset_gap=", snappedf(offset_gap, 0.001))
 	var wave: float = _stage.call("box_wave")
 	var phase: int = _stage.call("phase")
 	await _capture("cry_04_calm")

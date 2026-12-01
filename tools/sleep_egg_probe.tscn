@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/sleep_egg_probe.gd" id="1_probe"]
+
+[node name="SleepEggProbe" type="Node"]
+script = ExtResource("1_probe")

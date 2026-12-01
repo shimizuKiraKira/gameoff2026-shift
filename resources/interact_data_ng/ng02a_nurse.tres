@@ -8,14 +8,12 @@
 script = ExtResource("3_l")
 text = "We'll take good care of her, Dad."
 big = false
-delay_before = 0.7
 
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("3_l")
 text = "Her condition's still unstable, I'm afraid."
 hold = 3.2
 big = false
-delay_before = 2.4
 
 [sub_resource type="Resource" id="S0"]
 script = ExtResource("2_s")

@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels_ng/ng_office_talk_stage.gd" id="1_stage"]
+[ext_resource type="Texture2D" path="res://assets/art/ng_office_talk/IMG_2972.PNG" id="2_left"]
+[ext_resource type="Texture2D" path="res://assets/art/ng_office_talk/IMG_2977.PNG" id="3_right"]
+[ext_resource type="Script" path="res://scripts/levels_ng/ng2_bubble.gd" id="4_bubble"]
+
+[node name="NgLevel02bOffice" type="Node2D"]
+script = ExtResource("1_stage")
+
+[node name="Back" type="ColorRect" parent="."]
+z_index = -100
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Page" type="Node2D" parent="."]
+
+[node name="ArtLeft" type="Sprite2D" parent="Page"]
+texture = ExtResource("2_left")
+centered = false
+
+[node name="ArtRight" type="Sprite2D" parent="Page"]
+texture = ExtResource("3_right")
+centered = false
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 12
+
+[node name="Bubble" type="Node2D" parent="Overlay"]
+script = ExtResource("4_bubble")
+
+[node name="BlackoutLayer" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="Black" type="ColorRect" parent="BlackoutLayer"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

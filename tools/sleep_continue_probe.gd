@@ -35,6 +35,11 @@ func _ready() -> void:
 		_expect_faded(stage.get_node("Panels/RightHand") as Sprite2D, "A 妈妈的手")
 		_expect_shown(stage.get_node("Panels/RightShelf") as Sprite2D, "A 柜面")
 		_expect_shown(stage.get_node("Items/Bottle") as Sprite2D, "A 药瓶")
+		# 3.2–3.4 全程只有中缝那张相框；右下角那块棕只属于 3.3 妈妈那句台词，
+		# 重进 3.4 必须已经退干净（不然抽屉被整块盖住）。
+		_expect_shown(stage.get_node("FrameTall") as Sprite2D, "A 只有中缝的相框")
+		_expect_faded(stage.get_node("FrameSplit") as Sprite2D, "A 带横档的相框")
+		_expect_faded(stage.get_node("Panels/DimBlock") as Sprite2D, "A 右下角的棕色块")
 		# 3.4 药这件一解锁就会喊 medicine_open，景里摆的那颗糖要让位给交互件自带的那颗
 		# （两颗同位置会叠成双影），所以这里要的是「收掉」，不是「在」。
 		_expect_faded(stage.get_node("Items/Candy"), "A 景里的糖已让位")

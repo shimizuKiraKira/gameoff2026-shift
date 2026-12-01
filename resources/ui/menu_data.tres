@@ -11,7 +11,7 @@ script = ExtResource("2_entry")
 action = &"new_game"
 label = "Reminisce"
 label_second_run = "Stay with Her"
-label_third_run = "Stay with Her"
+label_third_run = "Reminisce Again"
 
 [sub_resource type="Resource" id="Entry_continue"]
 script = ExtResource("2_entry")

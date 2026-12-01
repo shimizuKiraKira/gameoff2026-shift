@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level_entry.gd" id="1_entry"]
 [ext_resource type="Script" path="res://scripts/levels_ng/ng_oxi_guide.gd" id="31_guide"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/levels_ng/ng_bubble.gd" id="3_bubble"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2641.PNG" id="4_cab"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2642.PNG" id="5_box"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互1/IMG_2650.PNG" id="5b_lid"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互2/IMG_2657.PNG" id="6_banner"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互2/IMG_2658.PNG" id="7_ripple"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage1/交互2/IMG_2659.PNG" id="8_basin"]
@@ -179,6 +180,10 @@ texture = ExtResource("19_glow")
 [node name="Finger" type="Node2D" parent="Acts/Arm/Targets"]
 position = Vector2(807, 209)
 
+[node name="OxiGuide" type="Node2D" parent="Acts/Arm"]
+z_index = 25
+script = ExtResource("31_guide")
+
 [node name="Interacts" type="Node2D" parent="Acts/Arm"]
 
 [node name="Oximeter" parent="Acts/Arm/Interacts" instance=ExtResource("22_ioxi")]
@@ -250,6 +255,16 @@ position = Vector2(639.5, 255)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("5_box")
 
+[node name="LidPivot" type="Node2D" parent="Acts/Slide/Cabinet2"]
+z_index = 1
+position = Vector2(692.2, 195.5)
+rotation = 2.1991149
+
+[node name="Lid" type="Sprite2D" parent="Acts/Slide/Cabinet2/LidPivot"]
+position = Vector2(-48.31, -15.38)
+scale = Vector2(0.855, 0.855)
+texture = ExtResource("5b_lid")
+
 [node name="Matte" type="Sprite2D" parent="Acts/Slide/Cabinet2"]
 z_index = 40
 texture = ExtResource("30_mat")
@@ -268,9 +283,6 @@ layer = 12
 
 [node name="Bubble" type="Node2D" parent="Overlay"]
 script = ExtResource("3_bubble")
-
-[node name="OxiGuide" type="Node2D" parent="Overlay"]
-script = ExtResource("31_guide")
 
 [node name="Bubbles" type="Node2D" parent="Overlay"]
 

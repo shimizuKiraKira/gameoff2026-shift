@@ -20,11 +20,11 @@ const CASES := [
 	{"name": "05_arm_oximeter", "bg": "arm_oxi", "style": "comic",
 	 "box": Rect2(726, 316, 500, 200), "font": 22,
 	 "text": "It won't hurt, sweetie... it won't hurt..."},
-	{"name": "06_hold", "bg": "hold", "style": "comic",
+	{"name": "06_hold", "bg": "hold", "style": "gran",
 	 "box": Rect2(726, 214, 500, 224), "font": 24,
 	 "text": "No need to be scared here on your own. Grandma's right here..."},
 	{"name": "07_bed", "bg": "bed", "style": "comic",
-	 "box": Rect2(672, 92, 492, 228), "font": 22,
+	 "box": Rect2(672, 440, 492, 228), "font": 22,
 	 "text": "Can't have you catching a cold. Let's get you tucked in..."},
 	{"name": "08_dots", "bg": "dots", "style": "comic_small_nofill",
 	 "box": Rect2(742, 286, 262, 214), "font": 34, "text": "…"},
@@ -88,6 +88,8 @@ func _apply_style(style: String) -> void:
 			_bubble.set_scrawl(true)
 		"comic":
 			_bubble.set_comic()
+		"gran":
+			_bubble.set_gran()
 		"comic_small_nofill":
 			_bubble.set_comic_small()
 			_bubble.set_fill_visible(false)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/level_entry.gd" id="1_entry"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互一/组合1_前.png" id="3_bg1"]
@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2751.PNG" id="11_cb"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2755.PNG" id="12_syrt"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2756.PNG" id="13_syr"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2755_R.PNG" id="12_syrt_r"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2756_R.PNG" id="13_syr_r"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互二/IMG_2757.PNG" id="14_bubble"]
 [ext_resource type="AudioStream" path="res://assets/audio/警报.wav" id="15_alarm"]
 [ext_resource type="Resource" path="res://resources/interact_data_ng/ng03v2_rescue_1.tres" id="16_data"]
@@ -30,6 +32,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互四/IMG_2779.PNG" id="29_dialog"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互四/ng03_monitor_off.png" id="30_mon"]
 [ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互四/ng03_monitor_on.png" id="32_monon"]
+[ext_resource type="Texture2D" path="res://assets/art/n_office_stage3/交互四/ng03_error_popup.png" id="34_err"]
+[ext_resource type="Script" path="res://scripts/levels_ng/ng_shout_layer.gd" id="33_shouts"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("19_blur")
@@ -116,7 +120,22 @@ monitor_screen_path = NodePath("PopupMonitor/Screen")
 monitor_off_tex = ExtResource("30_mon")
 monitor_on_tex = ExtResource("32_monon")
 knob_path = NodePath("PopupMonitor/Knob")
-dialog_root_path = NodePath("Dialogues")
+shouts_path = NodePath("Shouts")
+monitor_error_path = NodePath("MonitorError")
+monitor_error_text_path = NodePath("MonitorError/Text")
+monitor_cross_path = NodePath("MonitorError/Cross")
+cart_error_path = NodePath("CartError")
+cart_error_text_path = NodePath("CartError/Text")
+cart_cross_path = NodePath("CartError/Cross")
+syringe_error_path = NodePath("SyringeError")
+syringe_error_text_path = NodePath("SyringeError/Text")
+syr_cross_path = NodePath("SyringeError/Cross")
+bottle_error_path = NodePath("BottleError")
+bottle_error_text_path = NodePath("BottleError/Text")
+bottle_cross_path = NodePath("BottleError/Cross")
+drip_error_path = NodePath("DripError")
+drip_error_text_path = NodePath("DripError/Text")
+drip_cross_path = NodePath("DripError/Cross")
 
 [node name="PopupCart" type="Node2D" parent="Interacts/Rescue1"]
 z_index = 10
@@ -197,14 +216,14 @@ texture = ExtResource("12_syrt")
 [node name="Syringe3" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
 z_index = 2
 position = Vector2(1098.45, 483.66)
-scale = Vector2(0.6048, 0.6048)
-texture = ExtResource("13_syr")
+scale = Vector2(0.7657, 0.7657)
+texture = ExtResource("13_syr_r")
 
 [node name="Plunger3" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
 z_index = 1
-position = Vector2(1013.85, 570.06)
-scale = Vector2(0.6048, 0.6048)
-texture = ExtResource("12_syrt")
+position = Vector2(1035.12, 545.91)
+scale = Vector2(0.7657, 0.7657)
+texture = ExtResource("12_syrt_r")
 
 [node name="PlungerHandle2" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
 visible = false
@@ -225,11 +244,11 @@ region_rect = Rect2(18, 165, 72, 68)
 
 [node name="PlungerHandle3" type="Sprite2D" parent="Interacts/Rescue1/PopupSyringe"]
 z_index = 3
-position = Vector2(969.97, 615.13)
-scale = Vector2(0.6048, 0.6048)
-texture = ExtResource("12_syrt")
+position = Vector2(973.48, 612.14)
+scale = Vector2(0.7657, 0.7657)
+texture = ExtResource("12_syrt_r")
 region_enabled = true
-region_rect = Rect2(18, 165, 72, 68)
+region_rect = Rect2(38, 204, 34, 31)
 
 [node name="PopupDrip" type="Node2D" parent="Interacts/Rescue1"]
 position = Vector2(360, 500)
@@ -293,144 +312,125 @@ texture = ExtResource("30_mon")
 [node name="Knob" type="Marker2D" parent="Interacts/Rescue1/PopupMonitor"]
 position = Vector2(536, 585)
 
-[node name="Dialogues" type="Node2D" parent="Interacts/Rescue1"]
+[node name="Shouts" type="Node2D" parent="Interacts/Rescue1"]
 z_index = 40
+script = ExtResource("33_shouts")
+card_texture = ExtResource("29_dialog")
 
-[node name="D1" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+[node name="MonitorError" type="Node2D" parent="Interacts/Rescue1"]
 visible = false
-position = Vector2(205, 325)
+z_index = 45
+position = Vector2(536, 585)
 
-[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D1"]
-texture = ExtResource("29_dialog")
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/MonitorError"]
+texture = ExtResource("34_err")
 
-[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D1"]
-offset_left = -150.0
-offset_top = -60.0
-offset_right = 150.0
-offset_bottom = 60.0
+[node name="Text" type="Label" parent="Interacts/Rescue1/MonitorError"]
+offset_left = -124.0
+offset_top = -66.0
+offset_right = 124.0
+offset_bottom = 66.0
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "没心跳了"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="D2" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+[node name="Cross" type="Marker2D" parent="Interacts/Rescue1/MonitorError"]
+position = Vector2(112, -48)
+
+[node name="CartError" type="Node2D" parent="Interacts/Rescue1"]
 visible = false
-position = Vector2(700, 190)
+z_index = 45
+position = Vector2(0, 0)
 
-[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D2"]
-texture = ExtResource("29_dialog")
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/CartError"]
+texture = ExtResource("34_err")
 
-[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D2"]
-offset_left = -150.0
-offset_top = -60.0
-offset_right = 150.0
-offset_bottom = 60.0
+[node name="Text" type="Label" parent="Interacts/Rescue1/CartError"]
+offset_left = -124.0
+offset_top = -66.0
+offset_right = 124.0
+offset_bottom = 66.0
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "孩子挺住！"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="D3" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+[node name="Cross" type="Marker2D" parent="Interacts/Rescue1/CartError"]
+position = Vector2(112, -48)
+
+[node name="SyringeError" type="Node2D" parent="Interacts/Rescue1"]
 visible = false
-position = Vector2(430, 105)
+z_index = 45
+position = Vector2(0, 0)
 
-[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D3"]
-texture = ExtResource("29_dialog")
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/SyringeError"]
+texture = ExtResource("34_err")
 
-[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D3"]
-offset_left = -150.0
-offset_top = -60.0
-offset_right = 150.0
-offset_bottom = 60.0
+[node name="Text" type="Label" parent="Interacts/Rescue1/SyringeError"]
+offset_left = -124.0
+offset_top = -66.0
+offset_right = 124.0
+offset_bottom = 66.0
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "再推一支！"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="D4" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+[node name="Cross" type="Marker2D" parent="Interacts/Rescue1/SyringeError"]
+position = Vector2(112, -48)
+
+[node name="BottleError" type="Node2D" parent="Interacts/Rescue1"]
 visible = false
-position = Vector2(150, 520)
+z_index = 45
+position = Vector2(0, 0)
 
-[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D4"]
-texture = ExtResource("29_dialog")
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/BottleError"]
+texture = ExtResource("34_err")
 
-[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D4"]
-offset_left = -150.0
-offset_top = -60.0
-offset_right = 150.0
-offset_bottom = 60.0
+[node name="Text" type="Label" parent="Interacts/Rescue1/BottleError"]
+offset_left = -124.0
+offset_top = -66.0
+offset_right = 124.0
+offset_bottom = 66.0
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "呼吸还在吗？"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="D5" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
+[node name="Cross" type="Marker2D" parent="Interacts/Rescue1/BottleError"]
+position = Vector2(112, -48)
+
+[node name="DripError" type="Node2D" parent="Interacts/Rescue1"]
 visible = false
-position = Vector2(1040, 330)
+z_index = 45
+position = Vector2(0, 0)
 
-[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D5"]
-texture = ExtResource("29_dialog")
+[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/DripError"]
+texture = ExtResource("34_err")
 
-[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D5"]
-offset_left = -150.0
-offset_top = -60.0
-offset_right = 150.0
-offset_bottom = 60.0
+[node name="Text" type="Label" parent="Interacts/Rescue1/DripError"]
+offset_left = -124.0
+offset_top = -66.0
+offset_right = 124.0
+offset_bottom = 66.0
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "示数告诉我！"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="D6" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
-visible = false
-position = Vector2(760, 600)
-
-[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D6"]
-texture = ExtResource("29_dialog")
-
-[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D6"]
-offset_left = -150.0
-offset_top = -60.0
-offset_right = 150.0
-offset_bottom = 60.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "瞳孔怎么样了？"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="D7" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
-visible = false
-position = Vector2(310, 640)
-
-[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D7"]
-texture = ExtResource("29_dialog")
-
-[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D7"]
-offset_left = -150.0
-offset_top = -60.0
-offset_right = 150.0
-offset_bottom = 60.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "家属在哪？"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="D8" type="Node2D" parent="Interacts/Rescue1/Dialogues"]
-visible = false
-position = Vector2(980, 130)
-
-[node name="Frame" type="Sprite2D" parent="Interacts/Rescue1/Dialogues/D8"]
-texture = ExtResource("29_dialog")
-
-[node name="Text" type="Label" parent="Interacts/Rescue1/Dialogues/D8"]
-offset_left = -150.0
-offset_top = -60.0
-offset_right = 150.0
-offset_bottom = 60.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "信号太弱了……"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Cross" type="Marker2D" parent="Interacts/Rescue1/DripError"]
+position = Vector2(112, -48)
 
 [node name="BubbleMom" type="Node2D" parent="."]
 visible = false
