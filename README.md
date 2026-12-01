@@ -8,6 +8,8 @@ But… what is Tangtang doing now?
 
 Step into her dream, experience her childhood firsthand, and uncover the truth behind it.
 
+**▶ [Play on itch.io](https://firmiana1218.itch.io/sweetdream)**
+
 
 
 ✦ 2D visuals
@@ -15,14 +17,15 @@ Step into her dream, experience her childhood firsthand, and uncover the truth b
 ✦ Approximately 15 minutes
 ✦ Created by a two-person team over 15 days.
 
-## Download
+## Play / Download
 
-| Platform | Package |
+| Platform | Link |
 | --- | --- |
+| **itch.io** | **[firmiana1218.itch.io/sweetdream](https://firmiana1218.itch.io/sweetdream)** |
 | Windows (64-bit) | [SweetDream-v1.1-win64.zip](https://github.com/shimizuKiraKira/gameoff2026-shift/releases/download/v1.1/SweetDream-v1.1-win64.zip) |
 | macOS | [SweetDream-v1.1-mac.zip](https://github.com/shimizuKiraKira/gameoff2026-shift/releases/download/v1.1/SweetDream-v1.1-mac.zip) |
 
-Unzip, then run `SweetDream 1.1.exe` on Windows, or open the `.app` bundle on macOS.
+Play it in the browser on itch.io, or unzip the build for your platform and run `SweetDream 1.1.exe` on Windows / open the `.app` bundle on macOS.
 
 ## Controls
 
