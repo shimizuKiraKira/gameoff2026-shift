@@ -644,6 +644,8 @@ func _open_cap() -> void:
 	hovered = false
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 	hide_prompt()
+	# 开盖**不出声**（2026-12-02 需求：3.4 只有药片落进掌心那一下响）。
+	# 仍走 data.sfx_open，数据里已留空；想加回来只改 mem08b_medicine.tres。
 	if data != null and not data.sfx_open.is_empty():
 		AudioDirector.play_sfx(data.sfx_open)
 	# 盖子的淡化归景管（那只盖子是景的），这里只等它走完
@@ -667,7 +669,8 @@ func _pop_pill() -> void:
 	_pill = pill
 	_popping = true
 	unlocked = false
-	AudioDirector.play_sfx(&"rattle", -16.0)
+	# 药片弹出也静音（它是「开盖」的尾声，属于需求里那句「打开药瓶不要响」）。
+	# 原来这里有一记 rattle（-16 dB），2026-12-02 撤掉。
 
 	var tw := create_tween()
 	tw.tween_property(pill, "modulate:a", 1.0, 0.12)
