@@ -1,4 +1,16 @@
-# 《甜梦》Sweet Dream
+# Sweet Dream
 
-2D 第一人称叙事解谜。ICU 小女孩的甜梦：温暖、明亮、轻盈，现实线索藏在回忆里。
-无恐怖、无惊吓、无失败、无计时、无惩罚。
+A sweet dream. A joyful childhood.
+
+Tangtang is a little girl of about five. She loves watermelon and flying kites, and she can be as mischievous as any child—but she has loving, understanding parents and a grandmother who cherish her.
+
+But… what is Tangtang doing now?
+
+Step into her dream, experience her childhood firsthand, and uncover the truth behind it.
+
+
+
+✦ 2D visuals
+✦ Original soundtrack
+✦ Approximately 15 minutes
+✦ Created by a two-person team over 15 days.
